@@ -1,0 +1,208 @@
+// src/data/skills.ts
+import { SkillItem } from './types';
+
+export const skills: SkillItem[] = [
+  // --- Languages ---
+  {
+    id: 'cpp',
+    name: 'C++',
+    category: 'languages',
+    context: 'Primary language for Competitive Programming & algorithmic problem solving (850+ problems).',
+    relatedProjectIds: [],
+    isPrimary: true,
+  },
+  {
+    id: 'java',
+    name: 'Java',
+    category: 'languages',
+    context: 'Object-Oriented Programming, data structures, and core software engineering during Infosys Springboard 7.0.',
+    relatedProjectIds: [],
+    isPrimary: true,
+  },
+  {
+    id: 'python',
+    name: 'Python',
+    category: 'languages',
+    context: 'Applied ML, NLP pipelines, data modeling, and vector search services during hackathons.',
+    relatedProjectIds: ['edupulse-ai-mentor', 'road-memory-ai', 'ai-growth-platform'],
+    isPrimary: true,
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    category: 'languages',
+    context: 'Type-safe full-stack web architectures, React component systems, and data modeling.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'c',
+    name: 'C',
+    category: 'languages',
+    context: 'Foundational systems programming, memory management, and pointers.',
+    relatedProjectIds: [],
+    isPrimary: false,
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript (ES6+)',
+    category: 'languages',
+    context: 'Modern web scripting, async I/O, DOM orchestration, and full-stack API integration.',
+    relatedProjectIds: ['kce-smart-bus', 'edupulse-ai-mentor', 'ai-growth-platform'],
+    isPrimary: true,
+  },
+
+  // --- Core CS ---
+  {
+    id: 'dsa',
+    name: 'Data Structures & Algorithms',
+    category: 'core-cs',
+    context: 'Daily practice across LeetCode, CodeChef, and Codeforces; algorithmic optimization and dynamic programming.',
+    relatedProjectIds: [],
+    isPrimary: true,
+  },
+  {
+    id: 'oop',
+    name: 'Object-Oriented Programming',
+    category: 'core-cs',
+    context: 'Inheritance, polymorphism, encapsulation, and modular design patterns in C++ and Java.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'problem-solving',
+    name: 'Algorithmic Problem Solving',
+    category: 'core-cs',
+    context: 'Competitive division participant, solving graph algorithms, tree traversals, and greedy approaches.',
+    relatedProjectIds: [],
+    isPrimary: true,
+  },
+
+  // --- Web Engineering ---
+  {
+    id: 'react',
+    name: 'React 18',
+    category: 'web',
+    context: 'Single Page Applications, hooks, component architecture, and responsive user interfaces.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    category: 'web',
+    context: 'Utility-first modern design systems, custom theme tokens, and responsive grid layouts.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'fastapi',
+    name: 'FastAPI',
+    category: 'web',
+    context: 'High-performance Python asynchronous REST APIs and microservice endpoints.',
+    relatedProjectIds: ['edupulse-ai-mentor'],
+    isPrimary: false,
+  },
+  {
+    id: 'html-css',
+    name: 'Semantic HTML5 & Modern CSS',
+    category: 'web',
+    context: 'Accessible web standards, responsive layouts, flexbox, and modern CSS variables.',
+    relatedProjectIds: ['kce-smart-bus', 'edupulse-ai-mentor', 'ai-growth-platform'],
+    isPrimary: false,
+  },
+
+  // --- AI & Data ---
+  {
+    id: 'rag',
+    name: 'Retrieval-Augmented Generation (RAG)',
+    category: 'ai-data',
+    context: 'Pairing vector embeddings with knowledge bases to prevent hallucinations in student advisory prototypes.',
+    relatedProjectIds: ['edupulse-ai-mentor', 'ai-growth-platform'],
+    isPrimary: true,
+  },
+  {
+    id: 'vector-db',
+    name: 'Vector Databases',
+    category: 'ai-data',
+    context: 'Indexing high-dimensional embeddings for semantic similarity search.',
+    relatedProjectIds: ['edupulse-ai-mentor', 'ai-growth-platform'],
+    isPrimary: true,
+  },
+  {
+    id: 'predictive-analytics',
+    name: 'Predictive Analytics & XAI',
+    category: 'ai-data',
+    context: 'Telematics pattern mining, anomaly detection, and explainable safety intelligence.',
+    relatedProjectIds: ['road-memory-ai'],
+    isPrimary: true,
+  },
+  {
+    id: 'nlp',
+    name: 'Natural Language Processing (NLP)',
+    category: 'ai-data',
+    context: 'Document chunking, prompt engineering, text classification, and entity retrieval.',
+    relatedProjectIds: ['edupulse-ai-mentor', 'ai-growth-platform'],
+    isPrimary: false,
+  },
+
+  // --- Databases ---
+  {
+    id: 'postgresql',
+    name: 'PostgreSQL',
+    category: 'databases',
+    context: 'Relational data modeling, foreign key constraints, indexes, and queries.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    category: 'databases',
+    context: 'Managed PostgreSQL, authentication with Row-Level Security (RLS) rules, and real-time triggers.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'chromadb',
+    name: 'ChromaDB',
+    category: 'databases',
+    context: 'Lightweight embedding store for local AI experimentation and hackathon microservices.',
+    relatedProjectIds: ['ai-growth-platform'],
+    isPrimary: false,
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    category: 'databases',
+    context: 'Complex queries, schema definition, table joins, and transactional consistency.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+
+  // --- Tools & DevOps ---
+  {
+    id: 'git',
+    name: 'Git',
+    category: 'tools',
+    context: 'Version control, feature branching, merge strategies, and team collaboration.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    category: 'tools',
+    context: 'Repository hosting, GitHub Actions CI/CD workflows, and issue tracking.',
+    relatedProjectIds: ['kce-smart-bus'],
+    isPrimary: true,
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    category: 'tools',
+    context: 'Primary development environment with custom debugging, linting, and extensions.',
+    relatedProjectIds: ['kce-smart-bus', 'edupulse-ai-mentor', 'road-memory-ai'],
+    isPrimary: false,
+  },
+];
