@@ -121,8 +121,48 @@ export const CraftSection: React.FC = () => {
         ))}
       </div>
 
+      {/* Open Source Contribution Feature */}
+      <div className="mt-10 p-6 rounded-2xl workshop-card border-primary/30 space-y-3 bg-gradient-to-br from-surface-2 via-surface-2 to-primary/5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
+              Upstream Open Source Contribution
+            </span>
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 font-bold">
+              ACCEPTED UPSTREAM
+            </span>
+          </div>
+          <span className="font-mono text-xs text-muted-foreground">PR #18161 • 2026</span>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <h4 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              Notepad++ — Tamil UI Native Localization
+            </h4>
+            <a
+              href="https://github.com/notepad-plus-plus/notepad-plus-plus/pull/18161"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 hover:bg-surface-3 border border-border text-foreground font-mono text-xs transition-colors"
+            >
+              <span>Inspect PR #18161</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            Authored, verified, and integrated comprehensive localized native Tamil translation strings for menus, dialogs, preferences, and editing utilities directly into the official Notepad++ repository.
+          </p>
+
+          <div className="p-3 rounded-lg bg-surface-1/70 border border-border-subtle font-mono text-xs text-muted-foreground">
+            <strong className="text-foreground">Global User Impact:</strong> Direct native language accessibility for millions of Tamil-speaking developers and computer science students worldwide using the world’s most widely deployed Windows text editor.
+          </div>
+        </div>
+      </div>
+
       {/* Currently Learning / Vector */}
-      <div className="mt-8 p-5 rounded-xl bg-surface-1 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-6 p-5 rounded-xl bg-surface-1 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
             <Sparkles className="w-4 h-4 text-primary" />

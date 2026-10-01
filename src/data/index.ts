@@ -5,6 +5,7 @@ export * from './types';
 export * from './personal';
 export * from './projects';
 export * from './hackathons';
+export * from './open-source';
 export * from './coding-activity';
 export * from './skills';
 export * from './experience';

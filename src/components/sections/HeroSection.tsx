@@ -63,12 +63,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isDark }) => {
             {/* Key Verified Competency Indicators */}
             <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg">
               <div className="p-3 rounded-xl bg-surface-1/70 border border-border-subtle">
-                <span className="font-serif text-2xl font-bold text-foreground block">850+</span>
+                <span className="font-serif text-2xl font-bold text-foreground block">1,000+</span>
                 <span className="font-mono text-[11px] text-muted-foreground uppercase">Problems Solved</span>
               </div>
               <div className="p-3 rounded-xl bg-surface-1/70 border border-border-subtle">
-                <span className="font-serif text-2xl font-bold text-foreground block">3</span>
-                <span className="font-mono text-[11px] text-muted-foreground uppercase">Hackathons</span>
+                <span className="font-serif text-2xl font-bold text-foreground block">Winner</span>
+                <span className="font-mono text-[11px] text-muted-foreground uppercase">KPR Hackathon</span>
               </div>
               <div className="p-3 rounded-xl bg-surface-1/70 border border-border-subtle">
                 <span className="font-serif text-2xl font-bold text-foreground block">8.69</span>

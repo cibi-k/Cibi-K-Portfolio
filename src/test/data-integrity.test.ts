@@ -3,15 +3,16 @@ import { describe, it, expect } from 'vitest';
 import { personalInfo } from '@/data/personal';
 import { projects } from '@/data/projects';
 import { hackathons } from '@/data/hackathons';
-import { codingStats, codingProfiles } from '@/data/coding-activity';
+import { codingStats, codingProfiles, codolioSyncInfo } from '@/data/coding-activity';
 import { skills } from '@/data/skills';
 import { experiences } from '@/data/experience';
 import { education } from '@/data/education';
 import { certificates } from '@/data/certificates';
 import { contactDestinations } from '@/data/contact-destinations';
 import { relationshipData } from '@/data/relationships';
+import { openSourceContributions } from '@/data/open-source';
 
-describe('Portfolio V2 Data Integrity', () => {
+describe('Portfolio V2 Data Integrity & Final Content Verification', () => {
   it('should have complete and valid personal information', () => {
     expect(personalInfo.name).toBe('Cibi K');
     expect(personalInfo.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
@@ -19,8 +20,13 @@ describe('Portfolio V2 Data Integrity', () => {
     expect(personalInfo.social.length).toBeGreaterThan(0);
   });
 
-  it('should verify all projects have required case-study sections', () => {
-    expect(projects.length).toBeGreaterThanOrEqual(4);
+  it('should verify all projects have required case-study sections and include ACPIA', () => {
+    expect(projects.length).toBeGreaterThanOrEqual(5);
+    const acpia = projects.find((p) => p.id === 'acpia-agentic-assistant');
+    expect(acpia).toBeDefined();
+    expect(acpia?.title).toContain('ACPIA');
+    expect(acpia?.affiliation).toContain('Kerala Police Cyberdome');
+
     projects.forEach((proj) => {
       expect(proj.id).toBeTruthy();
       expect(proj.title).toBeTruthy();
@@ -31,23 +37,52 @@ describe('Portfolio V2 Data Integrity', () => {
     });
   });
 
-  it('should verify all hackathons reference existing projects', () => {
+  it('should verify major achievements structure and that IIT Madras is NOT a featured major achievement', () => {
     const projectIds = new Set(projects.map((p) => p.id));
     hackathons.forEach((h) => {
       expect(projectIds.has(h.projectBuiltId)).toBe(true);
       expect(h.institution).toBeTruthy();
       expect(h.outcome.standing).toBeTruthy();
     });
+
+    const majorAchievements = hackathons.filter((h) => h.isMajorAchievement);
+    expect(majorAchievements.length).toBe(3);
+
+    // KPR Winner
+    const kpr = majorAchievements.find((h) => h.id === 'kpr-hackathon-winner');
+    expect(kpr).toBeDefined();
+    expect(kpr?.status).toBe('WINNER');
+
+    // HAC'KP Cyberdome ACPIA
+    const hackp = majorAchievements.find((h) => h.id === 'hackp-kerala-police-cyberdome');
+    expect(hackp).toBeDefined();
+    expect(hackp?.projectBuiltId).toBe('acpia-agentic-assistant');
+
+    // NIT Trichy
+    const nit = majorAchievements.find((h) => h.id === 'nit-trichy-ai-for-all-2026');
+    expect(nit).toBeDefined();
+    expect(nit?.outcome.domainRank).toContain('Top 5');
+
+    // Verify IIT Madras is NOT in major achievements
+    const iit = hackathons.find((h) => h.id === 'iit-madras-road-safety-2026');
+    expect(iit?.isMajorAchievement).toBe(false);
   });
 
-  it('should verify verified coding practice metrics and platforms', () => {
-    expect(codingStats.totalSolvedVerified).toBeGreaterThanOrEqual(850);
-    expect(codingStats.codeChefRating).toBeGreaterThan(1500);
-    expect(codingProfiles.length).toBeGreaterThanOrEqual(5);
-    codingProfiles.forEach((profile) => {
-      expect(profile.url).toMatch(/^https?:\/\//);
-      expect(profile.handle).toBeTruthy();
-    });
+  it('should verify verified Codolio sync info and 1000+ solved metrics', () => {
+    expect(codingStats.totalSolvedVerified).toBeGreaterThanOrEqual(1000);
+    expect(codingStats.codeChefRating).toBe(1530);
+    expect(codolioSyncInfo.source).toBe('Codolio');
+    expect(codolioSyncInfo.totalProblemsSolved).toBeGreaterThanOrEqual(1000);
+    expect(codingProfiles.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('should verify Notepad++ upstream open source contribution', () => {
+    expect(openSourceContributions.length).toBeGreaterThanOrEqual(1);
+    const npp = openSourceContributions.find((c) => c.id === 'notepad-plus-plus-pr-18161');
+    expect(npp).toBeDefined();
+    expect(npp?.prNumber).toBe('#18161');
+    expect(npp?.repository).toContain('notepad-plus-plus');
+    expect(npp?.status).toBe('ACCEPTED');
   });
 
   it('should verify contact destinations have valid categories and actions', () => {

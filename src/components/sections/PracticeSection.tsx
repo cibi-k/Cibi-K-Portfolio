@@ -1,21 +1,29 @@
 // src/components/sections/PracticeSection.tsx
 import React from 'react';
-import { codingStats, codingProfiles } from '@/data/coding-activity';
+import { codingStats, codingProfiles, codolioSyncInfo } from '@/data/coding-activity';
 import { CodingHeatmap } from '@/components/practice/CodingHeatmap';
-import { Code2, ExternalLink, Terminal, Flame, Award, CheckCircle } from 'lucide-react';
+import { Code2, ExternalLink, Terminal, Flame, Award, CheckCircle, RefreshCw, ShieldAlert } from 'lucide-react';
 
 export const PracticeSection: React.FC = () => {
   return (
     <section id="practice" className="section-container border-b border-border-subtle">
       {/* Section Header */}
-      <div className="space-y-2 mb-12">
+      <div className="space-y-3 mb-10">
         <div className="flex items-center gap-2">
           <span className="section-label">04 // Practice & Discipline</span>
           <span className="w-12 h-px bg-border" />
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-          Algorithmic Craft & Volume
-        </h2>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+            Algorithmic Craft & Volume
+          </h2>
+          {/* Codolio Data Source Attribution Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-1 border border-border font-mono text-xs text-muted-foreground self-start sm:self-auto">
+            <RefreshCw className="w-3 h-3 text-primary animate-spin-slow" />
+            <span>Source: <strong className="text-foreground">{codolioSyncInfo.source}</strong></span>
+            <span>• Synced {codolioSyncInfo.lastSynced}</span>
+          </div>
+        </div>
         <p className="text-muted-foreground max-w-2xl text-sm sm:text-base font-sans">
           Software engineering grounded in daily problem-solving rigor. Practicing data structures, algorithmic complexity, and mathematical optimization across global competitive platforms.
         </p>
@@ -23,19 +31,21 @@ export const PracticeSection: React.FC = () => {
 
       {/* Aggregate Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="workshop-card p-5 space-y-1">
-          <span className="font-mono text-[11px] text-muted-foreground uppercase flex items-center gap-1.5">
-            <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-            Verified Solved
+        {/* Primary 1000+ Metric */}
+        <div className="workshop-card p-5 space-y-1 border-primary/30 bg-gradient-to-br from-surface-2 to-primary/5">
+          <span className="font-mono text-[11px] text-primary uppercase font-bold flex items-center gap-1.5">
+            <CheckCircle className="w-3.5 h-3.5 text-primary" />
+            Total Solved (Codolio)
           </span>
           <span className="font-serif text-3xl sm:text-4xl font-bold text-foreground block">
             {codingStats.totalSolvedVerified}+
           </span>
           <span className="font-mono text-[11px] text-muted-foreground block">
-            Across 6 verified platforms
+            Verified across competitive engines
           </span>
         </div>
 
+        {/* CodeChef Rating */}
         <div className="workshop-card p-5 space-y-1">
           <span className="font-mono text-[11px] text-muted-foreground uppercase flex items-center gap-1.5">
             <Award className="w-3.5 h-3.5 text-amber-500" />
@@ -54,29 +64,34 @@ export const PracticeSection: React.FC = () => {
           </span>
         </div>
 
+        {/* LeetCode Active */}
         <div className="workshop-card p-5 space-y-1">
           <span className="font-mono text-[11px] text-muted-foreground uppercase flex items-center gap-1.5">
             <Code2 className="w-3.5 h-3.5 text-primary" />
-            LeetCode Count
+            LeetCode Practice
           </span>
           <span className="font-serif text-3xl sm:text-4xl font-bold text-foreground block">
             {codingStats.leetCodeSolved}+
           </span>
           <span className="font-mono text-[11px] text-muted-foreground block">
-            Rating: 1539 (Contest Active)
+            Contest Active (1539 Rating)
           </span>
         </div>
 
+        {/* Streak with Confirmation Notice */}
         <div className="workshop-card p-5 space-y-1">
           <span className="font-mono text-[11px] text-muted-foreground uppercase flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5 text-cyan-500" />
-            Active Platforms
+            <Flame className="w-3.5 h-3.5 text-rose-500" />
+            Practice Streak
           </span>
-          <span className="font-serif text-3xl sm:text-4xl font-bold text-foreground block">
-            {codingStats.activePlatformsCount}
-          </span>
-          <span className="font-mono text-[11px] text-muted-foreground block">
-            Profiles documented below
+          <div className="pt-1">
+            <span className="font-mono text-xs px-2 py-0.5 rounded bg-surface-1 text-muted-foreground border border-border-subtle inline-flex items-center gap-1">
+              <ShieldAlert className="w-3 h-3 text-amber-500" />
+              <span>CONTENT NEEDS CONFIRMATION</span>
+            </span>
+          </div>
+          <span className="font-mono text-[11px] text-muted-foreground block pt-1">
+            Awaiting exact live streak sync
           </span>
         </div>
       </div>

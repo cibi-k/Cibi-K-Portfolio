@@ -7,11 +7,12 @@ import { Award, Search, ShieldCheck, CheckCircle2, ExternalLink, Eye } from 'luc
 
 const categories: { id: CertificateCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All Credentials' },
-  { id: 'ai', label: 'Artificial Intelligence' },
-  { id: 'security', label: 'Cyber Security' },
+  { id: 'cloud', label: 'Cloud Architecture' },
+  { id: 'cybersecurity', label: 'Cybersecurity' },
+  { id: 'ai-ml', label: 'AI & Machine Learning' },
   { id: 'programming', label: 'Programming' },
+  { id: 'development', label: 'Software Development' },
   { id: 'hackathon', label: 'Hackathons' },
-  { id: 'software-dev', label: 'Software Engineering' },
 ];
 
 export const CredentialsSection: React.FC = () => {

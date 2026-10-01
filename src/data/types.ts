@@ -18,7 +18,7 @@ export interface PersonalInfo {
   location: string;
   locationState: string;
   email: string;
-  phone?: string; // Optional: displayed only if verified
+  phone?: string;
   website: string;
   canonicalUrl: string;
   headline: string;
@@ -45,7 +45,7 @@ export interface PersonalInfo {
 // ==========================================
 
 export type ProjectStatus = 'deployed' | 'completed' | 'concept' | 'prototype';
-export type ProjectCategory = 'fullstack' | 'ai-ml' | 'systems';
+export type ProjectCategory = 'fullstack' | 'ai-ml' | 'systems' | 'tooling';
 
 export interface ProjectMetric {
   label: string;
@@ -78,12 +78,30 @@ export interface ProjectCaseStudy {
     demoVideo?: string;
   };
   relatedHackathonId?: string;
+  relatedAchievementId?: string;
   thumbnailPlaceholderColor?: string;
 }
 
 // ==========================================
-// 3. HACKATHONS & ARENA
+// 3. HACKATHONS & MAJOR ACHIEVEMENTS
 // ==========================================
+
+export type HackathonStatus =
+  | 'WINNER'
+  | 'TOP PLACEMENT'
+  | 'FINALIST'
+  | 'PARTICIPANT'
+  | 'PROJECT / PITCH'
+  | 'RESULT NEEDS CONFIRMATION';
+
+export interface HackathonMedia {
+  teamPhoto?: string;
+  certificate?: string;
+  eventPhoto?: string;
+  projectScreenshot?: string;
+  presentationUrl?: string;
+  mediaPlaceholderNote?: string;
+}
 
 export interface HackathonOutcome {
   standing?: string;
@@ -104,16 +122,38 @@ export interface HackathonEntry {
   teamSize?: number;
   projectBuiltId: string; // Links to ProjectCaseStudy
   theme: string;
+  status: HackathonStatus;
+  isMajorAchievement: boolean;
   outcome: HackathonOutcome;
   description: string;
   technologies: string[];
   certificateId?: string; // Links to CertificateEntry
   presentationUrl?: string;
   evidenceAvailable: boolean;
+  media: HackathonMedia;
 }
 
 // ==========================================
-// 4. PRACTICE & CODING ACTIVITY
+// 4. OPEN SOURCE CONTRIBUTIONS
+// ==========================================
+
+export interface OpenSourceContribution {
+  id: string;
+  project: string;
+  repository: string;
+  repositoryUrl: string;
+  prNumber: string;
+  prUrl: string;
+  title: string;
+  contribution: string;
+  impact: string;
+  date: string;
+  status: 'ACCEPTED' | 'MERGED' | 'CONTRIBUTED';
+  technologies: string[];
+}
+
+// ==========================================
+// 5. PRACTICE, CODING & CODOLIO
 // ==========================================
 
 export interface HeatmapDay {
@@ -135,8 +175,16 @@ export interface LanguageStat {
   problemsCount?: number;
 }
 
+export interface CodolioSyncInfo {
+  source: string; // e.g. "Codolio"
+  lastSynced: string; // e.g. "October 2026"
+  profileUrl?: string;
+  totalProblemsSolved: number; // >1000
+  note: string;
+}
+
 export interface CodingStats {
-  totalSolvedVerified: number;
+  totalSolvedVerified: number; // 1000+
   activePlatformsCount: number;
   codeChefRating: number;
   codeChefStars: string;
@@ -144,10 +192,11 @@ export interface CodingStats {
   codeforcesSolved: number;
   gfgSolved: number;
   codingNinjasSolved: number;
-  currentStreakDays?: number | string; // 'CONTENT REQUIRED' if unconfirmed
+  currentStreakDays?: number | string; // 'CONTENT NEEDS CONFIRMATION'
   longestStreakDays?: number | string;
   difficulty?: DifficultyStats;
   languages?: LanguageStat[];
+  codolioSync?: CodolioSyncInfo;
 }
 
 export interface CodingProfileEntry {
@@ -165,7 +214,7 @@ export interface CodingProfileEntry {
 }
 
 // ==========================================
-// 5. CRAFT & SKILLS ECOSYSTEM
+// 6. CRAFT & SKILLS ECOSYSTEM
 // ==========================================
 
 export type SkillCategory =
@@ -180,13 +229,13 @@ export interface SkillItem {
   id: string;
   name: string;
   category: SkillCategory;
-  context: string; // How Cibi applies this
-  relatedProjectIds: string[]; // IDs from projects
+  context: string;
+  relatedProjectIds: string[];
   isPrimary: boolean;
 }
 
 // ==========================================
-// 6. JOURNEY, EXPERIENCE & EDUCATION
+// 7. JOURNEY, EXPERIENCE & EDUCATION
 // ==========================================
 
 export interface ExperienceEntry {
@@ -197,8 +246,9 @@ export interface ExperienceEntry {
   type: 'internship' | 'contract' | 'full-time';
   mode: 'remote' | 'onsite' | 'hybrid';
   startDate: string;
-  endDate: string; // e.g. "Present" or "Jun 2026"
+  endDate: string;
   isCurrent: boolean;
+  statusNote?: string; // e.g. "Incoming / Upcoming"
   description: string;
   responsibilities: string[];
   technologies: string[];
@@ -219,15 +269,18 @@ export interface EducationEntry {
 }
 
 // ==========================================
-// 7. CREDENTIALS & CERTIFICATES
+// 8. CREDENTIALS & CERTIFICATES
 // ==========================================
 
 export type CertificateCategory =
-  | 'ai'
+  | 'cloud'
+  | 'ai-ml'
   | 'programming'
-  | 'security'
-  | 'software-dev'
-  | 'hackathon';
+  | 'cybersecurity'
+  | 'development'
+  | 'internships'
+  | 'hackathon'
+  | 'other';
 
 export interface CertificateEntry {
   id: string;
@@ -235,7 +288,7 @@ export interface CertificateEntry {
   issuer: string;
   category: CertificateCategory;
   date?: string;
-  achievementLevel?: string; // e.g. "Elite-Gold"
+  achievementLevel?: string;
   description: string;
   verificationUrl?: string;
   credentialId?: string;
@@ -245,7 +298,7 @@ export interface CertificateEntry {
 }
 
 // ==========================================
-// 8. COMMUNICATION HUB
+// 9. COMMUNICATION HUB
 // ==========================================
 
 export type ContactCategory = 'direct' | 'build' | 'research' | 'social' | 'other';
@@ -256,7 +309,7 @@ export interface ContactDestination {
   label: string;
   value: string;
   href: string;
-  iconName: string; // Lucide icon identifier
+  iconName: string;
   copyable?: boolean;
   copyValue?: string;
   actionLabel: string;
@@ -265,13 +318,13 @@ export interface ContactDestination {
 }
 
 // ==========================================
-// 9. RELATIONSHIP GRAPH (3D LATTICE)
+// 10. RELATIONSHIP GRAPH (3D LATTICE)
 // ==========================================
 
 export interface RelationshipNode {
   id: string;
   label: string;
-  type: 'project' | 'skill' | 'hackathon' | 'achievement' | 'platform';
+  type: 'project' | 'skill' | 'hackathon' | 'achievement' | 'platform' | 'opensource';
   group: number;
   importance: number;
 }
@@ -279,7 +332,7 @@ export interface RelationshipNode {
 export interface RelationshipEdge {
   source: string;
   target: string;
-  relationship: 'built_with' | 'competed_at' | 'certified_in' | 'practiced_on';
+  relationship: 'built_with' | 'competed_at' | 'certified_in' | 'practiced_on' | 'contributed_to';
   weight: number;
 }
 

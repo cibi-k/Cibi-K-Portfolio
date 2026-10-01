@@ -178,6 +178,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
         <CommandSeparator />
 
+        {/* Open Source & Engineering */}
+        <CommandGroup heading="Open Source Contributions">
+          <CommandItem
+            onSelect={() => {
+              window.open('https://github.com/notepad-plus-plus/notepad-plus-plus/pull/18161', '_blank');
+              onOpenChange(false);
+            }}
+          >
+            <Github className="mr-2 h-4 w-4 text-emerald-500" />
+            <span>Notepad++ — Tamil UI Native Localization (PR #18161)</span>
+            <span className="ml-auto font-mono text-[10px] text-emerald-500 uppercase">Merged Upstream</span>
+          </CommandItem>
+        </CommandGroup>
+
+        <CommandSeparator />
+
         {/* Quick Actions */}
         <CommandGroup heading="Actions">
           <CommandItem onSelect={copyEmail}>
