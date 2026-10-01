@@ -187,8 +187,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             }}
           >
             <Github className="mr-2 h-4 w-4 text-emerald-500" />
-            <span>Notepad++ — Tamil UI Native Localization (PR #18161)</span>
-            <span className="ml-auto font-mono text-[10px] text-emerald-500 uppercase">Merged Upstream</span>
+            <span>Notepad++ — Tamil UI Localization (PR #18161)</span>
+            <span className="ml-auto font-mono text-[10px] text-emerald-500 uppercase">Accepted Upstream</span>
           </CommandItem>
         </CommandGroup>
 

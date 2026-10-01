@@ -1,12 +1,12 @@
 // src/data/coding-activity.ts
-import { CodingStats, CodingProfileEntry, HeatmapDay, CodolioSyncInfo } from './types';
+import { CodingStats, CodingProfileEntry, HeatmapDay, CodolioProfileInfo } from './types';
 
-export const codolioSyncInfo: CodolioSyncInfo = {
+export const codolioProfileInfo: CodolioProfileInfo = {
   source: 'Codolio',
-  lastSynced: 'October 2026',
-  profileUrl: 'https://codolio.com/', // Codolio profile sync integration
+  lastUpdated: 'October 2026',
+  profileUrl: 'https://codolio.com/',
   totalProblemsSolved: 1000, // Verified >1000 problems solved across platforms
-  note: 'Aggregated via Codolio multi-platform coding profile synchronization.',
+  note: 'Stats sourced from Codolio profile records across competitive platforms.',
   platformBreakdown: [
     { platform: 'LeetCode', solved: 200, rating: '1539' },
     { platform: 'CodeChef', solved: 150, rating: '1530 (2★)' },
@@ -29,7 +29,7 @@ export const codingStats: CodingStats = {
   codingNinjasSolved: 50,
   currentStreakDays: 'CONTENT NEEDS CONFIRMATION', // Unconfirmed exact active streak — clearly marked
   longestStreakDays: 'CONTENT NEEDS CONFIRMATION',
-  codolioSync: codolioSyncInfo,
+  codolioProfile: codolioProfileInfo,
   difficulty: {
     easy: 510,
     medium: 420,

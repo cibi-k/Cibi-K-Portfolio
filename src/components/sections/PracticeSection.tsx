@@ -1,8 +1,7 @@
-// src/components/sections/PracticeSection.tsx
 import React from 'react';
-import { codingStats, codingProfiles, codolioSyncInfo } from '@/data/coding-activity';
+import { codingStats, codingProfiles, codolioProfileInfo } from '@/data/coding-activity';
 import { CodingHeatmap } from '@/components/practice/CodingHeatmap';
-import { Code2, ExternalLink, Terminal, Flame, Award, CheckCircle, RefreshCw, ShieldAlert } from 'lucide-react';
+import { Code2, ExternalLink, Terminal, Flame, Award, CheckCircle, ShieldAlert } from 'lucide-react';
 
 export const PracticeSection: React.FC = () => {
   return (
@@ -19,9 +18,8 @@ export const PracticeSection: React.FC = () => {
           </h2>
           {/* Codolio Data Source Attribution Badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-1 border border-border font-mono text-xs text-muted-foreground self-start sm:self-auto">
-            <RefreshCw className="w-3 h-3 text-primary animate-spin-slow" />
-            <span>Source: <strong className="text-foreground">{codolioSyncInfo.source}</strong></span>
-            <span>• Synced {codolioSyncInfo.lastSynced}</span>
+            <span>Stats sourced from <strong className="text-foreground">{codolioProfileInfo.source}</strong> profile records</span>
+            <span>• {codolioProfileInfo.lastUpdated}</span>
           </div>
         </div>
         <p className="text-muted-foreground max-w-2xl text-sm sm:text-base font-sans">
@@ -35,7 +33,7 @@ export const PracticeSection: React.FC = () => {
         <div className="workshop-card p-5 space-y-1 border-primary/30 bg-gradient-to-br from-surface-2 to-primary/5">
           <span className="font-mono text-[11px] text-primary uppercase font-bold flex items-center gap-1.5">
             <CheckCircle className="w-3.5 h-3.5 text-primary" />
-            Total Solved (Codolio)
+            Problems Solved (Codolio-Sourced)
           </span>
           <span className="font-serif text-3xl sm:text-4xl font-bold text-foreground block">
             {codingStats.totalSolvedVerified}+

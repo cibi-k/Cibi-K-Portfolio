@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { personalInfo } from '@/data/personal';
 import { projects } from '@/data/projects';
 import { hackathons } from '@/data/hackathons';
-import { codingStats, codingProfiles, codolioSyncInfo } from '@/data/coding-activity';
+import { codingStats, codingProfiles, codolioProfileInfo } from '@/data/coding-activity';
 import { skills } from '@/data/skills';
 import { experiences } from '@/data/experience';
 import { education } from '@/data/education';
@@ -68,11 +68,11 @@ describe('Portfolio V2 Data Integrity & Final Content Verification', () => {
     expect(iit?.isMajorAchievement).toBe(false);
   });
 
-  it('should verify verified Codolio sync info and 1000+ solved metrics', () => {
+  it('should verify verified Codolio profile info and 1000+ solved metrics', () => {
     expect(codingStats.totalSolvedVerified).toBeGreaterThanOrEqual(1000);
     expect(codingStats.codeChefRating).toBe(1530);
-    expect(codolioSyncInfo.source).toBe('Codolio');
-    expect(codolioSyncInfo.totalProblemsSolved).toBeGreaterThanOrEqual(1000);
+    expect(codolioProfileInfo.source).toBe('Codolio');
+    expect(codolioProfileInfo.totalProblemsSolved).toBeGreaterThanOrEqual(1000);
     expect(codingProfiles.length).toBeGreaterThanOrEqual(6);
   });
 

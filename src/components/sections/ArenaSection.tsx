@@ -30,7 +30,7 @@ export const ArenaSection: React.FC = () => {
         return (
           <span className="font-mono text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/40 font-bold flex items-center gap-1.5 shadow-sm">
             <Trophy className="w-3.5 h-3.5" />
-            <span>WINNER — 1ST PLACE</span>
+            <span>WINNER</span>
           </span>
         );
       case 'TOP PLACEMENT':

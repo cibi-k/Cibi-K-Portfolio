@@ -16,10 +16,10 @@ export const hackathons: HackathonEntry[] = [
     status: 'WINNER',
     isMajorAchievement: true,
     outcome: {
-      standing: 'WINNER — 1st Place',
+      standing: 'WINNER',
       isWinner: true,
       awardTitle: 'Hackathon Winner',
-      details: 'Awarded 1st Place / Winner distinction following rigorous multi-round technical evaluation, architecture defense, and live prototype demonstration.',
+      details: 'Recognized as Winner for the AI Powered Growth Platform following technical evaluation, architecture review, and live prototype demonstration.',
     },
     description: 'An endurance programming hackathon evaluated by engineering faculty and industry evaluators. Built and presented an end-to-end vector knowledge retrieval application under time constraints.',
     technologies: ['python', 'chromadb', 'nlp', 'javascript', 'html-css'],

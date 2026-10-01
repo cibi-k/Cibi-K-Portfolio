@@ -138,7 +138,7 @@ export const CraftSection: React.FC = () => {
         <div className="space-y-2">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h4 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-              Notepad++ — Tamil UI Native Localization
+              Notepad++ — Tamil UI Localization Contribution
             </h4>
             <a
               href="https://github.com/notepad-plus-plus/notepad-plus-plus/pull/18161"
@@ -152,11 +152,11 @@ export const CraftSection: React.FC = () => {
           </div>
 
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            Authored, verified, and integrated comprehensive localized native Tamil translation strings for menus, dialogs, preferences, and editing utilities directly into the official Notepad++ repository.
+            Contributed native Tamil localization translations for Notepad++ interface strings via pull request #18161, accepted upstream into the official repository.
           </p>
 
           <div className="p-3 rounded-lg bg-surface-1/70 border border-border-subtle font-mono text-xs text-muted-foreground">
-            <strong className="text-foreground">Global User Impact:</strong> Direct native language accessibility for millions of Tamil-speaking developers and computer science students worldwide using the world’s most widely deployed Windows text editor.
+            <strong className="text-foreground">Impact:</strong> Enhances native language accessibility for Tamil-speaking developers and users across menus and dialogs.
           </div>
         </div>
       </div>

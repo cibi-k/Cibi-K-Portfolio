@@ -175,9 +175,9 @@ export interface LanguageStat {
   problemsCount?: number;
 }
 
-export interface CodolioSyncInfo {
+export interface CodolioProfileInfo {
   source: string; // e.g. "Codolio"
-  lastSynced: string; // e.g. "October 2026"
+  lastUpdated: string; // e.g. "October 2026"
   profileUrl?: string;
   totalProblemsSolved: number; // >1000
   note: string;
@@ -196,7 +196,7 @@ export interface CodingStats {
   longestStreakDays?: number | string;
   difficulty?: DifficultyStats;
   languages?: LanguageStat[];
-  codolioSync?: CodolioSyncInfo;
+  codolioProfile?: CodolioProfileInfo;
 }
 
 export interface CodingProfileEntry {
