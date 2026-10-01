@@ -28,6 +28,36 @@ export const hackathons: HackathonEntry[] = [
     media: {
       mediaPlaceholderNote: 'Official winning photograph, certificate scan, and team photo to be inserted upon upload.',
       presentationUrl: 'https://docs.google.com/presentation/d/13UqKjk06MVqDCD-hE9Nz3499Zo9xLAUcuctj5IF143c/edit?usp=sharing',
+      gallery: [
+        {
+          id: 'kpr-winning-photo',
+          type: 'event',
+          label: 'Winner Recognition & Award',
+          url: '/media/kpr-hackathon/winner-award.jpg',
+          altText: 'KPR Hackathon Winner trophy and presentation award ceremony',
+        },
+        {
+          id: 'kpr-team-photo',
+          type: 'team',
+          label: 'Engineering Team',
+          url: '/media/kpr-hackathon/team-photo.jpg',
+          altText: 'KPR Hackathon Winning project team',
+        },
+        {
+          id: 'kpr-certificate',
+          type: 'certificate',
+          label: 'Official Winner Certificate',
+          url: '/media/kpr-hackathon/winner-certificate.jpg',
+          altText: 'KPR Hackathon Winner official certificate of achievement',
+        },
+        {
+          id: 'kpr-screenshot',
+          type: 'screenshot',
+          label: 'AI Growth Platform Demo',
+          url: '/media/kpr-hackathon/platform-demo.jpg',
+          altText: 'AI Powered Growth Platform prototype interface screenshot',
+        },
+      ],
     },
   },
   {
@@ -52,6 +82,36 @@ export const hackathons: HackathonEntry[] = [
     evidenceAvailable: true,
     media: {
       mediaPlaceholderNote: 'Team photos, presentation slide deck, and participation certificate scan to be inserted upon upload.',
+      gallery: [
+        {
+          id: 'hackp-presentation-photo',
+          type: 'event',
+          label: 'Cyberdome Presentation',
+          url: '/media/hackp-cyberdome/cyberdome-presentation.jpg',
+          altText: 'HAC’KP Kerala Police Cyberdome Hackathon presentation session',
+        },
+        {
+          id: 'hackp-team-photo',
+          type: 'team',
+          label: 'ACPIA Development Team',
+          url: '/media/hackp-cyberdome/team-photo.jpg',
+          altText: 'ACPIA engineering team at Kerala Police Cyberdome',
+        },
+        {
+          id: 'hackp-acpia-screenshot',
+          type: 'screenshot',
+          label: 'ACPIA Multi-Agent Interface',
+          url: '/media/hackp-cyberdome/acpia-architecture.jpg',
+          altText: 'ACPIA multi-agent child protection investigation pipeline architecture',
+        },
+        {
+          id: 'hackp-certificate',
+          type: 'certificate',
+          label: 'Cyberdome Certificate',
+          url: '/media/hackp-cyberdome/cyberdome-certificate.jpg',
+          altText: 'HAC’KP Kerala Police Cyberdome certificate of participation and showcase',
+        },
+      ],
     },
   },
   {
@@ -80,6 +140,36 @@ export const hackathons: HackathonEntry[] = [
     media: {
       mediaPlaceholderNote: 'Event presentation photograph, finalist certificate scan, and team photo to be inserted upon upload.',
       presentationUrl: 'https://docs.google.com/presentation/d/1kWOl0nqPUAzvyFTJewb7fkXfbMeOjspjDJrLZ3-heYg/edit?usp=sharing',
+      gallery: [
+        {
+          id: 'nit-presentation-photo',
+          type: 'event',
+          label: 'National Finals Defense',
+          url: '/media/nit-trichy/finals-defense.jpg',
+          altText: 'NIT Trichy AI For ALL Ideathon National Finals presentation defense',
+        },
+        {
+          id: 'nit-team-photo',
+          type: 'team',
+          label: 'EduPulse Team',
+          url: '/media/nit-trichy/team-photo.jpg',
+          altText: 'EduPulse engineering team at NIT Trichy',
+        },
+        {
+          id: 'nit-certificate',
+          type: 'certificate',
+          label: 'Top 5 Finalist Certificate',
+          url: '/media/nit-trichy/finalist-certificate.jpg',
+          altText: 'NIT Trichy AI For ALL Ideathon Top 55 Finalist and Top 5 Education certificate',
+        },
+        {
+          id: 'nit-edupulse-screenshot',
+          type: 'screenshot',
+          label: 'EduPulse RAG Interface',
+          url: '/media/nit-trichy/edupulse-screenshot.jpg',
+          altText: 'EduPulse curriculum-aware conversational interface demo',
+        },
+      ],
     },
   },
 

@@ -291,6 +291,7 @@ export const ArenaSection: React.FC = () => {
           'Verified hackathon milestone documented in curriculum records.'
         }
         verificationUrl={selectedHackathon?.presentationUrl}
+        mediaItems={selectedHackathon?.media.gallery}
       />
     </section>
   );

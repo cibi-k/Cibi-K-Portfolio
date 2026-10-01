@@ -94,6 +94,15 @@ export type HackathonStatus =
   | 'PROJECT / PITCH'
   | 'RESULT NEEDS CONFIRMATION';
 
+export interface MediaItem {
+  id: string;
+  type: 'event' | 'team' | 'certificate' | 'screenshot' | 'presentation' | 'evidence';
+  label: string;
+  url: string;
+  caption?: string;
+  altText: string;
+}
+
 export interface HackathonMedia {
   teamPhoto?: string;
   certificate?: string;
@@ -101,6 +110,7 @@ export interface HackathonMedia {
   projectScreenshot?: string;
   presentationUrl?: string;
   mediaPlaceholderNote?: string;
+  gallery?: MediaItem[];
 }
 
 export interface HackathonOutcome {
