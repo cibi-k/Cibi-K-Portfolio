@@ -128,11 +128,17 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
         {/* Media Viewing Canvas */}
         <div className="space-y-4 pt-3 flex-1 flex flex-col justify-center">
           {items.length > 0 && currentItem && !imageErrors[currentItem.url] ? (
-            <div className="relative rounded-xl overflow-hidden border border-border bg-surface-1 flex items-center justify-center min-h-[300px] max-h-[60vh]">
+            <div
+              className={`relative rounded-xl overflow-hidden border border-border bg-surface-1 flex items-center justify-center transition-all duration-300 ${
+                isFullscreen ? 'min-h-[480px] max-h-[78vh] h-[75vh]' : 'min-h-[300px] max-h-[60vh]'
+              }`}
+            >
               <img
                 src={currentItem.url}
                 alt={currentItem.altText || currentItem.label || title}
-                className="w-full h-auto object-contain max-h-[58vh] select-none transition-opacity duration-200"
+                className={`w-full h-auto object-contain select-none transition-all duration-200 ${
+                  isFullscreen ? 'max-h-[74vh]' : 'max-h-[58vh]'
+                }`}
                 loading="lazy"
                 onError={() => setImageErrors((prev) => ({ ...prev, [currentItem.url]: true }))}
               />
@@ -143,16 +149,29 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                 <span className="capitalize">{currentItem.label || currentItem.type}</span>
               </div>
 
-              {/* Fullscreen Toggle Button */}
-              <button
-                type="button"
-                onClick={() => setIsFullscreen(!isFullscreen)}
-                className="absolute top-3 right-3 z-10 p-1.5 rounded-md bg-surface-2/90 backdrop-blur-md border border-border text-muted-foreground hover:text-foreground transition-colors"
-                title={isFullscreen ? 'Exit Fullscreen' : 'View Fullscreen'}
-                aria-label={isFullscreen ? 'Exit Fullscreen' : 'View Fullscreen'}
-              >
-                {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-              </button>
+              {/* Control Buttons (Fullscreen + Full-Res View) */}
+              <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+                <a
+                  href={currentItem.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 rounded-md bg-surface-2/90 backdrop-blur-md border border-border text-muted-foreground hover:text-foreground transition-colors"
+                  title="Open full resolution in new tab (inspect certificate details)"
+                  aria-label="Open full resolution in new tab"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen(!isFullscreen)}
+                  className="p-1.5 rounded-md bg-surface-2/90 backdrop-blur-md border border-border text-muted-foreground hover:text-foreground transition-colors"
+                  title={isFullscreen ? 'Exit Fullscreen' : 'View Fullscreen'}
+                  aria-label={isFullscreen ? 'Exit Fullscreen' : 'View Fullscreen'}
+                >
+                  {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                </button>
+              </div>
 
               {/* Prev / Next Arrows */}
               {items.length > 1 && (

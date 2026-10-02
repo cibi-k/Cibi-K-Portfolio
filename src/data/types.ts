@@ -304,6 +304,7 @@ export interface CertificateEntry {
   credentialId?: string;
   relatedHackathonId?: string;
   hasScan: boolean;
+  scanUrl?: string;
   featured: boolean;
 }
 

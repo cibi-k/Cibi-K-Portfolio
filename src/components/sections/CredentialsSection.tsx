@@ -137,6 +137,7 @@ export const CredentialsSection: React.FC = () => {
         issuer={activeCert?.issuer}
         description={activeCert?.description}
         verificationUrl={activeCert?.verificationUrl}
+        imageSrc={activeCert?.scanUrl}
       />
     </section>
   );
