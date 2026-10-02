@@ -4,7 +4,7 @@ import {
   FolderKanban,
   Trophy,
   Activity,
-  Wrench,
+  Flame,
   Mail,
   Search,
   Sun,
@@ -25,15 +25,17 @@ interface MobileBottomSheetProps {
 const primaryTabs = [
   { id: 'work', label: 'Work', icon: FolderKanban },
   { id: 'arena', label: 'Arena', icon: Trophy },
-  { id: 'practice', label: 'Practice', icon: Activity },
-  { id: 'craft', label: 'Craft', icon: Wrench },
-  { id: 'connect', label: 'Connect', icon: Mail },
+  { id: 'activity', label: 'Activity', icon: Activity },
+  { id: 'streak', label: 'Streak', icon: Flame },
+  { id: 'connect', label: 'Contact', icon: Mail },
 ];
 
 const secondarySections = [
   { id: 'identity', label: 'Overview & Bio' },
-  { id: 'journey', label: 'Journey & Education' },
+  { id: 'craft', label: 'Technical Arsenal' },
+  { id: 'journey', label: 'Experience & Academics' },
   { id: 'credentials', label: 'Credential Vault' },
+  { id: 'opensource', label: 'Open Source (Notepad++)' },
 ];
 
 export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
@@ -57,17 +59,17 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
       {/* Mobile Drawer Overlay */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden animate-fade-in"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden animate-fade-in"
           onClick={() => setDrawerOpen(false)}
         />
       )}
 
       {/* Expanded Sheet Modal */}
       {drawerOpen && (
-        <div className="fixed bottom-16 left-3 right-3 z-50 md:hidden bg-surface-2 border border-border rounded-2xl shadow-elevated p-5 animate-scale-in">
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-subtle">
+        <div className="fixed bottom-16 left-3 right-3 z-50 lg:hidden bg-black/95 border border-border rounded-2xl shadow-2xl p-5 animate-scale-in">
+          <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/60">
             <div>
-              <span className="font-serif text-lg font-bold">{personalInfo.name}</span>
+              <span className="font-display text-lg font-bold text-foreground">{personalInfo.name}</span>
               <p className="font-mono text-xs text-muted-foreground">Portfolio Directory</p>
             </div>
             <button
@@ -85,16 +87,16 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
                 setDrawerOpen(false);
                 onOpenCommandPalette();
               }}
-              className="flex items-center justify-center gap-2 px-3 py-2 text-xs font-mono rounded-lg bg-surface-1 hover:bg-surface-3 border border-border"
+              className="flex items-center justify-center gap-2 px-3 py-2 text-xs font-mono rounded-lg bg-surface-1 hover:bg-surface-2 border border-border text-foreground"
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5 text-primary" />
               <span>Search (⌘K)</span>
             </button>
             <button
               onClick={toggleTheme}
-              className="flex items-center justify-center gap-2 px-3 py-2 text-xs font-mono rounded-lg bg-surface-1 hover:bg-surface-3 border border-border"
+              className="flex items-center justify-center gap-2 px-3 py-2 text-xs font-mono rounded-lg bg-surface-1 hover:bg-surface-2 border border-border text-foreground"
             >
-              {isDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-indigo-400" />}
+              {isDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-primary" />}
               <span>{isDark ? 'Light' : 'Dark'} Mode</span>
             </button>
           </div>
@@ -121,7 +123,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
             href={personalInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-mono font-medium rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-mono font-semibold rounded-lg bg-primary text-black hover:opacity-90 transition-opacity"
           >
             <FileDown className="w-4 h-4" />
             <span>Download Official Résumé</span>
@@ -130,7 +132,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
       )}
 
       {/* Docked Mobile Bottom Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-surface-2/95 backdrop-blur-md border-t border-border px-3 py-2 flex items-center justify-around shadow-soft">
+      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-black/95 backdrop-blur-md border-t border-border px-3 py-2 flex items-center justify-around shadow-2xl">
         {primaryTabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeSection === tab.id;

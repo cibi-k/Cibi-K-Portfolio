@@ -1,5 +1,10 @@
-/* The Workshop — Typography & Global Foundations */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* ============================================
+   CIBI K — PORTFOLIO VISUAL SYSTEM
+   Pure black foundation. Cyan accent. 
+   Typography-driven hierarchy.
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,86 +12,94 @@
 
 @layer base {
   :root {
-    /* Editorial Studio — Light Theme */
-    --background: 40 15% 96%;           /* Warm architectural off-white / canvas */
-    --foreground: 240 12% 12%;          /* Deep, rich dark typography */
-    
-    --surface-1: 40 12% 92%;
-    --surface-2: 0 0% 100%;             /* Crisp white card surface */
-    --surface-3: 40 8% 98%;
-    
-    --card: 0 0% 100%;
-    --card-foreground: 240 12% 12%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 12% 12%;
-    
-    --primary: 245 60% 52%;             /* Electric Indigo (Deep & authoritative) */
-    --primary-foreground: 0 0% 100%;
-    --primary-muted: 245 40% 92%;
-    
-    --secondary: 40 10% 90%;
-    --secondary-foreground: 240 12% 12%;
-    
-    --muted: 40 8% 92%;
-    --muted-foreground: 240 6% 45%;
-    
-    --accent: 245 60% 52%;
-    --accent-foreground: 0 0% 100%;
-    --accent-subtle: 245 35% 93%;
-    
-    --destructive: 0 74% 50%;
-    --destructive-foreground: 0 0% 100%;
-    
-    --border: 40 8% 87%;
-    --border-subtle: 40 8% 91%;
-    --input: 40 8% 87%;
-    --ring: 245 60% 52%;
-    --radius: 0.875rem;
+    /* === DARK FOUNDATION (Primary Experience) === */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 93%;
 
-    --shadow-soft: 0 2px 10px -2px rgba(40, 25, 10, 0.05), 0 1px 3px rgba(40, 25, 10, 0.03);
-    --shadow-elevated: 0 12px 30px -8px rgba(40, 25, 10, 0.08), 0 4px 10px -2px rgba(40, 25, 10, 0.04);
+    /* Surfaces — barely visible elevation hierarchy */
+    --surface-1: 0 0% 4%;
+    --surface-2: 0 0% 7%;
+    --surface-3: 0 0% 11%;
+
+    /* Cards */
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 93%;
+
+    /* Accent — Cyan (technical, precise, restrained) */
+    --primary: 192 91% 43%;
+    --primary-foreground: 0 0% 0%;
+    --primary-muted: 192 40% 8%;
+
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 93%;
+
+    /* Muted text hierarchy */
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 192 91% 43%;
+    --accent-foreground: 0 0% 0%;
+    --accent-subtle: 192 30% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders — nearly invisible */
+    --border: 0 0% 12%;
+    --border-subtle: 0 0% 7%;
+    --input: 0 0% 12%;
+    --ring: 192 91% 43%;
+    --radius: 0.5rem;
+
+    /* Shadows — minimal, ambient only */
+    --shadow-soft: none;
+    --shadow-elevated: 0 16px 48px -12px rgba(0, 0, 0, 0.8);
+
+    /* Heatmap intensity scale */
+    --heatmap-0: 0 0% 7%;
+    --heatmap-1: 192 40% 15%;
+    --heatmap-2: 192 60% 25%;
+    --heatmap-3: 192 80% 35%;
+    --heatmap-4: 192 91% 43%;
   }
 
-  .dark {
-    /* Deep Workshop — Dark Theme */
-    --background: 240 12% 6%;           /* Warm near-black */
-    --foreground: 40 8% 92%;            /* Warm near-white */
-    
-    --surface-1: 240 10% 9%;
-    --surface-2: 240 8% 13%;            /* Workshop card surface */
-    --surface-3: 240 6% 17%;
-    
-    --card: 240 8% 11%;
-    --card-foreground: 40 8% 92%;
-    
-    --popover: 240 9% 10%;
-    --popover-foreground: 40 8% 92%;
-    
-    --primary: 245 65% 62%;             /* Electric Indigo (Luminous in the dark) */
-    --primary-foreground: 240 12% 6%;
-    --primary-muted: 245 35% 18%;
-    
-    --secondary: 240 8% 15%;
-    --secondary-foreground: 40 8% 92%;
-    
-    --muted: 240 6% 15%;
-    --muted-foreground: 240 6% 58%;
-    
-    --accent: 245 65% 62%;
-    --accent-foreground: 240 12% 6%;
-    --accent-subtle: 245 30% 16%;
-    
-    --destructive: 0 62% 45%;
+  /* Light theme (secondary, restrained) */
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+    --surface-1: 0 0% 95%;
+    --surface-2: 0 0% 100%;
+    --surface-3: 0 0% 92%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 192 91% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 192 30% 93%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 192 91% 36%;
+    --accent-foreground: 0 0% 100%;
+    --accent-subtle: 192 20% 94%;
+    --destructive: 0 74% 50%;
     --destructive-foreground: 0 0% 100%;
-    
-    --border: 240 8% 17%;
-    --border-subtle: 240 6% 12%;
-    --input: 240 8% 17%;
-    --ring: 245 65% 62%;
-
-    --shadow-soft: 0 2px 12px -2px rgba(0, 0, 0, 0.4);
-    --shadow-elevated: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+    --border: 0 0% 90%;
+    --border-subtle: 0 0% 93%;
+    --input: 0 0% 90%;
+    --ring: 192 91% 36%;
+    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-elevated: 0 12px 36px -8px rgba(0,0,0,0.08);
+    --heatmap-0: 0 0% 93%;
+    --heatmap-1: 192 40% 85%;
+    --heatmap-2: 192 60% 70%;
+    --heatmap-3: 192 80% 50%;
+    --heatmap-4: 192 91% 36%;
   }
 }
 
@@ -94,10 +107,10 @@
   * {
     @apply border-border;
   }
-  
+
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary;
-    transition: background-color 0.35s ease, color 0.25s ease;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -105,13 +118,20 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: #000;
   }
 
-  h1, h2, h3 {
-    letter-spacing: -0.015em;
+  ::selection {
+    background-color: hsl(192 91% 43% / 0.2);
+    color: hsl(192 91% 60%);
   }
 
-  /* Accessibility: Prefers reduced motion globally */
+  /* Typography tracking */
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+
+  /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -119,67 +139,194 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 }
 
-@layer utilities {
-  /* The Workshop Architectural Surfaces */
-  .workshop-card {
-    background-color: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    box-shadow: var(--shadow-soft);
-    border-radius: var(--radius);
-  }
-
-  .workshop-panel {
-    background-color: hsl(var(--surface-1));
-    border: 1px solid hsl(var(--border-subtle));
-    border-radius: var(--radius);
-  }
-
-  .workshop-subtle-border {
-    border: 1px solid hsl(var(--border-subtle));
-  }
-
-  /* 4-Tier Hover System */
-  .hover-tier-1 {
-    @apply transition-colors duration-200 hover:text-foreground;
-  }
-
-  .hover-tier-2 {
-    @apply transition-transform duration-200 ease-workshop-out hover:-translate-y-0.5;
-  }
-
-  .hover-tier-3 {
-    @apply transition-all duration-300 ease-workshop-out hover:-translate-y-1 hover:shadow-md hover:border-primary/40;
-  }
-
-  .hover-tier-4 {
-    @apply transition-all duration-300 ease-workshop-out hover:-translate-y-1.5 hover:scale-[1.01] hover:border-primary/60;
-  }
-
-  /* Section Framing */
+@layer components {
+  /* =========================================
+     SECTION LAYOUT
+     ========================================= */
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28;
+    @apply max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-24 lg:py-32;
   }
 
   .section-label {
-    @apply font-mono text-xs uppercase tracking-widest text-primary font-medium;
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground font-medium;
   }
 
-  /* Custom Workshop Scrollbar */
+  .section-number {
+    @apply font-mono text-[11px] text-primary/60 tabular-nums;
+  }
+
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-foreground leading-[1.1];
+  }
+
+  .section-divider {
+    @apply w-full h-px bg-border;
+  }
+
+  /* =========================================
+     SCROLL REVEAL SYSTEM
+     ========================================= */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 100ms; }
+  .reveal-delay-2 { transition-delay: 200ms; }
+  .reveal-delay-3 { transition-delay: 300ms; }
+  .reveal-delay-4 { transition-delay: 400ms; }
+  .reveal-delay-5 { transition-delay: 500ms; }
+  .reveal-delay-6 { transition-delay: 600ms; }
+
+  /* Scale variant */
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* =========================================
+     INTERACTIVE SURFACES
+     ========================================= */
+  .surface-interactive {
+    @apply border border-border rounded-lg transition-all duration-300;
+    background-color: hsl(var(--card));
+  }
+
+  .surface-interactive:hover {
+    border-color: hsl(var(--border) / 0.5);
+    background-color: hsl(var(--surface-2));
+  }
+
+  /* Project card hover */
+  .project-card {
+    @apply border border-border/50 rounded-lg transition-all duration-500 cursor-pointer relative overflow-hidden;
+    background-color: hsl(var(--card));
+  }
+
+  .project-card:hover {
+    border-color: hsl(var(--primary) / 0.25);
+    transform: translateY(-2px);
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.03) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .project-card:hover::after {
+    opacity: 1;
+  }
+
+  /* =========================================
+     HEATMAP CELLS
+     ========================================= */
+  .heatmap-cell {
+    @apply rounded-[3px] transition-all duration-200 cursor-pointer;
+  }
+
+  .heatmap-cell:hover {
+    transform: scale(1.5);
+    box-shadow: 0 0 8px hsl(var(--primary) / 0.3);
+  }
+
+  .heatmap-0 { background-color: hsl(var(--heatmap-0)); }
+  .heatmap-1 { background-color: hsl(var(--heatmap-1)); }
+  .heatmap-2 { background-color: hsl(var(--heatmap-2)); }
+  .heatmap-3 { background-color: hsl(var(--heatmap-3)); }
+  .heatmap-4 { background-color: hsl(var(--heatmap-4)); }
+}
+
+@layer utilities {
+  /* Display font utility */
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Streak pulse animation */
+  @keyframes streak-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .animate-streak-pulse {
+    animation: streak-pulse 2s ease-in-out infinite;
+  }
+
+  /* Subtle glow for accent elements */
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
+  }
+
+  /* Custom scrollbar — minimal */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--muted-foreground) / 0.25);
+    background: hsl(var(--muted-foreground) / 0.2);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.5);
+    background: hsl(var(--primary) / 0.4);
+  }
+
+  /* Hide scrollbar utility */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Border gradient bottom */
+  .border-gradient-b {
+    position: relative;
+  }
+  .border-gradient-b::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
   }
 }

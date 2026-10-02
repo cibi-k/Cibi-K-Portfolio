@@ -9,15 +9,15 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-border-subtle bg-surface-1/40 py-12 pb-24 md:pb-12 text-xs font-mono text-muted-foreground">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <footer className="border-t border-border/80 bg-black py-12 pb-24 md:pb-12 text-xs font-mono text-muted-foreground">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Left: Brand Monogram & Status */}
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded-full bg-primary/10 border border-primary/25 flex items-center justify-center">
-            <span className="font-serif font-bold text-primary text-xs">C</span>
+            <span className="font-display font-bold text-primary text-xs">C</span>
           </div>
           <div>
-            <p className="font-serif text-sm font-semibold text-foreground">
+            <p className="font-display text-sm font-bold text-foreground">
               {personalInfo.name}
             </p>
             <p className="text-[11px] text-muted-foreground">
@@ -27,12 +27,12 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Center: Social Quick Links */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
             href="https://github.com/cibi-k"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-surface-1 hover:bg-surface-3 text-muted-foreground hover:text-foreground transition-colors border border-border"
+            className="p-2 rounded-lg bg-surface-1 hover:bg-surface-2 text-muted-foreground hover:text-foreground transition-colors border border-border"
             aria-label="GitHub Profile"
           >
             <Github className="w-3.5 h-3.5" />
@@ -41,14 +41,14 @@ export const Footer: React.FC = () => {
             href="https://www.linkedin.com/in/cibi-k/"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-surface-1 hover:bg-surface-3 text-muted-foreground hover:text-foreground transition-colors border border-border"
+            className="p-2 rounded-lg bg-surface-1 hover:bg-surface-2 text-muted-foreground hover:text-foreground transition-colors border border-border"
             aria-label="LinkedIn Profile"
           >
             <Linkedin className="w-3.5 h-3.5" />
           </a>
           <a
             href="mailto:kcibiofficial@gmail.com"
-            className="p-2 rounded-lg bg-surface-1 hover:bg-surface-3 text-muted-foreground hover:text-foreground transition-colors border border-border"
+            className="p-2 rounded-lg bg-surface-1 hover:bg-surface-2 text-muted-foreground hover:text-foreground transition-colors border border-border"
             aria-label="Email Inquiries"
           >
             <Mail className="w-3.5 h-3.5" />
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
           <span>© {new Date().getFullYear()} Cibi K.</span>
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 hover:bg-surface-3 text-muted-foreground hover:text-foreground border border-border transition-colors text-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 hover:bg-surface-2 text-muted-foreground hover:text-foreground border border-border transition-colors text-xs"
             aria-label="Back to top"
           >
             <span>Top</span>

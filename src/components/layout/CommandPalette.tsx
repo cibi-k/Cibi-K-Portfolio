@@ -99,25 +99,33 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <Trophy className="mr-2 h-4 w-4 text-amber-500" />
             <span>Arena — Hackathons & Competitions</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('practice')}>
-            <Activity className="mr-2 h-4 w-4 text-emerald-500" />
-            <span>Practice — Coding Activity & Stats</span>
+          <CommandItem onSelect={() => navigateToSection('activity')}>
+            <Activity className="mr-2 h-4 w-4 text-primary" />
+            <span>04 — Coding Activity & Heatmap</span>
+          </CommandItem>
+          <CommandItem onSelect={() => navigateToSection('streak')}>
+            <span className="w-4 h-4 flex items-center justify-center mr-2 text-primary font-mono text-xs">05</span>
+            <span>05 — Coding Streak & Discipline</span>
           </CommandItem>
           <CommandItem onSelect={() => navigateToSection('craft')}>
-            <Wrench className="mr-2 h-4 w-4 text-cyan-500" />
-            <span>Craft — Skills & Ecosystem</span>
+            <Wrench className="mr-2 h-4 w-4 text-cyan-400" />
+            <span>06 — Craft — Skills & Ecosystem</span>
           </CommandItem>
           <CommandItem onSelect={() => navigateToSection('journey')}>
-            <Milestone className="mr-2 h-4 w-4 text-indigo-400" />
-            <span>Journey — Experience & Education</span>
+            <Milestone className="mr-2 h-4 w-4 text-primary" />
+            <span>07 — Journey — Experience & Education</span>
           </CommandItem>
           <CommandItem onSelect={() => navigateToSection('credentials')}>
-            <FileCheck className="mr-2 h-4 w-4 text-rose-500" />
-            <span>Credentials — Vault & Certifications</span>
+            <FileCheck className="mr-2 h-4 w-4 text-primary" />
+            <span>08 — Credentials — Vault & Certifications</span>
+          </CommandItem>
+          <CommandItem onSelect={() => navigateToSection('opensource')}>
+            <span className="w-4 h-4 flex items-center justify-center mr-2 text-emerald-400 font-mono text-xs">09</span>
+            <span>09 — Open Source (Notepad++ PR #18161)</span>
           </CommandItem>
           <CommandItem onSelect={() => navigateToSection('connect')}>
             <Mail className="mr-2 h-4 w-4 text-primary" />
-            <span>Connect — Communication Hub</span>
+            <span>10 — Contact & Dispatch Hub</span>
           </CommandItem>
         </CommandGroup>
 

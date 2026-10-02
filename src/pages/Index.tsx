@@ -4,10 +4,12 @@ import { WorkshopShell } from '@/components/layout/WorkshopShell';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { WorkSection } from '@/components/sections/WorkSection';
 import { ArenaSection } from '@/components/sections/ArenaSection';
-import { PracticeSection } from '@/components/sections/PracticeSection';
+import { CodingActivitySection } from '@/components/sections/CodingActivitySection';
+import { CodingStreakSection } from '@/components/sections/CodingStreakSection';
 import { CraftSection } from '@/components/sections/CraftSection';
 import { JourneySection } from '@/components/sections/JourneySection';
 import { CredentialsSection } from '@/components/sections/CredentialsSection';
+import { OpenSourceSection } from '@/components/sections/OpenSourceSection';
 import { CommunicationHub } from '@/components/sections/CommunicationHub';
 
 const Index: React.FC = () => {
@@ -30,28 +32,34 @@ const Index: React.FC = () => {
 
   return (
     <WorkshopShell>
-      {/* 01: Identity, Narrative & 3D Lattice */}
+      {/* 01: Hero / Narrative */}
       <HeroSection isDark={isDark} />
 
-      {/* 02: Workpieces & Deep Case Studies */}
+      {/* 02: Selected Work & Deep Case Studies */}
       <WorkSection />
 
-      {/* 03: Competitive Arenas & Hackathon Records */}
+      {/* 03: Competitive Arenas & Hackathon Honors */}
       <ArenaSection />
 
-      {/* 04: Algorithmic Practice, Heatmap & Metrics */}
-      <PracticeSection />
+      {/* 04: Coding Activity — 16-Week Heatmap Matrix */}
+      <CodingActivitySection />
 
-      {/* 05: Technical Ecosystem & Linked Skills */}
+      {/* 05: Coding Streak — Circular Endurance & Consistency Pulse */}
+      <CodingStreakSection />
+
+      {/* 06: Technical Arsenal & Linked Skills */}
       <CraftSection />
 
-      {/* 06: Trajectory, Internships & Academic Education */}
+      {/* 07: Professional Trajectory, Internships & Education */}
       <JourneySection />
 
-      {/* 07: Credential Vault & Document Proof */}
+      {/* 08: Credential Vault & Document Proof */}
       <CredentialsSection />
 
-      {/* 08: Multi-Tier Communication Hub & Dispatch Terminal */}
+      {/* 09: Open Source — Upstream Community Contributions */}
+      <OpenSourceSection />
+
+      {/* 10: Communication Hub & Direct Transmission Terminal */}
       <CommunicationHub />
     </WorkshopShell>
   );

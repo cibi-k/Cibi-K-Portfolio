@@ -100,14 +100,14 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={`bg-surface-2 border-border shadow-elevated transition-all duration-300 p-6 ${
+        className={`bg-black/95 border-border/80 shadow-2xl transition-all duration-300 p-6 ${
           isFullscreen
             ? 'max-w-[95vw] h-[92vh] flex flex-col justify-between'
             : 'max-w-3xl max-h-[90vh] overflow-y-auto'
         }`}
       >
         {/* Header */}
-        <DialogHeader className="space-y-1 border-b border-border pb-3 pr-8">
+        <DialogHeader className="space-y-1 border-b border-border/60 pb-3 pr-8">
           <div className="flex items-center justify-between flex-wrap gap-2">
             {issuer && (
               <p className="font-mono text-xs text-primary uppercase tracking-wider font-semibold">
@@ -120,7 +120,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
               </span>
             )}
           </div>
-          <DialogTitle className="font-serif text-2xl font-bold tracking-tight text-foreground">
+          <DialogTitle className="font-display text-2xl font-bold tracking-tight text-foreground">
             {title}
           </DialogTitle>
         </DialogHeader>
@@ -252,7 +252,7 @@ export const MediaLightbox: React.FC<MediaLightboxProps> = ({
                 href={verificationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-black font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 <span>External Evidence / Verification Source</span>
                 <ExternalLink className="w-3.5 h-3.5" />

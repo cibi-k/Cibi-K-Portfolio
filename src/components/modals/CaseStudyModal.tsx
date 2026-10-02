@@ -25,10 +25,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[88vh] overflow-y-auto p-6 md:p-8 bg-surface-2 border-border shadow-elevated">
-        <DialogHeader className="space-y-2 border-b border-border pb-4">
+      <DialogContent className="max-w-3xl max-h-[88vh] overflow-y-auto p-6 md:p-8 bg-black/95 border border-border/80 shadow-2xl">
+        <DialogHeader className="space-y-2 border-b border-border/60 pb-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
+            <span className="font-mono text-xs uppercase tracking-wider text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20 font-semibold">
               {project.category}
             </span>
             <span className="font-mono text-xs text-muted-foreground">
@@ -36,7 +36,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             </span>
           </div>
 
-          <DialogTitle className="font-serif text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+          <DialogTitle className="font-display text-2xl md:text-3xl font-bold tracking-tight text-foreground">
             {project.title}
           </DialogTitle>
 
@@ -48,11 +48,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         <div className="space-y-6 pt-4 text-sm">
           {/* Metrics bar if available */}
           {project.metrics && project.metrics.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-1 border border-border-subtle">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-1 border border-border/60">
               {project.metrics.map((m, idx) => (
                 <div key={idx}>
                   <p className="font-mono text-[11px] text-muted-foreground uppercase">{m.label}</p>
-                  <p className="font-serif text-base font-semibold text-foreground mt-0.5">{m.value}</p>
+                  <p className="font-display text-base font-bold text-foreground mt-0.5">{m.value}</p>
                 </div>
               ))}
             </div>
@@ -60,8 +60,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
           {/* Problem vs Solution Grid */}
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-surface-1/60 border border-border-subtle space-y-2">
-              <div className="flex items-center gap-2 text-rose-500 font-mono text-xs font-semibold uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-surface-1/60 border border-border/60 space-y-2">
+              <div className="flex items-center gap-2 text-rose-400 font-mono text-xs font-semibold uppercase tracking-wider">
                 <AlertTriangle className="w-4 h-4" />
                 <span>The Problem</span>
               </div>
@@ -70,8 +70,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-1/60 border border-border-subtle space-y-2">
-              <div className="flex items-center gap-2 text-emerald-500 font-mono text-xs font-semibold uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-surface-1/60 border border-border/60 space-y-2">
+              <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-semibold uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>The Engineered Solution</span>
               </div>
@@ -82,7 +82,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
 
           {/* Architecture Breakdown */}
-          <div className="p-4 rounded-xl bg-surface-1/40 border border-border space-y-2">
+          <div className="p-4 rounded-xl bg-surface-1/40 border border-border/60 space-y-2">
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-semibold uppercase tracking-wider">
               <Layers className="w-4 h-4" />
               <span>System Architecture & Data Flow</span>
@@ -100,7 +100,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </h4>
               <ul className="grid sm:grid-cols-2 gap-2 text-xs text-muted-foreground">
                 {project.features.map((feat, i) => (
-                  <li key={i} className="flex items-start gap-2 p-2 rounded-lg bg-surface-1/50 border border-border-subtle">
+                  <li key={i} className="flex items-start gap-2 p-2 rounded-lg bg-surface-1/50 border border-border/40">
                     <span className="text-primary mt-0.5">▪</span>
                     <span>{feat}</span>
                   </li>
@@ -115,7 +115,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
                 Engineering Challenges Overcome
               </h4>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed p-3 rounded-lg bg-surface-1 border border-border-subtle">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed p-3 rounded-lg bg-surface-1 border border-border/40">
                 {project.challenges}
               </p>
             </div>
@@ -130,7 +130,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="font-mono text-xs px-2.5 py-1 rounded bg-surface-1 text-foreground border border-border"
+                  className="font-mono text-xs px-2.5 py-1 rounded bg-surface-1 text-foreground border border-border/60"
                 >
                   {tech}
                 </span>
@@ -139,13 +139,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
 
           {/* External Links / CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/60">
             {project.links.live && (
               <a
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-mono text-xs font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-black font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 <span>Launch Live System</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -157,9 +157,9 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 href={project.links.presentation}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-1 hover:bg-surface-3 border border-border text-foreground font-mono text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-1 hover:bg-surface-2 border border-border text-foreground font-mono text-xs font-medium transition-colors"
               >
-                <Presentation className="w-3.5 h-3.5" />
+                <Presentation className="w-3.5 h-3.5 text-primary" />
                 <span>Presentation Slides</span>
               </a>
             )}
@@ -169,7 +169,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-1 hover:bg-surface-3 border border-border text-foreground font-mono text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-1 hover:bg-surface-2 border border-border text-foreground font-mono text-xs font-medium transition-colors"
               >
                 <Github className="w-3.5 h-3.5" />
                 <span>Source Code</span>

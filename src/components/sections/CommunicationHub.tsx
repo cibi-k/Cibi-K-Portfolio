@@ -81,16 +81,17 @@ export const CommunicationHub: React.FC = () => {
   return (
     <section id="connect" className="section-container">
       {/* Section Header */}
-      <div className="space-y-2 mb-12">
-        <div className="flex items-center gap-2">
-          <span className="section-label">08 // Communication Hub</span>
-          <span className="w-12 h-px bg-border" />
+      <div className="space-y-3 mb-12">
+        <div className="flex items-center gap-3">
+          <span className="section-number">10</span>
+          <span className="w-8 h-px bg-border" />
+          <span className="section-label">Communication Hub</span>
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-          Let’s build something worth remembering.
+        <h2 className="section-title">
+          Initiate Dialogue & Transmission
         </h2>
         <p className="text-muted-foreground max-w-2xl text-sm sm:text-base font-sans">
-          Always open to discussing software engineering roles, hackathon collaborations, high-throughput architectures, or algorithmic challenges.
+          Always open to discussing software engineering internships, hackathon collaborations, high-throughput architectures, or algorithmic challenges.
         </p>
       </div>
 
@@ -99,7 +100,7 @@ export const CommunicationHub: React.FC = () => {
         <div className="lg:col-span-7 space-y-6">
           {/* DIRECT CATEGORY */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between pb-1 border-b border-border-subtle">
+            <div className="flex items-center justify-between pb-1 border-b border-border/60">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                 Direct Channels
               </span>
@@ -112,14 +113,14 @@ export const CommunicationHub: React.FC = () => {
                 return (
                   <div
                     key={contact.id}
-                    className="workshop-card p-4 hover-tier-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-surface-1 border border-border/80 hover:border-primary/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-surface-1 border border-border flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-black/60 border border-border flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4 text-primary" />
                       </div>
                       <div>
-                        <p className="font-serif font-bold text-sm text-foreground">
+                        <p className="font-display font-bold text-sm text-foreground">
                           {contact.label}
                         </p>
                         <p className="font-mono text-xs text-muted-foreground">
@@ -170,14 +171,14 @@ export const CommunicationHub: React.FC = () => {
                     href={contact.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="workshop-card p-3.5 hover-tier-2 flex items-center justify-between group"
+                    className="p-3.5 rounded-xl bg-surface-1 border border-border/80 hover:border-primary/40 hover:-translate-y-0.5 transition-all flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded bg-surface-1 border border-border flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded bg-black/60 border border-border flex items-center justify-center shrink-0">
                         <Icon className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-serif font-bold text-xs sm:text-sm text-foreground truncate group-hover:text-primary transition-colors">
+                        <p className="font-display font-bold text-xs sm:text-sm text-foreground truncate group-hover:text-primary transition-colors">
                           {contact.label}
                         </p>
                         <p className="font-mono text-[11px] text-muted-foreground truncate">
@@ -193,13 +194,13 @@ export const CommunicationHub: React.FC = () => {
           </div>
 
           {/* Dedicated Resume Download Banner */}
-          <div className="p-4 rounded-xl bg-surface-1 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-surface-1 border border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                 <FileText className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <p className="font-serif font-bold text-sm text-foreground">
+                <p className="font-display font-bold text-sm text-foreground">
                   Complete Curriculum Vitae
                 </p>
                 <p className="font-mono text-xs text-muted-foreground">
@@ -212,7 +213,7 @@ export const CommunicationHub: React.FC = () => {
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-mono font-medium rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-mono font-semibold rounded-lg bg-primary text-black hover:opacity-90 transition-opacity shrink-0"
             >
               <FileDown className="w-3.5 h-3.5" />
               <span>Download PDF</span>
@@ -221,9 +222,9 @@ export const CommunicationHub: React.FC = () => {
         </div>
 
         {/* Right Column: Dispatch Form Terminal (5 cols) */}
-        <div className="lg:col-span-5 workshop-card p-6 sm:p-7 space-y-4">
-          <div className="border-b border-border-subtle pb-3">
-            <h3 className="font-serif text-xl font-bold text-foreground">
+        <div className="lg:col-span-5 p-6 sm:p-7 rounded-xl bg-surface-1 border border-border/80 space-y-4">
+          <div className="border-b border-border/60 pb-3">
+            <h3 className="font-display text-xl font-bold text-foreground">
               Direct Transmission
             </h3>
             <p className="font-mono text-xs text-muted-foreground">

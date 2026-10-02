@@ -13,10 +13,12 @@ const SECTION_IDS = [
   'identity',
   'work',
   'arena',
-  'practice',
+  'activity',
+  'streak',
   'craft',
   'journey',
   'credentials',
+  'opensource',
   'connect',
 ];
 
