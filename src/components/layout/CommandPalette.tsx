@@ -1,5 +1,6 @@
 // src/components/layout/CommandPalette.tsx
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   CommandDialog,
   CommandInput,
@@ -13,6 +14,7 @@ import {
   FolderKanban,
   Trophy,
   Activity,
+  Flame,
   Wrench,
   Milestone,
   FileCheck,
@@ -23,7 +25,9 @@ import {
   Sun,
   Github,
   Linkedin,
-  Code2,
+  Sparkles,
+  GitPullRequest,
+  User,
   ExternalLink,
 } from 'lucide-react';
 import { projects } from '@/data/projects';
@@ -45,6 +49,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   isDark,
 }) => {
   const [copied, setCopied] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -58,12 +63,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return () => document.removeEventListener('keydown', down);
   }, [open, onOpenChange]);
 
-  const navigateToSection = (id: string) => {
+  const goToRoute = (path: string) => {
     onOpenChange(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigate(path);
   };
 
   const copyEmail = async () => {
@@ -81,168 +83,125 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Type a section, project, technology, or action..." />
+      <CommandInput placeholder="Search workspace pages, projects, hackathons, or actions..." />
       <CommandList className="max-h-[380px] overflow-y-auto">
-        <CommandEmpty>No matching records found in The Workshop.</CommandEmpty>
+        <CommandEmpty>No matching records found in Cibi's workspace.</CommandEmpty>
 
-        {/* Section Navigation */}
-        <CommandGroup heading="Sections">
-          <CommandItem onSelect={() => navigateToSection('identity')}>
-            <span className="w-5 h-5 flex items-center justify-center mr-2 text-primary font-mono text-xs">01</span>
-            <span>Identity & Overview</span>
+        {/* Multi-Page Navigation Group */}
+        <CommandGroup heading="Workspace Navigation">
+          <CommandItem onSelect={() => goToRoute('/')}>
+            <Sparkles className="mr-2 h-4 w-4 text-primary" />
+            <span>Overview & Home</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('work')}>
+          <CommandItem onSelect={() => goToRoute('/work')}>
             <FolderKanban className="mr-2 h-4 w-4 text-primary" />
-            <span>Work & Case Studies</span>
+            <span>Selected Work (/work)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('arena')}>
-            <Trophy className="mr-2 h-4 w-4 text-amber-500" />
-            <span>Arena — Hackathons & Competitions</span>
+          <CommandItem onSelect={() => goToRoute('/arena')}>
+            <Trophy className="mr-2 h-4 w-4 text-amber-400" />
+            <span>Competitive Arena (/arena)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('activity')}>
+          <CommandItem onSelect={() => goToRoute('/coding')}>
             <Activity className="mr-2 h-4 w-4 text-primary" />
-            <span>04 — Coding Activity & Heatmap</span>
+            <span>Coding Heatmap & Streak (/coding)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('streak')}>
-            <span className="w-4 h-4 flex items-center justify-center mr-2 text-primary font-mono text-xs">05</span>
-            <span>05 — Coding Streak & Discipline</span>
-          </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('craft')}>
+          <CommandItem onSelect={() => goToRoute('/skills')}>
             <Wrench className="mr-2 h-4 w-4 text-cyan-400" />
-            <span>06 — Craft — Skills & Ecosystem</span>
+            <span>Technical System & Arsenal (/skills)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('journey')}>
+          <CommandItem onSelect={() => goToRoute('/journey')}>
             <Milestone className="mr-2 h-4 w-4 text-primary" />
-            <span>07 — Journey — Experience & Education</span>
+            <span>Trajectory & Experience (/journey)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('credentials')}>
+          <CommandItem onSelect={() => goToRoute('/credentials')}>
             <FileCheck className="mr-2 h-4 w-4 text-primary" />
-            <span>08 — Credentials — Vault & Certifications</span>
+            <span>Credential Vault (/credentials)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('opensource')}>
-            <span className="w-4 h-4 flex items-center justify-center mr-2 text-emerald-400 font-mono text-xs">09</span>
-            <span>09 — Open Source (Notepad++ PR #18161)</span>
+          <CommandItem onSelect={() => goToRoute('/open-source')}>
+            <GitPullRequest className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>Open Source Contributions (/open-source)</span>
           </CommandItem>
-          <CommandItem onSelect={() => navigateToSection('connect')}>
+          <CommandItem onSelect={() => goToRoute('/about')}>
+            <User className="mr-2 h-4 w-4 text-primary" />
+            <span>About Cibi K (/about)</span>
+          </CommandItem>
+          <CommandItem onSelect={() => goToRoute('/contact')}>
             <Mail className="mr-2 h-4 w-4 text-primary" />
-            <span>10 — Contact & Dispatch Hub</span>
+            <span>Contact & Transmission (/contact)</span>
           </CommandItem>
         </CommandGroup>
 
         <CommandSeparator />
 
-        {/* Projects */}
-        <CommandGroup heading="Projects & Work">
+        {/* Direct Project Pages */}
+        <CommandGroup heading="Project Deep Dives">
           {projects.map((proj) => (
             <CommandItem
               key={proj.id}
-              onSelect={() => {
-                navigateToSection('work');
-              }}
+              onSelect={() => goToRoute(`/work/${proj.id}`)}
             >
               <FolderKanban className="mr-2 h-4 w-4 text-muted-foreground" />
               <span>{proj.title}</span>
-              <span className="ml-auto font-mono text-xs text-muted-foreground">{proj.status}</span>
+              <span className="ml-auto font-mono text-[10px] text-primary">{proj.status}</span>
             </CommandItem>
           ))}
         </CommandGroup>
 
         <CommandSeparator />
 
-        {/* Hackathons */}
-        <CommandGroup heading="Hackathons">
+        {/* Direct Hackathon Pages */}
+        <CommandGroup heading="Arena Events & Records">
           {hackathons.map((h) => (
             <CommandItem
               key={h.id}
-              onSelect={() => {
-                navigateToSection('arena');
-              }}
+              onSelect={() => goToRoute(`/arena/${h.id}`)}
             >
-              <Trophy className="mr-2 h-4 w-4 text-amber-500" />
+              <Trophy className="mr-2 h-4 w-4 text-amber-400" />
               <span>{h.name}</span>
-              <span className="ml-auto font-mono text-xs text-muted-foreground">{h.institution.split('(')[0]}</span>
+              <span className="ml-auto font-mono text-[10px] text-muted-foreground">{h.status}</span>
             </CommandItem>
           ))}
         </CommandGroup>
 
         <CommandSeparator />
 
-        {/* Coding Profiles */}
-        <CommandGroup heading="Coding Platforms">
-          {codingProfiles.map((p) => (
-            <CommandItem
-              key={p.id}
-              onSelect={() => {
-                window.open(p.url, '_blank', 'noopener,noreferrer');
-                onOpenChange(false);
-              }}
-            >
-              <Code2 className="mr-2 h-4 w-4 text-muted-foreground" />
-              <span>{p.platform} ({p.handle})</span>
-              <ExternalLink className="ml-auto h-3.5 w-3.5 text-muted-foreground" />
-            </CommandItem>
-          ))}
-        </CommandGroup>
-
-        <CommandSeparator />
-
-        {/* Open Source & Engineering */}
-        <CommandGroup heading="Open Source Contributions">
-          <CommandItem
-            onSelect={() => {
-              window.open('https://github.com/notepad-plus-plus/notepad-plus-plus/pull/18161', '_blank');
-              onOpenChange(false);
-            }}
-          >
-            <Github className="mr-2 h-4 w-4 text-emerald-500" />
-            <span>Notepad++ — Tamil UI Localization (PR #18161)</span>
-            <span className="ml-auto font-mono text-[10px] text-emerald-500 uppercase">Accepted Upstream</span>
-          </CommandItem>
-        </CommandGroup>
-
-        <CommandSeparator />
-
-        {/* Quick Actions */}
-        <CommandGroup heading="Actions">
+        {/* Quick Utility Actions */}
+        <CommandGroup heading="Utility Actions">
           <CommandItem onSelect={copyEmail}>
-            <Copy className="mr-2 h-4 w-4 text-emerald-500" />
-            <span>{copied ? 'Email Copied!' : `Copy Email (${personalInfo.email})`}</span>
+            <Copy className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>{copied ? 'Copied Email to Clipboard!' : `Copy Email (${personalInfo.email})`}</span>
           </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              window.open(personalInfo.resumeUrl, '_blank');
-              onOpenChange(false);
-            }}
-          >
-            <Download className="mr-2 h-4 w-4 text-primary" />
-            <span>Download Résumé (PDF)</span>
+          <CommandItem onSelect={() => {
+            onOpenChange(false);
+            window.open(personalInfo.resumeUrl, '_blank');
+          }}>
+            <Download className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>Download Official Résumé (PDF)</span>
           </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              toggleTheme();
-              onOpenChange(false);
-            }}
-          >
+          <CommandItem onSelect={() => {
+            toggleTheme();
+            onOpenChange(false);
+          }}>
             {isDark ? (
-              <>
-                <Sun className="mr-2 h-4 w-4 text-amber-400" />
-                <span>Switch to Editorial Studio Light Mode</span>
-              </>
+              <Sun className="mr-2 h-4 w-4 text-amber-400" />
             ) : (
-              <>
-                <Moon className="mr-2 h-4 w-4 text-indigo-400" />
-                <span>Switch to Deep Workshop Dark Mode</span>
-              </>
+              <Moon className="mr-2 h-4 w-4 text-primary" />
             )}
+            <span>Toggle Visual Theme ({isDark ? 'Light Mode' : 'Dark Mode'})</span>
           </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              window.open('https://github.com/cibi-k/Cibi-K-Portfolio', '_blank');
-              onOpenChange(false);
-            }}
-          >
-            <Github className="mr-2 h-4 w-4" />
-            <span>View Portfolio GitHub Repository</span>
+          <CommandItem onSelect={() => {
+            onOpenChange(false);
+            window.open('https://github.com/cibi-k', '_blank');
+          }}>
+            <Github className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>Open GitHub Profile (cibi-k)</span>
+          </CommandItem>
+          <CommandItem onSelect={() => {
+            onOpenChange(false);
+            window.open('https://www.linkedin.com/in/cibi-k/', '_blank');
+          }}>
+            <Linkedin className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>Open LinkedIn Profile</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>

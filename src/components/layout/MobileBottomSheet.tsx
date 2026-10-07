@@ -1,5 +1,6 @@
 // src/components/layout/MobileBottomSheet.tsx
 import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   FolderKanban,
   Trophy,
@@ -12,65 +13,62 @@ import {
   X,
   FileDown,
   Layers,
+  Sparkles,
+  Milestone,
+  FileCheck,
+  GitPullRequest,
+  User,
 } from 'lucide-react';
 import { personalInfo } from '@/data/personal';
 
 interface MobileBottomSheetProps {
-  activeSection: string;
+  activeSection?: string;
   onOpenCommandPalette: () => void;
   toggleTheme: () => void;
   isDark: boolean;
 }
 
-const primaryTabs = [
-  { id: 'work', label: 'Work', icon: FolderKanban },
-  { id: 'arena', label: 'Arena', icon: Trophy },
-  { id: 'activity', label: 'Activity', icon: Activity },
-  { id: 'streak', label: 'Streak', icon: Flame },
-  { id: 'connect', label: 'Contact', icon: Mail },
+const primaryMobileTabs = [
+  { path: '/', label: 'Home', icon: Sparkles },
+  { path: '/work', label: 'Work', icon: FolderKanban },
+  { path: '/arena', label: 'Arena', icon: Trophy },
+  { path: '/coding', label: 'Coding', icon: Activity },
+  { path: '/contact', label: 'Contact', icon: Mail },
 ];
 
-const secondarySections = [
-  { id: 'identity', label: 'Overview & Bio' },
-  { id: 'craft', label: 'Technical Arsenal' },
-  { id: 'journey', label: 'Experience & Academics' },
-  { id: 'credentials', label: 'Credential Vault' },
-  { id: 'opensource', label: 'Open Source (Notepad++)' },
+const secondaryPages = [
+  { path: '/skills', label: 'System & Arsenal', icon: Layers },
+  { path: '/journey', label: 'Journey & Experience', icon: Milestone },
+  { path: '/credentials', label: 'Credential Vault', icon: FileCheck },
+  { path: '/open-source', label: 'Open Source', icon: GitPullRequest },
+  { path: '/about', label: 'About Cibi K', icon: User },
 ];
 
 export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
-  activeSection,
   onOpenCommandPalette,
   toggleTheme,
   isDark,
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-  const scrollTo = (id: string) => {
-    setDrawerOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const location = useLocation();
 
   return (
     <>
       {/* Mobile Drawer Overlay */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden animate-fade-in"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 lg:hidden animate-fade-in"
           onClick={() => setDrawerOpen(false)}
         />
       )}
 
       {/* Expanded Sheet Modal */}
       {drawerOpen && (
-        <div className="fixed bottom-16 left-3 right-3 z-50 lg:hidden bg-black/95 border border-border rounded-2xl shadow-2xl p-5 animate-scale-in">
+        <div className="fixed bottom-16 left-3 right-3 z-50 lg:hidden bg-[#07070A] border border-border/90 rounded-2xl shadow-2xl p-5 animate-scale-in">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/60">
             <div>
               <span className="font-display text-lg font-bold text-foreground">{personalInfo.name}</span>
-              <p className="font-mono text-xs text-muted-foreground">Portfolio Directory</p>
+              <p className="font-mono text-xs text-muted-foreground">Digital Workspace Directory</p>
             </div>
             <button
               onClick={() => setDrawerOpen(false)}
@@ -101,21 +99,33 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
             </button>
           </div>
 
-          {/* All Sections */}
+          {/* Extended Route Directory */}
           <div className="space-y-1 mb-4">
             <p className="font-mono text-[10px] uppercase text-muted-foreground tracking-wider mb-1.5">
-              Extended Directory
+              Extended Workspace Pages
             </p>
-            {secondarySections.map((sec) => (
-              <button
-                key={sec.id}
-                onClick={() => scrollTo(sec.id)}
-                className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-surface-1 transition-colors flex items-center justify-between"
-              >
-                <span>{sec.label}</span>
-                <span className="text-primary font-mono text-[10px]">→</span>
-              </button>
-            ))}
+            {secondaryPages.map((page) => {
+              const Icon = page.icon;
+              const isCurrent = location.pathname === page.path;
+              return (
+                <Link
+                  key={page.path}
+                  to={page.path}
+                  onClick={() => setDrawerOpen(false)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${
+                    isCurrent
+                      ? 'bg-primary/10 text-primary border border-primary/20'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-surface-1'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{page.label}</span>
+                  </div>
+                  <span className="font-mono text-[10px]">→</span>
+                </Link>
+              );
+            })}
           </div>
 
           {/* Resume Download Action */}
@@ -123,30 +133,30 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
             href={personalInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-mono font-semibold rounded-lg bg-primary text-black hover:opacity-90 transition-opacity"
+            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-mono font-semibold rounded-lg bg-primary text-white hover:opacity-90 transition-opacity"
           >
             <FileDown className="w-4 h-4" />
-            <span>Download Official Résumé</span>
+            <span>Download Official Résumé (PDF)</span>
           </a>
         </div>
       )}
 
       {/* Docked Mobile Bottom Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-black/95 backdrop-blur-md border-t border-border px-3 py-2 flex items-center justify-around shadow-2xl">
-        {primaryTabs.map((tab) => {
+      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[#000000]/95 backdrop-blur-md border-t border-border px-3 py-2 flex items-center justify-around shadow-2xl">
+        {primaryMobileTabs.map((tab) => {
           const Icon = tab.icon;
-          const isActive = activeSection === tab.id;
+          const isActive = location.pathname === tab.path || (tab.path !== '/' && location.pathname.startsWith(tab.path));
           return (
-            <button
-              key={tab.id}
-              onClick={() => scrollTo(tab.id)}
+            <Link
+              key={tab.path}
+              to={tab.path}
               className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-lg transition-colors ${
                 isActive ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Icon className="w-4 h-4" />
               <span className="text-[10px] font-mono leading-none">{tab.label}</span>
-            </button>
+            </Link>
           );
         })}
 

@@ -1,10 +1,12 @@
 // src/components/sections/ArenaSection.tsx
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { hackathons } from '@/data/hackathons';
 import { HackathonEntry } from '@/data/types';
 import { MediaLightbox } from '@/components/modals/MediaLightbox';
-import { Trophy, ExternalLink, Image, ChevronDown, ChevronUp, ShieldCheck, Presentation, Users } from 'lucide-react';
+import { Trophy, ExternalLink, Image, ChevronDown, ChevronUp, Presentation, ArrowUpRight } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { FloatingMediaPiece } from '@/components/media/FloatingMediaPiece';
 
 export const ArenaSection: React.FC = () => {
   const [selectedHackathon, setSelectedHackathon] = useState<HackathonEntry | null>(null);
@@ -15,7 +17,7 @@ export const ArenaSection: React.FC = () => {
   const participationArchive = hackathons.filter((h) => !h.isMajorAchievement);
 
   return (
-    <section id="arena" ref={ref} className="section-container border-b border-border-subtle">
+    <section id="arena" ref={ref} className="section-container border-b border-border/80">
       {/* Section Header */}
       <div className="space-y-3 mb-14">
         <div className="flex items-center gap-3">
@@ -23,12 +25,51 @@ export const ArenaSection: React.FC = () => {
           <span className="w-8 h-px bg-border" />
           <span className="section-label">Competitive Arenas & Hackathons</span>
         </div>
-        <h2 className="section-title">
-          National Hackathon Milestones & Evidence
-        </h2>
-        <p className="text-muted-foreground max-w-2xl text-sm sm:text-base font-sans">
-          Intensive 24-hour sprint engineering and national ideathon finals evaluated by industry judges, academic researchers, and law enforcement agencies.
-        </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="section-title">
+              National Hackathon Milestones & Evidence
+            </h2>
+            <p className="text-muted-foreground max-w-2xl text-sm sm:text-base font-sans pt-1">
+              Intensive 24-hour sprint engineering and national ideathon finals evaluated by industry judges, academic researchers, and law enforcement agencies.
+            </p>
+          </div>
+          <Link
+            to="/arena"
+            className="font-mono text-xs text-primary hover:underline inline-flex items-center gap-1.5 shrink-0"
+          >
+            <span>Open Dedicated Arena Page</span>
+            <span>→</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Floating Real Media Composition Banner */}
+      <div className="grid sm:grid-cols-3 gap-4 mb-12">
+        <FloatingMediaPiece
+          src="/media/kpr-hackathon/winner-certificate.jpg"
+          alt="KPR Hackathon 1st Prize Winner Official Certificate"
+          caption="KPR Hackathon 1st Prize Winner Certificate"
+          tag="Verified Win"
+          motionVariant="slow"
+          onClick={() => setSelectedHackathon(majorAchievements[0])}
+        />
+        <FloatingMediaPiece
+          src="/media/kpr-hackathon/event-award-photo.jpg"
+          alt="KPR TechRaga'26 Award Stage Presentation Ceremony"
+          caption="KPR TechRaga'26 Trophy Presentation Stage"
+          tag="Event Stage"
+          motionVariant="reverse"
+          onClick={() => setSelectedHackathon(majorAchievements[0])}
+        />
+        <FloatingMediaPiece
+          src="/media/nit-trichy/nit-trichy-team-campus.jpg"
+          alt="Team EduPulse at NIT Tiruchirappalli National Ideathon"
+          caption="Team EduPulse at NIT Trichy Campus Monument"
+          tag="Finals Team"
+          motionVariant="drift"
+          onClick={() => setSelectedHackathon(majorAchievements[2])}
+        />
       </div>
 
       {/* Primary Featured Honors Grid */}
@@ -40,14 +81,13 @@ export const ArenaSection: React.FC = () => {
           return (
             <div
               key={h.id}
-              className={`p-6 sm:p-7 rounded-xl bg-surface-1 border flex flex-col justify-between transition-all duration-300 relative overflow-hidden group ${
+              className={`p-6 sm:p-7 rounded-2xl bg-surface-1 border flex flex-col justify-between transition-all duration-300 relative overflow-hidden group ${
                 isWinner
-                  ? 'border-amber-500/40 bg-gradient-to-b from-amber-500/[0.03] to-surface-1'
-                  : 'border-border/80 hover:border-primary/40'
+                  ? 'border-amber-500/40 bg-gradient-to-b from-amber-500/[0.04] to-surface-1'
+                  : 'border-border/80 hover:border-primary/50'
               } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
               style={{ transitionDelay: `${idx * 100}ms` }}
             >
-              {/* Subtle top indicator bar */}
               <div
                 className={`absolute top-0 left-0 right-0 h-0.5 ${
                   isWinner ? 'bg-amber-400' : isTopPlacement ? 'bg-primary' : 'bg-border'
@@ -77,16 +117,20 @@ export const ArenaSection: React.FC = () => {
 
                 {/* Event Name & Institution */}
                 <div className="space-y-1">
-                  <h3 className="font-display text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {h.name}
-                  </h3>
+                  <Link
+                    to={`/arena/${h.id}`}
+                    className="font-display text-2xl font-bold text-foreground group-hover:text-primary transition-colors flex items-center justify-between"
+                  >
+                    <span>{h.name}</span>
+                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </Link>
                   <p className="font-mono text-xs text-muted-foreground">
                     {h.institution}
                   </p>
                 </div>
 
-                {/* Verified Standing / Award Title */}
-                <div className="p-3 rounded-lg bg-black/40 border border-border/60 space-y-1">
+                {/* Verified Standing */}
+                <div className="p-3 rounded-xl bg-black/60 border border-border/60 space-y-1">
                   <span className="font-mono text-[10px] uppercase text-primary font-semibold block">
                     Verified Standing
                   </span>
@@ -94,18 +138,16 @@ export const ArenaSection: React.FC = () => {
                     {h.outcome.awardTitle || h.outcome.standing}
                   </p>
                   {h.outcome.domainRank && (
-                    <p className="font-mono text-xs text-primary/90 font-medium">
+                    <p className="font-mono text-xs text-primary font-medium">
                       {h.outcome.domainRank}
                     </p>
                   )}
                 </div>
 
-                {/* Narrative Description */}
                 <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
                   {h.description}
                 </p>
 
-                {/* Applied Technologies */}
                 <div className="flex flex-wrap gap-1 pt-1">
                   {h.technologies.map((tech) => (
                     <span
@@ -120,27 +162,37 @@ export const ArenaSection: React.FC = () => {
 
               {/* Action Buttons */}
               <div className="pt-6 mt-4 border-t border-border/40 space-y-2">
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    to={`/arena/${h.id}`}
+                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-2 hover:bg-surface-3 border border-border text-foreground font-mono text-xs transition-colors"
+                  >
+                    <span>Full Record</span>
+                    <span>→</span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedHackathon(h)}
+                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 font-mono text-xs font-semibold transition-colors"
+                  >
+                    <Image className="w-3.5 h-3.5" />
+                    <span>Media ({h.media.gallery?.length || 0})</span>
+                  </button>
+                </div>
+
                 {h.presentationUrl && (
                   <a
                     href={h.presentationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-surface-2 hover:bg-surface-3 border border-border text-foreground font-mono text-xs transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-black/40 hover:bg-surface-2 border border-border text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
                   >
                     <Presentation className="w-3.5 h-3.5 text-primary" />
-                    <span>View Pitch Deck</span>
+                    <span>View Deck</span>
                     <ExternalLink className="w-3 h-3 ml-auto opacity-60" />
                   </a>
                 )}
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedHackathon(h)}
-                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 font-mono text-xs font-semibold transition-colors"
-                >
-                  <Image className="w-3.5 h-3.5" />
-                  <span>Evidence & Media ({h.media.gallery?.length || 0})</span>
-                </button>
               </div>
             </div>
           );
@@ -198,14 +250,13 @@ export const ArenaSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedHackathon(h)}
+                  <Link
+                    to={`/arena/${h.id}`}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface-3 border border-border font-mono text-xs text-foreground transition-colors"
                   >
-                    <Image className="w-3.5 h-3.5 text-primary" />
-                    <span>Evidence</span>
-                  </button>
+                    <span>Details</span>
+                    <span>→</span>
+                  </Link>
                 </div>
               </div>
             ))}
