@@ -1,11 +1,8 @@
 /* ============================================
-   CIBI K — PORTFOLIO VISUAL SYSTEM
-   Deep Pure-Black Canvas (#000000, #050505, #080808, #0B0B0D)
-   Restrained Ultraviolet / Electric Indigo Accent (#6D4AFF, #7857FF, #8B6CFF)
-   Typography-driven Hierarchy: Space Grotesk + Inter + JetBrains Mono
+   CIBI K (cibik.dev) — AURORA MIST & VELVET NIGHT
+   Light Mode: Aurora Mist (#F3F2FC) | Frosted Glass | #14162B | Indigo #5856D6 | Amber #F59E0B
+   Dark Mode: Velvet Night (#090A14) | Smoked Glass | #F5F7FF | Iris #818CF8 | Amber #FBBF24
    ============================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -13,328 +10,268 @@
 
 @layer base {
   :root {
-    /* === DEEP BLACK FOUNDATION === */
-    --background: 0 0% 0%;             /* #000000 */
-    --foreground: 0 0% 95%;             /* #F2F2F2 */
+    color-scheme: light;
 
-    /* Subtle dimensional dark surfaces */
-    --surface-1: 0 0% 2.5%;             /* #060607 */
-    --surface-2: 240 6% 4%;             /* #09090C */
-    --surface-3: 240 7% 6.5%;           /* #0F0F14 */
+    --canvas: #F3F2FC;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-inset: rgba(255, 255, 255, 0.55);
+    --ink-primary: #14162B;
+    --ink-secondary: #4E5370;
+    --hairline: rgba(255, 255, 255, 0.92);
+    --hairline-subtle: rgba(20, 22, 43, 0.1);
+    --iris: #5856D6;
+    --amber: #F59E0B;
+    --dot-color: rgba(20, 22, 43, 0.13);
+    --glass-bg: rgba(255, 255, 255, 0.75);
 
-    /* Cards */
-    --card: 240 6% 3.5%;                /* #08080B */
-    --card-foreground: 0 0% 95%;
-
-    --popover: 240 6% 3.5%;
-    --popover-foreground: 0 0% 95%;
-
-    /* ACCENT: Restrained Ultraviolet / Electric Indigo (#7857FF ~ 252 100% 67%) */
-    --primary: 252 100% 67%;
-    --primary-foreground: 0 0% 100%;
-    --primary-muted: 252 40% 12%;
-
-    --secondary: 240 6% 6%;
-    --secondary-foreground: 0 0% 95%;
-
-    /* Muted text hierarchy */
-    --muted: 240 6% 6%;
-    --muted-foreground: 240 4% 52%;
-
-    --accent: 252 100% 67%;
-    --accent-foreground: 0 0% 100%;
-    --accent-subtle: 252 40% 10%;
-
-    --destructive: 0 65% 52%;
-    --destructive-foreground: 0 0% 100%;
-
-    /* Borders: ultra-thin, nearly invisible */
-    --border: 240 6% 12%;               /* #1B1B22 */
-    --border-subtle: 240 6% 8%;         /* #121217 */
-    --input: 240 6% 12%;
-    --ring: 252 100% 67%;
-    --radius: 0.5rem;
-
-    /* Shadows: minimal, ambient only */
-    --shadow-soft: none;
-    --shadow-elevated: 0 20px 50px -15px rgba(0, 0, 0, 0.9);
-
-    /* Heatmap intensity scale: deep black -> ultraviolet */
-    --heatmap-0: 240 6% 6%;
-    --heatmap-1: 252 60% 20%;
-    --heatmap-2: 252 75% 36%;
-    --heatmap-3: 252 90% 52%;
-    --heatmap-4: 252 100% 67%;
-  }
-
-  /* Light theme: editorial inversion if activated */
-  .light {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 8%;
-    --surface-1: 0 0% 95%;
-    --surface-2: 0 0% 100%;
-    --surface-3: 0 0% 92%;
+    --background: 246 67% 97%;
+    --foreground: 235 37% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
-    --primary: 252 90% 56%;
+    --card-foreground: 235 37% 12%;
+    --primary: 241 61% 59%;
     --primary-foreground: 0 0% 100%;
-    --primary-muted: 252 30% 93%;
-    --secondary: 0 0% 95%;
-    --secondary-foreground: 0 0% 8%;
-    --muted: 0 0% 95%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 252 90% 56%;
-    --accent-foreground: 0 0% 100%;
-    --accent-subtle: 252 25% 94%;
-    --destructive: 0 74% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 90%;
-    --border-subtle: 0 0% 93%;
-    --input: 0 0% 90%;
-    --ring: 252 90% 56%;
-    --shadow-soft: 0 1px 3px rgba(0,0,0,0.04);
-    --shadow-elevated: 0 12px 36px -8px rgba(0,0,0,0.08);
-    --heatmap-0: 0 0% 92%;
-    --heatmap-1: 252 40% 82%;
-    --heatmap-2: 252 60% 68%;
-    --heatmap-3: 252 75% 54%;
-    --heatmap-4: 252 90% 45%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    --secondary: 244 40% 93%;
+    --secondary-foreground: 235 37% 12%;
+    --muted: 244 35% 92%;
+    --muted-foreground: 231 18% 37%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 235 37% 12%;
+    --border: 235 24% 88%;
+    --input: 235 24% 84%;
+    --ring: 241 61% 59%;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: #000000;
+  .dark {
+    color-scheme: dark;
+
+    --canvas: #090A14;
+    --surface: rgba(21, 23, 43, 0.78);
+    --surface-inset: rgba(28, 31, 56, 0.65);
+    --ink-primary: #F5F7FF;
+    --ink-secondary: #9CA3C4;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --hairline-subtle: rgba(255, 255, 255, 0.10);
+    --iris: #818CF8;
+    --amber: #FBBF24;
+    --dot-color: rgba(245, 247, 255, 0.11);
+    --glass-bg: rgba(21, 23, 43, 0.76);
+
+    --background: 235 38% 6%;
+    --foreground: 228 100% 98%;
+    --card: 235 34% 12%;
+    --card-foreground: 228 100% 98%;
+    --primary: 234 89% 74%;
+    --primary-foreground: 235 38% 6%;
+    --secondary: 235 30% 16%;
+    --secondary-foreground: 228 100% 98%;
+    --muted: 235 30% 16%;
+    --muted-foreground: 229 24% 69%;
+    --accent: 43 96% 56%;
+    --accent-foreground: 235 38% 6%;
+    --border: 235 24% 19%;
+    --input: 235 24% 22%;
+    --ring: 234 89% 74%;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #000000;
+    background-color: var(--canvas);
+    color: var(--ink-primary);
   }
 
-  ::selection {
-    background-color: hsl(252 100% 67% / 0.25);
-    color: hsl(252 100% 85%);
+  body {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   h1, h2, h3, h4 {
-    letter-spacing: -0.025em;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(88, 86, 214, 0.22);
+    color: var(--ink-primary);
+  }
+
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--iris);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-
-    .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-
-    .float-slow, .float-reverse, .float-drift {
-      animation: none !important;
-      transform: none !important;
     }
   }
 }
 
 @layer components {
-  /* =========================================
-     SECTION LAYOUT
-     ========================================= */
-  .section-container {
-    @apply max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-24 lg:py-32;
+  .page-container {
+    @apply max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-12;
   }
 
-  .section-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground font-medium;
+  /* Aurora Ambient Orbs + Precision Dot-Matrix Grid */
+  .bg-tech-dot-grid {
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(circle at 14% 20%, rgba(88, 86, 214, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 86% 26%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
+      radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
   }
 
-  .section-number {
-    @apply font-mono text-[11px] text-primary/70 tabular-nums;
+  .dark .bg-tech-dot-grid {
+    background-image:
+      radial-gradient(circle at 14% 20%, rgba(129, 140, 248, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 86% 26%, rgba(251, 191, 36, 0.12) 0%, transparent 40%),
+      radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
   }
 
-  .section-title {
-    @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-foreground leading-[1.1];
-  }
-
-  .section-divider {
-    @apply w-full h-px bg-border;
-  }
-
-  /* =========================================
-     SCROLL REVEAL SYSTEM
-     ========================================= */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-delay-1 { transition-delay: 100ms; }
-  .reveal-delay-2 { transition-delay: 200ms; }
-  .reveal-delay-3 { transition-delay: 300ms; }
-  .reveal-delay-4 { transition-delay: 400ms; }
-  .reveal-delay-5 { transition-delay: 500ms; }
-  .reveal-delay-6 { transition-delay: 600ms; }
-
-  /* =========================================
-     INTERACTIVE SURFACES
-     ========================================= */
-  .surface-interactive {
-    @apply border border-border rounded-lg transition-all duration-300;
-    background-color: hsl(var(--card));
-  }
-
-  .surface-interactive:hover {
-    border-color: hsl(var(--primary) / 0.3);
-    background-color: hsl(var(--surface-2));
-  }
-
-  .project-card {
-    @apply border border-border/60 rounded-xl transition-all duration-500 cursor-pointer relative overflow-hidden;
-    background-color: hsl(var(--card));
-  }
-
-  .project-card:hover {
-    border-color: hsl(var(--primary) / 0.4);
-    transform: translateY(-2px);
-  }
-
-  .project-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    background: radial-gradient(
-      circle at 80% 20%,
-      hsl(var(--primary) / 0.08) 0%,
-      transparent 70%
+  /* Subtle Blueprint Hatch for Dark Indigo/Night Banners */
+  .bg-blueprint-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(251, 191, 36, 0.07) 0px,
+      rgba(251, 191, 36, 0.07) 1px,
+      transparent 1px,
+      transparent 16px
     );
-    pointer-events: none;
   }
 
-  .project-card:hover::after {
-    opacity: 1;
+  /* iOS Frosted Glass (Navbar, Portrait Frame, Modals, Copilot) */
+  .ios-glass {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 20px 40px -15px rgba(20, 22, 43, 0.08);
   }
 
-  /* =========================================
-     FLOATING MEDIA SYSTEM
-     ========================================= */
-  .floating-media {
-    @apply relative rounded-xl border border-border/80 overflow-hidden shadow-2xl transition-all duration-700;
-    background: #050505;
+  .dark .ios-glass {
+    box-shadow: 0 22px 50px -15px rgba(5, 6, 15, 0.65);
   }
 
-  .floating-media:hover {
-    border-color: hsl(var(--primary) / 0.5);
-    box-shadow: 0 20px 40px -10px rgba(109, 74, 255, 0.18);
+  /* 1. Smooth iOS Frosted Card (rounded-[28px]) */
+  .ios-glass-card {
+    background-color: var(--surface);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--hairline);
+    border-radius: 28px;
+    box-shadow: 0 20px 40px -15px rgba(20, 22, 43, 0.08);
   }
 
-  /* Subtle continuous floating movement */
-  @keyframes floatSlow {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-8px) rotate(0.5deg); }
+  .dark .ios-glass-card {
+    box-shadow: 0 22px 50px -15px rgba(5, 6, 15, 0.65);
   }
 
-  @keyframes floatReverse {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(8px) rotate(-0.5deg); }
+  /* 2. Chamfered Architectural Cut-Corner Geometry (01-04 Flip Rows, Experience, Achievements) */
+  .chamfer-card {
+    background-color: var(--surface);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid var(--hairline-subtle);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 20px) 0,
+      100% 20px,
+      100% 100%,
+      20px 100%,
+      0 calc(100% - 20px)
+    );
+    box-shadow: 0 20px 40px -15px rgba(20, 22, 43, 0.08);
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   }
 
-  @keyframes floatDrift {
-    0%, 100% { transform: translate(0px, 0px); }
-    33% { transform: translate(4px, -6px); }
-    66% { transform: translate(-4px, 4px); }
+  .dark .chamfer-card {
+    box-shadow: 0 22px 50px -15px rgba(5, 6, 15, 0.65);
   }
 
-  .float-slow {
-    animation: floatSlow 7s ease-in-out infinite;
+  .chamfer-inset {
+    background-color: var(--surface-inset);
+    border: 1px solid var(--hairline-subtle);
+    border-radius: 0.75rem;
   }
 
-  .float-reverse {
-    animation: floatReverse 8.5s ease-in-out infinite;
+  /* 3. Crisp Squared Technical Card (rounded-xl with 1px border for Repos, Academics, Research) */
+  .tech-card {
+    background-color: var(--surface);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid var(--hairline-subtle);
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 20px 40px -15px rgba(20, 22, 43, 0.08);
+    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s ease;
   }
 
-  .float-drift {
-    animation: floatDrift 10s ease-in-out infinite;
+  .dark .tech-card {
+    box-shadow: 0 22px 50px -15px rgba(5, 6, 15, 0.65);
   }
 
-  /* =========================================
-     HEATMAP CELLS
-     ========================================= */
-  .heatmap-cell {
-    @apply rounded-[3px] transition-all duration-200 cursor-pointer;
+  /* 4. 3D Tactile Extruded Pill Lip */
+  .pill-3d {
+    box-shadow: 0 4px 0 rgba(20, 22, 43, 0.22);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .heatmap-cell:hover {
-    transform: scale(1.4);
-    box-shadow: 0 0 10px hsl(var(--primary) / 0.4);
+  .pill-3d:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 rgba(20, 22, 43, 0.26);
   }
 
-  .heatmap-0 { background-color: hsl(var(--heatmap-0)); }
-  .heatmap-1 { background-color: hsl(var(--heatmap-1)); }
-  .heatmap-2 { background-color: hsl(var(--heatmap-2)); }
-  .heatmap-3 { background-color: hsl(var(--heatmap-3)); }
-  .heatmap-4 { background-color: hsl(var(--heatmap-4)); }
+  .pill-3d:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(20, 22, 43, 0.22);
+  }
+
+  /* Skip Link */
+  .skip-link:where(:not(:focus-within, :active)) {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    background-color: #14162B;
+    color: #F5F7FF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+  }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
-  @keyframes streak-pulse {
-    0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(120, 87, 255, 0.4)); }
-    50% { opacity: 0.7; filter: drop-shadow(0 0 2px rgba(120, 87, 255, 0.1)); }
+  .text-balance {
+    text-wrap: balance;
   }
-
-  .animate-streak-pulse {
-    animation: streak-pulse 2.5s ease-in-out infinite;
-  }
-
-  /* Subtle ambient ultraviolet glow */
-  .glow-ultraviolet {
-    box-shadow: 0 0 40px -10px rgba(120, 87, 255, 0.22);
-  }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #000000;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.5);
-  }
-
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }

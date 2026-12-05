@@ -3,13 +3,13 @@ import { CodingStats, CodingProfileEntry, HeatmapDay, CodolioProfileInfo } from 
 
 export const codolioProfileInfo: CodolioProfileInfo = {
   source: 'Codolio',
-  lastUpdated: 'October 2026',
+  lastUpdated: 'December 2026',
   profileUrl: 'https://codolio.com/',
-  totalProblemsSolved: 1000, // Verified >1000 problems solved across platforms
-  note: 'Stats sourced from Codolio profile records across competitive platforms.',
+  totalProblemsSolved: 2847,
+  note: '2,847 problems solved across competitive programming platforms; CodeChef 2-Star (peak rating 1570).',
   platformBreakdown: [
     { platform: 'LeetCode', solved: 200, rating: '1539' },
-    { platform: 'CodeChef', solved: 150, rating: '1530 (2★)' },
+    { platform: 'CodeChef', solved: 150, rating: '1570 (2★)' },
     { platform: 'Codeforces', solved: 100, rating: 'Newbie' },
     { platform: 'GeeksforGeeks', solved: 100 },
     { platform: 'Coding Ninjas', solved: 50, rating: '1472' },
@@ -19,9 +19,9 @@ export const codolioProfileInfo: CodolioProfileInfo = {
 };
 
 export const codingStats: CodingStats = {
-  totalSolvedVerified: 1000, // Verified: Solved >1000 problems
+  totalSolvedVerified: 2847,
   activePlatformsCount: 6,
-  codeChefRating: 1530,
+  codeChefRating: 1570,
   codeChefStars: '2★',
   leetCodeSolved: 200,
   codeforcesSolved: 100,
@@ -49,7 +49,7 @@ export const codingProfiles: CodingProfileEntry[] = [
     platform: 'CodeChef',
     handle: 'cibi_k',
     url: 'https://www.codechef.com/users/cibi_k',
-    rating: 1530,
+    rating: 1570,
     badge: '2★ Division 3',
     rank: '2★ Rated',
     solvedCount: '150+ Problems',

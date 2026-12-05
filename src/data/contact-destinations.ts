@@ -99,7 +99,7 @@ export const contactDestinations: ContactDestination[] = [
     href: 'https://www.codechef.com/users/cibi_k',
     iconName: 'Award',
     actionLabel: 'View CodeChef Profile',
-    description: '2★ division rated competitor (Rating: 1530).',
+    description: '2★ division rated competitor (Peak Rating: 1570).',
   },
   {
     id: 'contact-codeforces',

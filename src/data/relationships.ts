@@ -23,9 +23,9 @@ export const relationshipData: RelationshipGraphData = {
     { id: 'node-nit-trichy', label: 'NIT Trichy (Top 5 Education)', type: 'hackathon', group: 3, importance: 1.3 },
 
     // Practice Platforms & Open Source (Group 4)
-    { id: 'node-codolio', label: 'Codolio (1000+ Solved)', type: 'platform', group: 4, importance: 1.4 },
+    { id: 'node-codolio', label: 'Codolio (2,847 Solved)', type: 'platform', group: 4, importance: 1.4 },
     { id: 'node-leetcode', label: 'LeetCode (Contest Active)', type: 'platform', group: 4, importance: 1.1 },
-    { id: 'node-codechef', label: 'CodeChef (1530 2★)', type: 'platform', group: 4, importance: 1.1 },
+    { id: 'node-codechef', label: 'CodeChef (1570 2★)', type: 'platform', group: 4, importance: 1.1 },
     { id: 'node-notepad-plus-plus', label: 'Notepad++ (PR #18161)', type: 'opensource', group: 4, importance: 1.2 },
   ],
   edges: [

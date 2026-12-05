@@ -1,223 +1,339 @@
-// src/data/projects.ts
-import { ProjectCaseStudy } from './types';
+export interface ProjectArchitectureStep {
+  node: string;
+  role: string;
+  detail: string;
+}
 
-export const projects: ProjectCaseStudy[] = [
+export type ProjectCategory = 'Full-Stack' | 'Security & Cloud' | 'Hardware / IoT';
+
+export interface FlagshipProject {
+  slug: string;
+  title: string;
+  category: ProjectCategory;
+  tagline: string;
+  summary: string;
+  problem: string;
+  implementation: string;
+  highlights: string[];
+  stack: string[];
+  badge?: string;
+  githubUrl: string;
+  liveUrl?: string;
+  hasCaseStudy: boolean;
+  architectureFlow: ProjectArchitectureStep[];
+  previewLabel: string;
+  previewMetrics: { label: string; value: string }[];
+}
+
+export interface GitHubRepoItem {
+  id: number;
+  name: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  updated_at: string;
+  html_url: string;
+  homepage?: string | null;
+}
+
+export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
-    id: 'acpia-agentic-assistant',
-    title: 'ACPIA — Agentic Child Protection Investigation Assistant',
-    subtitle: 'HAC’KP / Kerala Police Cyberdome Hackathon',
-    tagline: 'Multi-agent digital forensic investigation pipeline designed to accelerate forensic triage while enforcing strict chain of custody.',
-    category: 'ai-ml',
-    status: 'prototype',
-    isFeatured: true,
-    date: '2025–2026',
-    affiliation: 'Kerala Police Cyberdome / HAC’KP',
-    overview: 'Engineered as part of the flagship HAC’KP hackathon conducted by Kerala Police Cyberdome. ACPIA addresses the immense analytical bottleneck in digital investigation units dealing with online child protection cases by orchestrating autonomous LLM agent workflows over multimodal digital evidence.',
-    problem: 'Cybercrime investigation cells must manually inspect thousands of files, chat logs, metadata timestamps, and imagery to locate evidentiary trails. Manual inspection causes massive case backlogs and risks investigator psychological fatigue.',
-    solution: 'Engineered an Agentic Child Protection Investigation Assistant utilizing multi-agent consensus workflows. Specialized autonomous agents perform forensic text parsing, timeline correlation, entity recognition, and lead summarization, outputting courtroom-ready investigative dossiers with cryptographic hashing.',
-    architecture: 'Modular multi-agent Python architecture pairing localized LLMs, LangChain/LlamaIndex abstractions, cryptographic SHA-256 evidence verification, and a responsive investigative dashboard.',
-    techStack: ['python', 'agentic-ai', 'nlp', 'digital-forensics', 'llms', 'fastapi'],
-    features: [
-      'Multi-agent role orchestration (Forensic Triage Agent, Timeline Agent, Summary Agent)',
-      'Automated digital evidence cross-correlation across disparate timestamp formats',
-      'Cryptographic SHA-256 evidence hashing guaranteeing forensic chain-of-custody integrity',
-      'Investigative report generation with verifiable citations and audit logs',
-      'Strict local-model deployment support preserving sensitive case confidentiality',
+    slug: 'foodbridge',
+    title: 'FoodBridge',
+    category: 'Full-Stack',
+    badge: "1st Prize · TECHRAGA '26",
+    tagline: 'Surplus food redistribution platform connecting donors with verified NGOs in real time.',
+    summary:
+      "Surplus food redistribution platform connecting donors with verified NGOs using OpenStreetMap/OSRM routing, Socket.IO chat, freshness scoring, and single-use QR pickup certificates. Won 1st Prize at TECHRAGA '26 (KPR College) under Team CodeForIndia; deployed on Vercel & Render.",
+    problem:
+      'Perishable surplus food from events and kitchens spoils before nearby NGOs can coordinate pickup, verify food safety windows, and confirm chain-of-custody handoffs.',
+    implementation:
+      'Built a React + TypeScript client backed by Flask, Socket.IO, and PostgreSQL. Integrated OpenStreetMap/OSRM route calculation, a freshness decay scoring model, real-time donor-NGO chat rooms, and single-use QR pickup certificates.',
+    highlights: [
+      'OpenStreetMap & OSRM distance-aware matching and routing',
+      'Real-time donor-to-NGO coordination via Socket.IO channels',
+      'Perishability freshness scoring and single-use QR pickup certificates',
+      "Won 1st Prize at TECHRAGA '26 (KPR College) under Team CodeForIndia",
     ],
-    challenges: 'Designing autonomous multi-agent validation loops that eliminate hallucinated investigative claims while processing fragmented and obfuscated chat logs.',
-    outcomes: [
-      'Developed and demoed for the Kerala Police Cyberdome HAC’KP Hackathon technical review panel',
+    stack: ['React.js', 'TypeScript', 'Flask', 'Socket.IO', 'PostgreSQL', 'Vercel'],
+    githubUrl: 'https://github.com/cibi-k/FoodBridge',
+    liveUrl: 'https://food-bridge-sage.vercel.app',
+    hasCaseStudy: true,
+    previewLabel: 'FOODBRIDGE // LIVE LOGISTICS',
+    previewMetrics: [
+      { label: 'Award', value: "1st Prize TECHRAGA '26" },
+      { label: 'Routing', value: 'OSM + OSRM' },
+      { label: 'Realtime', value: 'Socket.IO' },
     ],
-    metrics: [
-      { label: 'Event', value: 'HAC’KP Cyberdome' },
-      { label: 'Architecture', value: 'Multi-Agent AI' },
-      { label: 'Integrity', value: 'SHA-256 Verified' },
+    architectureFlow: [
+      { node: 'Donor / NGO Client', role: 'React + TypeScript', detail: 'Lists surplus batches, displays freshness score & QR handoff.' },
+      { node: 'API & Socket Gateway', role: 'Flask + Socket.IO', detail: 'Coordinates live chat, claim locking, and pickup state.' },
+      { node: 'Spatial & Data Layer', role: 'OSRM + PostgreSQL', detail: 'Computes route ETAs and persists verified handoff logs.' },
     ],
-    links: {
-      github: '#',
-    },
-    relatedHackathonId: 'hackp-kerala-police-cyberdome',
-    thumbnailPlaceholderColor: 'from-blue-700/20 to-indigo-950/40',
   },
   {
-    id: 'ai-growth-platform',
-    title: 'AI Powered Growth Platform',
-    subtitle: 'KPR Hackathon — WINNER',
-    tagline: 'Grounded document vector-retrieval pipeline built under 24-hour hackathon constraints with ChromaDB.',
-    category: 'ai-ml',
-    status: 'prototype',
-    isFeatured: true,
-    date: '2025–2026',
-    affiliation: 'KPR Institute of Engineering and Technology (KPRIET)',
-    overview: 'The Winning entry at the KPR Hackathon. The platform delivers hallucination-resistant knowledge search over proprietary technical documents and student research notes, pairing vector embeddings with lightweight NLP.',
-    problem: 'Small software and student teams waste hours manually cross-referencing internal technical notes, project specs, and guides without an affordable, private indexing system.',
-    solution: 'Built an accessible retrieval application utilizing ChromaDB as the embedding vector store and Python NLP abstractions to allow rapid semantic querying over private document corpora.',
-    architecture: 'Frontend client connected to a Python microservice that chunks, embeds, and indexes arbitrary text data into ChromaDB for real-time Cosine similarity queries.',
-    techStack: ['python', 'chromadb', 'nlp', 'javascript', 'html-css'],
-    features: [
-      'ChromaDB vector embedding pipeline with semantic cosine search',
-      'Document chunking with contextual preservation',
-      'Lightweight web client for rapid query entry and citation review',
-      'Engineered and demonstrated live within 24 hours to earn the Winner distinction',
+    slug: 'trustshare',
+    title: 'TrustShare',
+    category: 'Security & Cloud',
+    badge: 'Zero-Exposure Encryption',
+    tagline: 'Zero-exposure server-side AES-256 encrypted file-sharing system with audit telemetry.',
+    summary:
+      'Zero-exposure server-side AES-256 encrypted file-sharing system with per-file key management, time-limited revocable links, AWS S3 object storage, download tracking, suspicious-activity audit logs, and real-time analytics dashboards.',
+    problem:
+      'Standard file-sharing links expose unencrypted payloads or lack granular expiration, revocation, and anomalous-download audit trails required for sensitive collaboration.',
+    implementation:
+      'Architected a FastAPI service layer backed by PostgreSQL and AWS S3. Every upload receives an isolated per-file AES-256 encryption key, JWT/RBAC policy enforcement, revocable time-bound tokens, and structured security audit telemetry.',
+    highlights: [
+      'Server-side AES-256 encryption with isolated per-file key management',
+      'Time-limited, instantly revocable share links & download tracking',
+      'AWS S3 encrypted object persistence with PostgreSQL audit logs',
+      'Suspicious-activity detection & real-time analytics dashboard',
     ],
-    challenges: 'Executing document chunking and vector persistence cleanly within the hackathon time limits without relying on expensive cloud indexing APIs.',
-    outcomes: [
-      'Awarded WINNER at the KPR Hackathon following live technical defense',
+    stack: ['Python', 'FastAPI', 'React.js', 'PostgreSQL', 'AWS', 'JWT'],
+    githubUrl: 'https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System',
+    hasCaseStudy: true,
+    previewLabel: 'TRUSTSHARE // AES-256 VAULT',
+    previewMetrics: [
+      { label: 'Cipher', value: 'AES-256 Per-File' },
+      { label: 'Storage', value: 'AWS S3' },
+      { label: 'Access', value: 'RBAC + Revocable' },
     ],
-    metrics: [
-      { label: 'Hackathon Result', value: 'WINNER' },
-      { label: 'Vector Store', value: 'ChromaDB' },
-      { label: 'Timeframe', value: '24 Hours' },
+    architectureFlow: [
+      { node: 'Upload & Auth Client', role: 'React + JWT', detail: 'Authenticates user session and initiates chunked upload.' },
+      { node: 'Crypto & Policy Engine', role: 'FastAPI + AES-256', detail: 'Generates per-file key, encrypts payload, enforces RBAC/TTL.' },
+      { node: 'Object & Audit Store', role: 'AWS S3 + PostgreSQL', detail: 'Stores ciphertext objects and immutable download audit logs.' },
     ],
-    links: {
-      presentation: 'https://docs.google.com/presentation/d/13UqKjk06MVqDCD-hE9Nz3499Zo9xLAUcuctj5IF143c/edit?usp=sharing',
-      github: '#',
-    },
-    relatedHackathonId: 'kpr-hackathon-winner',
-    thumbnailPlaceholderColor: 'from-amber-600/20 to-orange-950/40',
   },
   {
-    id: 'edupulse-ai-mentor',
-    title: 'EduPulse — AI-Powered Mentor for Every Student',
-    subtitle: 'NIT Trichy AI For ALL Ideathon (Top 55 Overall / Top 5 Education)',
-    tagline: 'Curriculum-grounded conversational student guidance engine utilizing vector retrieval and lightweight NLP.',
-    category: 'ai-ml',
-    status: 'prototype',
-    isFeatured: true,
-    date: 'Feb 2026',
-    affiliation: 'National Institute of Technology, Trichy (NIT-T)',
-    overview: 'Developed under intense hackathon time pressure at NIT Trichy’s "AI FOR ALL" Ideathon. EduPulse bridges the student-mentor availability gap by pairing dynamic RAG concepts with student query classification to deliver contextual academic and career guidance.',
-    problem: 'Undergraduate students facing technical roadblocks often struggle to get immediate, personalized guidance from faculty outside lecture hours, while generic LLMs hallucinate inaccurate curriculum advice.',
-    solution: 'Engineered a specialized conversational pipeline connecting a responsive frontend with a Python backend. User questions are embedded and matched against a curated vector database of curriculum context before generating grounded, fact-checked responses.',
-    architecture: 'Lightweight client interface built with modern JavaScript communicating via REST endpoints to a Python service utilizing vector embeddings, semantic similarity search, and prompt-grounding abstractions.',
-    techStack: ['python', 'rag', 'vector-db', 'nlp', 'javascript', 'html-css'],
-    features: [
-      'Grounded conversational Q&A interface preventing hallucination',
-      'Vector similarity search against academic knowledge bases',
-      'Rapid prototype conceived, trained on sample docs, and demoed in under 24 hours',
-      'Curriculum-aware subject and career pathway guidance',
+    slug: 'lifi',
+    title: 'LiFi Communication System',
+    category: 'Hardware / IoT',
+    badge: 'Optical Wireless',
+    tagline: 'Visible-light wireless data transmission prototype using Arduino UNO, LEDs, and LDR.',
+    summary:
+      'Optical wireless data transmission prototype using LED light modulation, LDR voltage divider, 8-bit serial codec, 3-sample noise averaging, and 9600-baud reconstruction.',
+    problem:
+      'Demonstrating deterministic digital framing and reliable bit recovery over noisy ambient optical channels using low-cost microcontrollers.',
+    implementation:
+      'Programmed an Arduino UNO transmitter/receiver pair in C++ with an 8-bit serial framing codec, LED modulation, LDR voltage-divider sampling, 3-sample noise averaging, and a browser-facing 9600-baud serial monitor.',
+    highlights: [
+      '8-bit serial framing codec over visible-light LED modulation',
+      'LDR voltage divider receiver with 3-sample noise averaging',
+      '9600-baud character reconstruction and live web visualizer',
     ],
-    challenges: 'Designing, indexing, and validating an end-to-end vector retrieval pipeline under strict hackathon deadlines while ensuring deterministic response times during live judge interrogation.',
-    outcomes: [
-      'Recognized among the Top 55 teams out of 650+ competing teams at NIT Trichy',
-      'Ranked Top 5 in the Education Domain',
+    stack: ['Arduino (IoT)', 'C++', 'JavaScript', 'HTML5', 'CSS3'],
+    githubUrl: 'https://github.com/cibi-k/LiFi',
+    liveUrl: 'https://cibi-k.github.io/LiFi/',
+    hasCaseStudy: true,
+    previewLabel: 'LIFI // OPTICAL TELEMETRY',
+    previewMetrics: [
+      { label: 'Codec', value: '8-Bit Serial' },
+      { label: 'Filtering', value: '3-Sample Avg' },
+      { label: 'Baud Rate', value: '9600 bps' },
     ],
-    metrics: [
-      { label: 'Hackathon Scale', value: '650+ Teams' },
-      { label: 'Standing', value: 'Top 55 (Finals)' },
-      { label: 'Domain Rank', value: 'Top 5 Education' },
+    architectureFlow: [
+      { node: 'Tx Encoder', role: 'Arduino UNO + C++', detail: 'Encodes ASCII frames into 8-bit pulsed LED light modulation.' },
+      { node: 'Optical Channel', role: 'LED → LDR Divider', detail: 'Converts modulated light intensity into analog voltage swings.' },
+      { node: 'Rx Decoder', role: '3-Sample Avg + 9600 Baud', detail: 'Denoises samples, thresholds bits, and reconstructs payload.' },
     ],
-    links: {
-      presentation: 'https://docs.google.com/presentation/d/1kWOl0nqPUAzvyFTJewb7fkXfbMeOjspjDJrLZ3-heYg/edit?usp=sharing',
-      github: '#',
-    },
-    relatedHackathonId: 'nit-trichy-ai-for-all-2026',
-    thumbnailPlaceholderColor: 'from-emerald-600/20 to-teal-950/40',
   },
   {
-    id: 'kce-smart-bus',
-    title: 'KCE Smart Bus Management System',
-    subtitle: 'Smart Campus Transportation Platform',
-    tagline: 'Role-based operational platform serving students, drivers, and campus administrators in real-time.',
-    category: 'fullstack',
-    status: 'deployed',
-    isFeatured: true,
-    date: '2025–2026',
-    affiliation: 'Karpagam College of Engineering',
-    overview: 'A centralized digital transit ecosystem built to overhaul campus transportation logistics at Karpagam College of Engineering. The system replaces fragmented manual coordination with real-time route monitoring, student boarding passes, and role-segregated control panels.',
-    problem: 'Daily transit for hundreds of day scholars and hostel students relied on manual schedules, driver calls, and ad-hoc communication. Administrators lacked real-time visibility into route status, capacity constraints, or driver allocations.',
-    solution: 'Designed and engineered an automated multi-tenant portal with granular role-based authentication (student, driver, administrator). Students verify routes and bus allocations; drivers receive live schedule mandates; administrators control fleet rosters and route updates.',
-    architecture: 'Single Page Application engineered with React 18 and TypeScript, styled with Tailwind CSS utility architecture. Leverages Supabase backend-as-a-service providing JWT role authentication and a managed PostgreSQL relational database with row-level security policies (RLS).',
-    techStack: ['react', 'typescript', 'tailwind', 'supabase', 'postgresql'],
-    features: [
-      'Student portal with personalized route tracking and bus assignment lookup',
-      'Driver dashboard for real-time shift verification and stop confirmations',
-      'Centralized Super-Admin management suite for fleets, routes, and user credentials',
-      'Row-Level Security (RLS) policies guaranteeing role data segregation',
-      'Hosteller transit pass management and route verification',
-      'Lightweight, responsive mobile-first UI optimized for spotty campus connectivity',
+    slug: 'stocksense',
+    title: 'StockSense',
+    category: 'Full-Stack',
+    badge: 'Odoo x GCET 2026',
+    tagline: 'Centralized Inventory Management System built for Odoo x GCET Hyderabad Hackathon 2026.',
+    summary:
+      'Centralized Inventory Management System built for Odoo x GCET Hyderabad Hackathon 2026 with structured stock workflows, SKU tracking, and responsive client-side state.',
+    problem:
+      'Multi-warehouse stock updates often suffer from fragmented SKU visibility and slow manual reconciliation.',
+    implementation:
+      'Built a clean JavaScript inventory management interface streamlining stock movement, threshold alerts, and order tracking.',
+    highlights: [
+      'Built for Odoo x GCET Hyderabad Hackathon 2026',
+      'Centralized SKU tracking and stock movement workflows',
     ],
-    challenges: 'Enforcing bulletproof security boundaries across three distinct operational roles accessing shared transit tables without introducing database latency during peak campus dispatch hours.',
-    outcomes: [
-      'Production deployment live at https://kcebus.vercel.app/',
-      'Directly digitizes multi-role daily coordination for campus transit',
+    stack: ['JavaScript', 'HTML5', 'CSS3'],
+    githubUrl: 'https://github.com/cibi-k/StockSense',
+    liveUrl: 'https://stocksense-odoo.vercel.app/',
+    hasCaseStudy: false,
+    previewLabel: 'STOCKSENSE // INVENTORY',
+    previewMetrics: [
+      { label: 'Event', value: 'Odoo x GCET' },
+      { label: 'Domain', value: 'Inventory' },
+      { label: 'Stack', value: 'JavaScript' },
     ],
-    metrics: [
-      { label: 'Operational Roles', value: '3 (Student, Driver, Admin)' },
-      { label: 'Architecture', value: 'PostgreSQL + RLS' },
-      { label: 'Status', value: 'Production Deployed' },
-    ],
-    links: {
-      live: 'https://kcebus.vercel.app/',
-    },
-    thumbnailPlaceholderColor: 'from-blue-600/20 to-indigo-900/30',
+    architectureFlow: [],
   },
   {
-    id: 'road-memory-ai',
-    title: 'Road Memory AI — Predictive Road Safety Intelligence',
-    subtitle: 'IIT Madras Road Safety Hackathon 2026 (Team ARGUS)',
-    tagline: 'Predictive analytics platform converting vehicle near-miss telematics into proactive road hazard maps.',
-    category: 'ai-ml',
-    status: 'prototype',
-    isFeatured: false,
-    date: 'May 2026',
-    affiliation: 'IIT Madras (Team ARGUS)',
-    overview: 'Engineered as part of the IIT Madras Road Safety Hackathon under Team ARGUS. Road Memory AI addresses recurring vehicular collision zones by capturing telematics from sudden braking, sharp deviations, and driver hesitation to predict accidents before they happen.',
-    problem: 'Municipal traffic safety interventions are almost entirely reactive—authorities only install warnings or redesign roads after fatal accidents occur, ignoring thousands of precursor near-misses.',
-    solution: 'Formulated the "Road Memory Score" framework. By aggregating vehicle motion anomalies into spatial hazard clusters, city engineers receive explainable AI (XAI) risk scores identifying latent road dangers.',
-    architecture: 'Spatial hazard scoring engine built with Python, predictive analytics libraries, and Explainable AI concepts (XAI) to map micro-telematics events to geographic highway segments.',
-    techStack: ['python', 'ai-ml', 'predictive-analytics', 'xai'],
-    features: [
-      'Road Memory Score algorithm modeling sudden braking, sharp turns, and route corrections',
-      'Hazard heatmapping translating vehicle telemetry into risk coordinates',
-      'Explainable AI insights detailing specific causal triggers (visibility, road geometry, friction)',
-      'Pre-collision predictive intelligence dashboard concept',
+    slug: 'festraa',
+    title: 'Festraa',
+    category: 'Full-Stack',
+    badge: 'Event Platform',
+    tagline: 'Responsive event booking platform with authentication and booking management.',
+    summary:
+      'Responsive event booking platform with user authentication, event discovery, and booking management workflows.',
+    problem:
+      'Campus and community event attendees need a fast, mobile-friendly interface to browse schedules and manage reservations.',
+    implementation:
+      'Engineered with semantic HTML5, CSS3, and modular JavaScript handling authentication state and booking lifecycle actions.',
+    highlights: [
+      'Responsive mobile-first event discovery and booking interface',
+      'Client-side authentication and reservation management flows',
     ],
-    challenges: 'Normalizing heterogeneous telematics datasets and defining a mathematically robust scoring baseline that distinguishes normal driving maneuvers from genuine near-miss events.',
-    outcomes: [
-      'Engineered and pitched at the IIT Madras Road Safety Hackathon under Team ARGUS',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    githubUrl: 'https://github.com/cibi-k/Festraa',
+    liveUrl: 'https://cibi-k.github.io/Festraa/',
+    hasCaseStudy: false,
+    previewLabel: 'FESTRAA // BOOKINGS',
+    previewMetrics: [
+      { label: 'Auth', value: 'User Flows' },
+      { label: 'UI', value: 'Responsive' },
+      { label: 'Stack', value: 'JS / HTML / CSS' },
     ],
-    metrics: [
-      { label: 'Team', value: 'Team ARGUS' },
-      { label: 'Institution', value: 'IIT Madras' },
-      { label: 'Core Metric', value: 'Road Memory Score' },
-    ],
-    links: {
-      github: '#',
-    },
-    relatedHackathonId: 'iit-madras-road-safety-2026',
-    thumbnailPlaceholderColor: 'from-amber-600/20 to-orange-900/30',
+    architectureFlow: [],
   },
   {
-    id: 'traffic-flow-predictor',
-    title: 'Intelligent Traffic Flow Predictor',
-    subtitle: 'Machine Learning & Spatial Telemetry Prototype',
-    tagline: 'Temporal machine learning model forecasting localized traffic congestion and bottleneck velocities.',
-    category: 'ai-ml',
-    status: 'prototype',
-    isFeatured: false,
-    date: '2025–2026',
-    overview: 'An applied machine learning prototype modeling urban road junction bottlenecks by analyzing historical sensor velocity streams, time-of-day traffic waves, and spatial corridor density.',
-    problem: 'Urban drivers and transit dispatches face unexpected bottleneck congestion that standard static route maps fail to anticipate minutes ahead.',
-    solution: 'Engineered a time-series predictive modeling pipeline in Python evaluating junction sensor telemetry to forecast impending traffic congestion cycles.',
-    architecture: 'Python data science stack utilizing Pandas and Scikit-Learn for temporal feature engineering and regression modeling over intersection transit metrics.',
-    techStack: ['python', 'ai-ml', 'predictive-analytics'],
-    features: [
-      'Temporal traffic congestion forecasting',
-      'Sensor telemetry data cleanup and anomaly filtering',
-      'Corridor bottleneck probability scores',
+    slug: 'portfolio',
+    title: 'Personal Developer Portfolio',
+    category: 'Full-Stack',
+    badge: 'cibik.dev',
+    tagline: 'Custom-domain multi-page engineering portfolio centralizing builds, research & coding.',
+    summary:
+      'Custom-domain engineering portfolio (cibik.dev) centralizing shipped projects, research, internships, and coding profiles.',
+    problem:
+      'Centralizing full-stack builds, NLP research benchmarks, competitive programming records, and verified credentials into a cohesive, fast-loading architecture.',
+    implementation:
+      'Engineered with React, TypeScript, Tailwind CSS, React Router, and Framer Motion, featuring dual light/dark themes, interactive case studies, and an AI Copilot.',
+    highlights: [
+      'Multi-page React Router architecture with Ctrl+K spotlight & AI Copilot',
+      'Structured Schema.org Person metadata and accessible navigation',
+      'Deployed on Vercel at custom domain cibik.dev',
     ],
-    challenges: 'Handling noisy real-world traffic sensor feeds and irregular weather-induced traffic variations.',
-    outcomes: [
-      'Evaluated predictive baseline models for urban intersection speed degradation',
+    stack: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    githubUrl: 'https://github.com/cibi-k/Cibi-K-Portfolio',
+    liveUrl: 'https://www.cibik.dev/',
+    hasCaseStudy: false,
+    previewLabel: 'CIBIK.DEV // ARCHITECTURE',
+    previewMetrics: [
+      { label: 'Domain', value: 'cibik.dev' },
+      { label: 'Stack', value: 'React + TS' },
+      { label: 'Hosting', value: 'Vercel' },
     ],
-    metrics: [
-      { label: 'Domain', value: 'Traffic Intelligence' },
-      { label: 'Model Stack', value: 'Python / ML' },
-    ],
-    links: {
-      github: '#',
-    },
-    thumbnailPlaceholderColor: 'from-emerald-700/20 to-cyan-950/40',
+    architectureFlow: [],
+  },
+];
+
+export const FALLBACK_GITHUB_REPOS: GitHubRepoItem[] = [
+  {
+    id: 1,
+    name: 'TrustShare-Secure-File-Sharing-System',
+    description: 'Zero-exposure server-side AES-256 encrypted file-sharing system with FastAPI, PostgreSQL, and AWS S3.',
+    language: 'Python',
+    stargazers_count: 2,
+    forks_count: 0,
+    updated_at: '2026-11-30T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System',
+    homepage: null,
+  },
+  {
+    id: 2,
+    name: 'FoodBridge',
+    description: "Surplus food redistribution platform with OSM/OSRM routing, Socket.IO chat & QR pickup certificates (1st Prize TECHRAGA '26).",
+    language: 'TypeScript',
+    stargazers_count: 3,
+    forks_count: 1,
+    updated_at: '2026-10-15T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/FoodBridge',
+    homepage: 'https://food-bridge-sage.vercel.app',
+  },
+  {
+    id: 3,
+    name: 'ConG-MoE',
+    description: 'Mitigating Majority-Class Bias in Code-Mixed Tanglish Sentiment Classification — 74.49% mixed recall at 0.33 ms CPU latency.',
+    language: 'Python',
+    stargazers_count: 2,
+    forks_count: 0,
+    updated_at: '2026-11-12T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/ConG-MoE',
+    homepage: 'https://huggingface.co/spaces/pragadheesh06/ConG-MoE',
+  },
+  {
+    id: 4,
+    name: 'LiFi',
+    description: 'Optical wireless data transmission prototype using Arduino UNO, LED light modulation, and 9600-baud reconstruction.',
+    language: 'C++',
+    stargazers_count: 2,
+    forks_count: 0,
+    updated_at: '2026-09-20T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/LiFi',
+    homepage: 'https://cibi-k.github.io/LiFi/',
+  },
+  {
+    id: 5,
+    name: 'StockSense',
+    description: 'Centralized Inventory Management System built for Odoo x GCET Hyderabad Hackathon 2026.',
+    language: 'JavaScript',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-09-26T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/StockSense',
+    homepage: null,
+  },
+  {
+    id: 6,
+    name: 'Festraa',
+    description: 'Responsive event booking platform with authentication & booking management.',
+    language: 'HTML',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-08-18T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/Festraa',
+    homepage: null,
+  },
+  {
+    id: 7,
+    name: 'EduGenie',
+    description: 'AI-powered academic mentoring and RAG learning workspace.',
+    language: 'TypeScript',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-09-30T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/EduGenie',
+    homepage: null,
+  },
+  {
+    id: 8,
+    name: 'cosmos',
+    description: 'Experimental engineering and algorithmic utilities.',
+    language: 'Python',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-08-05T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/cosmos',
+    homepage: null,
+  },
+  {
+    id: 9,
+    name: 'Cibi-K-Portfolio',
+    description: 'Personal developer portfolio (cibik.dev) built with React, TypeScript, Tailwind CSS, and Framer Motion.',
+    language: 'TypeScript',
+    stargazers_count: 2,
+    forks_count: 0,
+    updated_at: '2026-12-03T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/Cibi-K-Portfolio',
+    homepage: 'https://www.cibik.dev/',
+  },
+  {
+    id: 10,
+    name: 'odoo-kahe-hackathon-2026',
+    description: 'Hackathon prototype engineered for Odoo KAHE 2026.',
+    language: 'JavaScript',
+    stargazers_count: 1,
+    forks_count: 0,
+    updated_at: '2026-07-14T10:00:00Z',
+    html_url: 'https://github.com/cibi-k/odoo-kahe-hackathon-2026',
+    homepage: null,
   },
 ];

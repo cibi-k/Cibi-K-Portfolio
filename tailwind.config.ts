@@ -8,40 +8,47 @@ export default {
     container: {
       center: true,
       padding: "2rem",
-      screens: { "2xl": "1360px" },
+      screens: { "2xl": "1320px" },
     },
     extend: {
       fontFamily: {
-        display: ["'Space Grotesk'", "'Inter'", "system-ui", "sans-serif"],
-        serif: ["'Instrument Serif'", "Georgia", "serif"],
+        display: ["'Space Grotesk'", "'Plus Jakarta Sans'", "system-ui", "sans-serif"],
         sans: ["'Inter'", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
       colors: {
+        canvas: "var(--canvas)",
+        surface: "var(--surface)",
+        "surface-inset": "var(--surface-inset)",
+        "ink-primary": "var(--ink-primary)",
+        "ink-secondary": "var(--ink-secondary)",
+        hairline: "var(--hairline)",
+        iris: "var(--iris)",
+        amber: "var(--amber)",
+        /* Legacy aliases mapped cleanly to Aurora/Velvet palette */
+        cream: "#F5F7FF",
+        espresso: {
+          DEFAULT: "#14162B",
+          soft: "#1B1E38",
+          charcoal: "#212545",
+        },
+        marigold: {
+          DEFAULT: "#F59E0B",
+          gold: "#FBBF24",
+        },
+        umber: "#4E5370",
         border: "hsl(var(--border))",
-        "border-subtle": "hsl(var(--border-subtle))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        surface: {
-          0: "hsl(var(--background))",
-          1: "hsl(var(--surface-1))",
-          2: "hsl(var(--surface-2))",
-          3: "hsl(var(--surface-3))",
-        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
-          muted: "hsl(var(--primary-muted))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
@@ -50,39 +57,15 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
-          subtle: "hsl(var(--accent-subtle))",
         },
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 3px)",
-        sm: "calc(var(--radius) - 6px)",
-      },
-      transitionTimingFunction: {
-        "workshop-out": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "workshop-in-out": "cubic-bezier(0.45, 0, 0.55, 1)",
-      },
-      keyframes: {
-        "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
-        "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
-        "fade-in": { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
-        "fade-up": { "0%": { opacity: "0", transform: "translateY(16px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
-        "scale-in": { "0%": { opacity: "0", transform: "scale(0.96)" }, "100%": { opacity: "1", transform: "scale(1)" } },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-        "fade-up": "fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-        "scale-in": "scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+      boxShadow: {
+        studio: "0 20px 40px -15px rgba(20, 22, 43, 0.08)",
+        "studio-dark": "0 22px 50px -15px rgba(5, 6, 15, 0.65)",
       },
     },
   },

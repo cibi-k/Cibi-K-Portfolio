@@ -1,0 +1,183 @@
+import nodemailer from 'nodemailer';
+import type { IncomingMessage, ServerResponse } from 'http';
+
+interface ContactPayload {
+  name?: string;
+  email?: string;
+  phone?: string;
+  subject?: string;
+  message?: string;
+  companyWebsite?: string; // Honeypot field
+}
+
+interface ReqLike extends IncomingMessage {
+  body?: ContactPayload;
+}
+
+interface ResLike extends ServerResponse {
+  status: (code: number) => ResLike;
+  json: (data: Record<string, unknown>) => void;
+}
+
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const ipHits = new Map<string, { count: number; resetAt: number }>();
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT_MAX;
+}
+
+export default async function handler(req: ReqLike, res: ResLike) {
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+
+  const forwarded = req.headers['x-forwarded-for'];
+  const ip = Array.isArray(forwarded)
+    ? forwarded[0]
+    : typeof forwarded === 'string'
+    ? forwarded.split(',')[0].trim()
+    : req.socket?.remoteAddress || 'unknown';
+
+  if (isRateLimited(ip)) {
+    res.status(429).json({ error: 'Too many requests. Please try again in a few minutes.' });
+    return;
+  }
+
+  const body = req.body ?? {};
+  // Honeypot anti-spam check
+  if (body.companyWebsite && body.companyWebsite.trim().length > 0) {
+    res.status(200).json({ ok: true, message: 'Message received.' });
+    return;
+  }
+
+  const name = (body.name ?? '').trim();
+  const email = (body.email ?? '').trim();
+  const phone = (body.phone ?? '').trim();
+  const subject = (body.subject ?? '').trim();
+  const message = (body.message ?? '').trim();
+
+  if (!name || !email || !subject || !message) {
+    res.status(400).json({ error: 'Please provide name, email, subject, and message.' });
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    res.status(400).json({ error: 'Please enter a valid email address.' });
+    return;
+  }
+
+  const targetEmail = 'kcibiofficial@gmail.com';
+  const htmlBody = `
+    <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #F3F2FC; color: #14162B; border-radius: 16px;">
+      <h2 style="margin: 0 0 12px; color: #5856D6;">New Portfolio Contact Message</h2>
+      <p style="margin: 0 0 16px; font-size: 14px; color: #4E5370;">Received via <strong>cibik.dev</strong></p>
+      <div style="background: #FFFFFF; padding: 20px; border-radius: 12px; border: 1px solid #E4DFD3;">
+        <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p style="margin: 6px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
+        ${phone ? `<p style="margin: 6px 0;"><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ''}
+        <p style="margin: 6px 0;"><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+        <hr style="border: none; border-top: 1px solid #E4DFD3; margin: 16px 0;" />
+        <p style="white-space: pre-wrap; margin: 0; line-height: 1.6;">${escapeHtml(message)}</p>
+      </div>
+    </div>
+  `;
+
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+  const resendKey = process.env.RESEND_API_KEY;
+
+  if (smtpUser && smtpPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"Cibi K Portfolio" <${smtpUser}>`,
+        to: targetEmail,
+        replyTo: email,
+        subject: `[cibik.dev] ${subject} — ${name}`,
+        html: htmlBody,
+      });
+
+      // Optional auto-acknowledgment reply
+      await transporter.sendMail({
+        from: `"Cibi K" <${smtpUser}>`,
+        to: email,
+        subject: `Thanks for reaching out, ${name} — Cibi K (cibik.dev)`,
+        html: `
+          <div style="font-family: Inter, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 20px; color: #14162B;">
+            <p>Hi ${escapeHtml(name)},</p>
+            <p>Thank you for contacting me via <strong>cibik.dev</strong> regarding <em>${escapeHtml(subject)}</em>. I have received your message and will respond shortly.</p>
+            <p style="margin-top: 20px;">Best regards,<br/><strong>Cibi K</strong><br/>B.Tech IT, Karpagam College of Engineering</p>
+          </div>
+        `,
+      });
+
+      res.status(200).json({ ok: true, message: "Sent! Delivered to Cibi's inbox." });
+      return;
+    } catch (err) {
+      console.error('Nodemailer send error:', err);
+      res.status(500).json({ error: 'Failed to deliver email via SMTP. Please use direct email.' });
+      return;
+    }
+  }
+
+  if (resendKey) {
+    try {
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: 'Cibi K Portfolio <onboarding@resend.dev>',
+          to: [targetEmail],
+          reply_to: email,
+          subject: `[cibik.dev] ${subject} — ${name}`,
+          html: htmlBody,
+        }),
+      });
+
+      if (!resendRes.ok) {
+        throw new Error(`Resend API error ${resendRes.status}`);
+      }
+
+      res.status(200).json({ ok: true, message: "Sent! Delivered to Cibi's inbox." });
+      return;
+    } catch (err) {
+      console.error('Resend send error:', err);
+      res.status(500).json({ error: 'Failed to deliver email via Resend. Please use direct email.' });
+      return;
+    }
+  }
+
+  res.status(503).json({
+    configured: false,
+    error: 'Email service environment variables (SMTP_USER/SMTP_PASS or RESEND_API_KEY) are not configured yet.',
+  });
+}

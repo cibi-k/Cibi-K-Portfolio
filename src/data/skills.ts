@@ -7,7 +7,7 @@ export const skills: SkillItem[] = [
     id: 'cpp',
     name: 'C++',
     category: 'languages',
-    context: 'Primary language for Competitive Programming & algorithmic problem solving (850+ problems).',
+    context: 'Primary language for Competitive Programming & algorithmic problem solving (2,847 problems solved).',
     relatedProjectIds: [],
     isPrimary: true,
   },

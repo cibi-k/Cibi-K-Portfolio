@@ -68,11 +68,11 @@ describe('Portfolio V2 Data Integrity & Final Content Verification', () => {
     expect(iit?.isMajorAchievement).toBe(false);
   });
 
-  it('should verify verified Codolio profile info and 1000+ solved metrics', () => {
-    expect(codingStats.totalSolvedVerified).toBeGreaterThanOrEqual(1000);
-    expect(codingStats.codeChefRating).toBe(1530);
+  it('should verify verified Codolio profile info and 2,847 solved metrics', () => {
+    expect(codingStats.totalSolvedVerified).toBeGreaterThanOrEqual(2847);
+    expect(codingStats.codeChefRating).toBe(1570);
     expect(codolioProfileInfo.source).toBe('Codolio');
-    expect(codolioProfileInfo.totalProblemsSolved).toBeGreaterThanOrEqual(1000);
+    expect(codolioProfileInfo.totalProblemsSolved).toBeGreaterThanOrEqual(2847);
     expect(codingProfiles.length).toBeGreaterThanOrEqual(6);
   });
 

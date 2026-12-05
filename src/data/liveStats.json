@@ -1,0 +1,63 @@
+{
+  "lastSyncedAt": "2026-12-05T10:25:00+05:30",
+  "codolio": {
+    "profileUrl": "https://codolio.com/profile/cibi-k",
+    "totalSolved": 2847,
+    "curatedDsa": 673,
+    "mediumSolved": 324,
+    "hardSolved": 81,
+    "maxStreak": 214,
+    "activeDays": 257,
+    "contestsAttended": 72,
+    "codechefStars": "2-Star",
+    "codechefPeakRating": 1570
+  },
+  "github": {
+    "username": "cibi-k",
+    "publicReposCount": 10,
+    "repos": [
+      {
+        "name": "TrustShare-Secure-File-Sharing-System",
+        "language": "Python",
+        "stars": 2,
+        "url": "https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System",
+        "homepage": null
+      },
+      {
+        "name": "FoodBridge",
+        "language": "TypeScript",
+        "stars": 3,
+        "url": "https://github.com/cibi-k/FoodBridge",
+        "homepage": "https://food-bridge-sage.vercel.app"
+      },
+      {
+        "name": "ConG-MoE",
+        "language": "Python",
+        "stars": 2,
+        "url": "https://github.com/cibi-k/ConG-MoE",
+        "homepage": "https://huggingface.co/spaces/pragadheesh06/ConG-MoE"
+      },
+      {
+        "name": "StockSense",
+        "language": "JavaScript",
+        "stars": 1,
+        "url": "https://github.com/cibi-k/StockSense",
+        "homepage": "https://stocksense-odoo.vercel.app/"
+      },
+      {
+        "name": "Festraa",
+        "language": "HTML",
+        "stars": 1,
+        "url": "https://github.com/cibi-k/Festraa",
+        "homepage": "https://cibi-k.github.io/Festraa/"
+      },
+      {
+        "name": "LiFi",
+        "language": "C++",
+        "stars": 2,
+        "url": "https://github.com/cibi-k/LiFi",
+        "homepage": "https://cibi-k.github.io/LiFi/"
+      }
+    ]
+  }
+}

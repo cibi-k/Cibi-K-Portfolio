@@ -13,8 +13,8 @@ export const personalInfo: PersonalInfo = {
   headline: 'Software Engineer & Algorithmic Problem Solver',
   tagline: 'Building resilient systems, solving algorithmic constraints, and pressure-testing ideas in national hackathons.',
   bio: {
-    short: 'Information Technology undergraduate at Karpagam College of Engineering with 850+ algorithmic problems solved, two internships, and three national hackathon entries.',
-    editorial: 'A disciplined software engineer and second-year IT undergraduate focused on systems, algorithms, and applied AI. Rather than treating code as syntax exercises, Cibi validates ideas under competitive pressure—engineering campus-wide transportation platforms, designing vector-retrieval AI mentors, and solving hundreds of algorithmic challenges across global platforms.',
+    short: 'Information Technology undergraduate at Karpagam College of Engineering (8.48/10 CGPA) with 2,847 algorithmic problems solved, two internships, and applied AI/ML research.',
+    editorial: 'A disciplined software engineer and IT undergraduate focused on full-stack systems, backend engineering, application security, and applied AI. Cibi pairs competitive programming (2,847 problems solved; CodeChef 2-Star, peak rating 1570) with real-world engineering across Python and full-stack internships, national hackathons, and code-mixed NLP research.',
     currentFocus: [
       'Data Structures & Advanced Algorithms (C++, Java)',
       'Applied AI & Retrieval-Augmented Generation (RAG, Vector DBs)',

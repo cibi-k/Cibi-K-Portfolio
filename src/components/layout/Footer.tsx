@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-3">
             <span>© {new Date().getFullYear()} Cibi K.</span>
             <span>•</span>
-            <span className="text-[11px] text-muted-foreground/80">Karpagam College of Engineering · B.Tech IT (8.69 CGPA)</span>
+            <span className="text-[11px] text-muted-foreground/80">Karpagam College of Engineering · B.Tech IT (8.48/10 CGPA)</span>
           </div>
 
           <div className="flex items-center gap-2">

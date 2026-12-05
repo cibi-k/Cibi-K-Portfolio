@@ -139,7 +139,7 @@ export const CodingStreakSection: React.FC = () => {
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Statistics consolidated from Codolio profile records. Because live public background synchronization APIs for streaks are not yet publicly standardized, continuous daily streak synchronization status is marked as{' '}
-                <span className="font-mono text-primary font-semibold">CONTENT NEEDS CONFIRMATION</span>. Total verified problems (1,000+) and CodeChef rating (1530) are verified curriculum facts.
+                <span className="font-mono text-primary font-semibold">CONTENT NEEDS CONFIRMATION</span>. Total verified problems (2,847) and CodeChef peak rating (1570) are verified curriculum facts.
               </p>
             </div>
           </div>
