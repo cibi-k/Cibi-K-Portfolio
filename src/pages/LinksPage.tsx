@@ -107,7 +107,7 @@ export const LinksPage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.35, delay: catIdx * 0.06 }}
-              className="ios-glass-card p-6 sm:p-8 space-y-5"
+              className="ios-glass-card p-4 sm:p-8 space-y-5"
             >
               <div className="border-b border-hairline pb-4">
                 <div className="flex items-center justify-between gap-2">

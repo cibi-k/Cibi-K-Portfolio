@@ -137,9 +137,9 @@ export const CertificatesPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Filter Pills */}
+        {/* Filter Pills (Horizontally scrollable on mobile) */}
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
           role="tablist"
           aria-label="Filter certificates by category"
         >
@@ -159,7 +159,7 @@ export const CertificatesPage: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(tab.key)}
-                className={`min-h-[40px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                className={`shrink-0 min-h-[40px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
                   active
                     ? 'bg-espresso text-marigold'
                     : 'border border-hairline bg-surface text-ink-secondary hover:border-iris hover:text-ink-primary'

@@ -218,9 +218,9 @@ export const AskCibiCopilot: React.FC = () => {
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl ios-glass rounded-[28px] border border-hairline shadow-studio-dark overflow-hidden"
+              className="w-full max-w-xl max-h-[85dvh] flex flex-col ios-glass rounded-[28px] border border-hairline shadow-studio-dark overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
+              <div className="flex items-center justify-between border-b border-hairline px-5 sm:px-6 py-4 shrink-0">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-espresso text-marigold">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -244,7 +244,7 @@ export const AskCibiCopilot: React.FC = () => {
                 </button>
               </div>
 
-              <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+              <div className="p-5 sm:p-6 space-y-5 flex-1 overflow-y-auto">
                 <div className="flex flex-wrap gap-2">
                   {QUICK_PROMPTS.map((prompt) => (
                     <button

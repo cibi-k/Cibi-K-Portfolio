@@ -40,17 +40,29 @@ export const ContactPage: React.FC = () => {
     setStatus('sending');
     setStatusMessage('');
 
+    const isLocalhost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      const data = await res.json().catch(() => ({}));
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await res.json().catch(() => ({}))
+        : {};
 
       if (res.ok && data.ok) {
         setStatus('sent');
-        setStatusMessage("Sent! Delivered to Cibi's inbox.");
+        setStatusMessage('Message Sent to Cibi!');
+      } else if (isLocalhost && (!contentType.includes('application/json') || res.status === 404)) {
+        setStatus('error');
+        setStatusMessage(
+          "Local preview mode — live SMTP runs on cibik.dev or via 'vercel dev'. Use the 1-click Gmail backup below."
+        );
       } else {
         setStatus('error');
         setStatusMessage(
@@ -60,7 +72,9 @@ export const ContactPage: React.FC = () => {
     } catch {
       setStatus('error');
       setStatusMessage(
-        'Email backend is unreachable in local dev mode. Use the 1-click email backup below.'
+        isLocalhost
+          ? "Local preview mode — live SMTP runs on cibik.dev or via 'vercel dev'. Use the 1-click Gmail backup below."
+          : 'Email backend is unreachable right now. Use the 1-click email backup below.'
       );
     }
   };
@@ -111,7 +125,7 @@ export const ContactPage: React.FC = () => {
                   <Check className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-xl font-bold text-ink-primary">
-                  Sent! Delivered to Cibi&apos;s inbox
+                  Message Sent to Cibi!
                 </h3>
                 <p className="text-sm text-ink-secondary leading-relaxed">
                   Thank you, <span className="font-semibold text-ink-primary">{form.name}</span>.

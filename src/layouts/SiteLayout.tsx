@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, FileDown, Menu, Search, X } from 'lucide-react';
 import { SITE_PROFILE } from '@/data/portfolio';
+import { WEB_LOGO_URL } from '@/lib/webLogo';
 import { DualToneButton } from '@/components/ui/DualToneButton';
 import { ScenicThemeToggle } from '@/components/ui/ScenicThemeToggle';
 import { CommandPaletteModal } from '@/components/layout/CommandPaletteModal';
@@ -57,18 +58,18 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
       {/* Floating Frosted Top Bar */}
       <header className="sticky top-0 z-40 pt-3 pb-2 px-3 sm:px-6 pointer-events-none">
         <div className="max-w-[1320px] mx-auto pointer-events-auto ios-glass rounded-full border border-hairline shadow-studio px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
-          {/* Left: Custom CK SVG Emblem + Cibi K ONLY */}
+          {/* Left: Custom Web Logo Image + Cibi K ONLY */}
           <Link
             to="/"
             className="flex items-center gap-2.5 group shrink-0 focus-visible:rounded-full"
             aria-label="Cibi K Home"
           >
             <img
-              src="/images/logos/ck-logo.svg"
-              alt="CK"
-              className="h-9 w-9 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105"
+              src={WEB_LOGO_URL}
+              alt="Cibi K Logo"
+              className="h-8 w-8 sm:h-[38px] sm:w-[38px] object-contain rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-display text-base font-bold tracking-tight text-ink-primary whitespace-nowrap">
+            <span className="font-display text-sm sm:text-base font-bold tracking-tight text-ink-primary whitespace-nowrap">
               {SITE_PROFILE.name}
             </span>
           </Link>
@@ -119,14 +120,14 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
             <DualToneButton label="Contact Me" to="/contact" variant="light" />
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile Controls (44px+ touch targets) */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <ScenicThemeToggle />
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Quick search"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary"
             >
               <Search className="h-4 w-4 text-iris" aria-hidden="true" />
             </button>
@@ -135,7 +136,7 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-espresso text-cream"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-espresso text-cream"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -242,9 +243,9 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
             <div className="md:col-span-4 space-y-4">
               <div className="flex items-center gap-3">
                 <img
-                  src="/images/logos/ck-logo.svg"
-                  alt="CK"
-                  className="h-10 w-10 rounded-xl shadow-sm"
+                  src={WEB_LOGO_URL}
+                  alt="Cibi K Logo"
+                  className="h-8 w-8 sm:h-[38px] sm:w-[38px] object-contain rounded-xl shadow-sm bg-white/95 p-0.5"
                 />
                 <div>
                   <span className="block font-display text-lg font-bold text-cream">

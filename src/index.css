@@ -141,15 +141,13 @@
     background-size: 100% 100%, 100% 100%, 24px 24px;
   }
 
-  /* Subtle Blueprint Hatch for Dark Indigo/Night Banners */
+  /* Aurora Mist + Architectural Dot-Matrix & Soft Iris-Amber Radial Glass Mesh */
   .bg-blueprint-hatch {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(251, 191, 36, 0.07) 0px,
-      rgba(251, 191, 36, 0.07) 1px,
-      transparent 1px,
-      transparent 16px
-    );
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(88, 86, 214, 0.22) 0%, transparent 48%),
+      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.16) 0%, transparent 46%),
+      radial-gradient(rgba(245, 247, 255, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
   }
 
   /* iOS Frosted Glass (Navbar, Portrait Frame, Modals, Copilot) */
@@ -273,5 +271,14 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

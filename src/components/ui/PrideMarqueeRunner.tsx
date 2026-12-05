@@ -127,7 +127,10 @@ export const PrideMarqueeRunner: React.FC = () => {
   };
 
   return (
-    <div className="pt-3 space-y-2.5 max-w-2xl" aria-label="Highlighted achievements and pride showcase">
+    <div
+      className="pt-3 space-y-2.5 w-full max-w-2xl overflow-x-hidden"
+      aria-label="Highlighted achievements and pride showcase"
+    >
       {renderTrack(PRIDE_ROW_1, false)}
       {renderTrack(PRIDE_ROW_2, true)}
     </div>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
@@ -8,6 +9,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { SiteLayout } from '@/layouts/SiteLayout';
+import { WEB_LOGO_URL } from '@/lib/webLogo';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -24,7 +26,15 @@ import NotFound from './pages/NotFound';
 
 const queryClient = new QueryClient();
 
-const App = () => (
+const App = () => {
+  useEffect(() => {
+    const iconLink = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (iconLink) iconLink.href = WEB_LOGO_URL;
+    const appleLink = document.querySelector<HTMLLinkElement>("link[rel='apple-touch-icon']");
+    if (appleLink) appleLink.href = WEB_LOGO_URL;
+  }, []);
+
+  return (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
@@ -54,6 +64,7 @@ const App = () => (
       </MotionConfig>
     </ThemeProvider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;

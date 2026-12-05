@@ -115,7 +115,7 @@ const AchievementGalleryCard: React.FC<{
               event={item.event}
               outcome={item.outcome}
               kenBurns={hasMultiple}
-              className="h-64 w-full object-cover"
+              className="aspect-[16/10] sm:aspect-auto sm:h-64 w-full object-cover"
             />
           </AnimatePresence>
 

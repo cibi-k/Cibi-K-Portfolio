@@ -101,14 +101,16 @@ export default async function handler(req: ReqLike, res: ResLike) {
     </div>
   `;
 
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
-  const resendKey = process.env.RESEND_API_KEY;
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, '').trim();
+  const resendKey = process.env.RESEND_API_KEY?.trim();
 
   if (smtpUser && smtpPass) {
     try {
       const transporter = nodemailer.createTransport({
-        service: 'gmail',
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true,
         auth: {
           user: smtpUser,
           pass: smtpPass,
