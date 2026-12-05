@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-05T10:25:00+05:30",
+  "lastSyncedAt": "2026-12-05T19:36:44.018Z",
   "codolio": {
     "profileUrl": "https://codolio.com/profile/cibi-k",
     "totalSolved": 2847,
@@ -14,49 +14,91 @@
   },
   "github": {
     "username": "cibi-k",
-    "publicReposCount": 10,
+    "publicReposCount": 12,
     "repos": [
       {
-        "name": "TrustShare-Secure-File-Sharing-System",
-        "language": "Python",
-        "stars": 2,
-        "url": "https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System",
-        "homepage": null
-      },
-      {
         "name": "FoodBridge",
-        "language": "TypeScript",
-        "stars": 3,
+        "language": "Python",
+        "stars": 0,
         "url": "https://github.com/cibi-k/FoodBridge",
-        "homepage": "https://food-bridge-sage.vercel.app"
+        "homepage": "food-bridge-sage.vercel.app"
       },
       {
         "name": "ConG-MoE",
         "language": "Python",
-        "stars": 2,
+        "stars": 0,
         "url": "https://github.com/cibi-k/ConG-MoE",
         "homepage": "https://huggingface.co/spaces/pragadheesh06/ConG-MoE"
       },
       {
+        "name": "TrustShare-Secure-File-Sharing-System",
+        "language": "Python",
+        "stars": 0,
+        "url": "https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System",
+        "homepage": null
+      },
+      {
         "name": "StockSense",
-        "language": "JavaScript",
-        "stars": 1,
+        "language": null,
+        "stars": 0,
         "url": "https://github.com/cibi-k/StockSense",
-        "homepage": "https://stocksense-odoo.vercel.app/"
+        "homepage": "https://stocksense-odoo.vercel.app/login"
+      },
+      {
+        "name": "cosmos",
+        "language": null,
+        "stars": 0,
+        "url": "https://github.com/cibi-k/cosmos",
+        "homepage": null
+      },
+      {
+        "name": "odoo-kahe-hackathon-2026",
+        "language": "TypeScript",
+        "stars": 2,
+        "url": "https://github.com/cibi-k/odoo-kahe-hackathon-2026",
+        "homepage": null
+      },
+      {
+        "name": "EduGenie",
+        "language": null,
+        "stars": 0,
+        "url": "https://github.com/cibi-k/EduGenie",
+        "homepage": null
+      },
+      {
+        "name": "Cibi-K-Portfolio",
+        "language": "TypeScript",
+        "stars": 0,
+        "url": "https://github.com/cibi-k/Cibi-K-Portfolio",
+        "homepage": "https://cibi-k.vercel.app"
       },
       {
         "name": "Festraa",
         "language": "HTML",
-        "stars": 1,
+        "stars": 0,
         "url": "https://github.com/cibi-k/Festraa",
         "homepage": "https://cibi-k.github.io/Festraa/"
       },
       {
         "name": "LiFi",
-        "language": "C++",
-        "stars": 2,
+        "language": "HTML",
+        "stars": 0,
         "url": "https://github.com/cibi-k/LiFi",
         "homepage": "https://cibi-k.github.io/LiFi/"
+      },
+      {
+        "name": "register",
+        "language": "JavaScript",
+        "stars": 0,
+        "url": "https://github.com/cibi-k/register",
+        "homepage": "https://docs.is-a.dev"
+      },
+      {
+        "name": "cibi-k",
+        "language": null,
+        "stars": 0,
+        "url": "https://github.com/cibi-k/cibi-k",
+        "homepage": null
       }
     ]
   }
