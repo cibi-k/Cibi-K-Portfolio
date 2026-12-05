@@ -150,31 +150,138 @@
     background-size: 100% 100%, 100% 100%, 24px 24px;
   }
 
+  /* Full-Viewport Persistent Architectural Dot-Matrix + Subtle Geometric Grid */
+  .bg-ambient-grid {
+    background-image:
+      linear-gradient(to right, rgba(88, 86, 214, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(88, 86, 214, 0.045) 1px, transparent 1px),
+      radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 96px 96px, 96px 96px, 24px 24px;
+  }
+
+  .dark .bg-ambient-grid {
+    background-image:
+      linear-gradient(to right, rgba(129, 140, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(129, 140, 248, 0.055) 1px, transparent 1px),
+      radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 96px 96px, 96px 96px, 24px 24px;
+  }
+
+  /* Apple-Style Liquid Glass Surface System */
+  .liquid-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(248, 248, 255, 0.64) 100%
+    );
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.72),
+      inset 0 -1px 0 rgba(88, 86, 214, 0.08),
+      0 20px 44px -16px rgba(20, 22, 43, 0.12),
+      0 4px 16px -4px rgba(88, 86, 214, 0.08);
+  }
+
+  .dark .liquid-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(24, 27, 52, 0.80) 0%,
+      rgba(15, 17, 34, 0.68) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(129, 140, 248, 0.10),
+      0 24px 52px -16px rgba(5, 6, 15, 0.72),
+      0 4px 18px -4px rgba(129, 140, 248, 0.12);
+  }
+
+  .liquid-glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(246, 246, 255, 0.66) 100%
+    );
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.74);
+    border-radius: 28px;
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -1px 0 rgba(88, 86, 214, 0.08),
+      0 20px 44px -16px rgba(20, 22, 43, 0.11),
+      0 4px 16px -4px rgba(245, 158, 11, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .dark .liquid-glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(24, 27, 52, 0.82) 0%,
+      rgba(15, 17, 34, 0.68) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(251, 191, 36, 0.08),
+      0 24px 52px -16px rgba(5, 6, 15, 0.72);
+  }
+
   /* iOS Frosted Glass (Navbar, Portrait Frame, Modals, Copilot) */
   .ios-glass {
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid var(--hairline);
-    box-shadow: 0 20px 40px -15px rgba(20, 22, 43, 0.08);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(248, 248, 255, 0.64) 100%
+    );
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.72),
+      0 20px 42px -15px rgba(20, 22, 43, 0.10);
   }
 
   .dark .ios-glass {
-    box-shadow: 0 22px 50px -15px rgba(5, 6, 15, 0.65);
+    background: linear-gradient(
+      145deg,
+      rgba(24, 27, 52, 0.80) 0%,
+      rgba(15, 17, 34, 0.68) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.15),
+      0 22px 50px -15px rgba(5, 6, 15, 0.68);
   }
 
   /* 1. Smooth iOS Frosted Card (rounded-[28px]) */
   .ios-glass-card {
-    background-color: var(--surface);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border: 1px solid var(--hairline);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(246, 246, 255, 0.66) 100%
+    );
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.74);
     border-radius: 28px;
-    box-shadow: 0 20px 40px -15px rgba(20, 22, 43, 0.08);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.72),
+      0 20px 42px -15px rgba(20, 22, 43, 0.10);
   }
 
   .dark .ios-glass-card {
-    box-shadow: 0 22px 50px -15px rgba(5, 6, 15, 0.65);
+    background: linear-gradient(
+      145deg,
+      rgba(24, 27, 52, 0.82) 0%,
+      rgba(15, 17, 34, 0.68) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.15),
+      0 22px 50px -15px rgba(5, 6, 15, 0.68);
   }
 
   /* 2. Chamfered Architectural Cut-Corner Geometry (01-04 Flip Rows, Experience, Achievements) */

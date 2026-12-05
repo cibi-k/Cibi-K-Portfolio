@@ -8,6 +8,7 @@ import { DualToneButton } from '@/components/ui/DualToneButton';
 import { ScenicThemeToggle } from '@/components/ui/ScenicThemeToggle';
 import { CommandPaletteModal } from '@/components/layout/CommandPaletteModal';
 import { AskCibiCopilot } from '@/components/ui/AskCibiCopilot';
+import { AmbientBackdrop } from '@/components/ui/AmbientBackdrop';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -50,7 +51,8 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink-primary transition-colors duration-300">
+    <div className="relative min-h-screen flex flex-col bg-canvas text-ink-primary transition-colors duration-300 overflow-x-hidden">
+      <AmbientBackdrop />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -222,7 +224,7 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
       </AnimatePresence>
 
       {/* Main Content with Smooth Route Transition */}
-      <main id="main-content" className="flex-1" tabIndex={-1}>
+      <main id="main-content" className="relative z-10 flex-1" tabIndex={-1}>
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -237,7 +239,7 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
       </main>
 
       {/* Multi-Column Footer with Sitemap Directory */}
-      <footer className="bg-espresso bg-blueprint-hatch text-cream border-t border-espresso-charcoal mt-auto">
+      <footer className="relative z-10 bg-espresso bg-blueprint-hatch text-cream border-t border-espresso-charcoal mt-auto">
         <div className="page-container py-14 sm:py-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-cream/15">
             <div className="md:col-span-4 space-y-4">

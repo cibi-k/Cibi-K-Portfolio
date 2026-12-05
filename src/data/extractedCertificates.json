@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cert-iit-spoken-tutroial-c-jpeg",
+    "title": "C Programming Training — Spoken Tutorial, IIT Bombay",
+    "issuer": "Spoken Tutorial — IIT Bombay",
+    "brandKey": "iitb",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "100 / 100 Score",
+    "url": "/images/certificates/iit spoken tutroial c.jpeg",
+    "isPdf": false
+  },
+  {
+    "id": "cert-iit-spoken-tutroial-html-jpeg",
+    "title": "HTML Training — Spoken Tutorial, IIT Bombay",
+    "issuer": "Spoken Tutorial — IIT Bombay",
+    "brandKey": "iitb",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "100 / 100 Score",
+    "url": "/images/certificates/iit spoken tutroial html.jpeg",
+    "isPdf": false
+  },
+  {
+    "id": "cert-infosys-springboard-19872afe-eaf6-4f69-bd5e-d59f8b7984b5-pdf",
+    "title": "Certificate of Completion — Java Foundation Certification (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/19872afe-eaf6-4f69-bd5e-d59f8b7984b5.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-2ec77f77-54e3-4230-b50b-ea84c252ba41-pdf",
+    "title": "Certificate of Completion — Software Engineering and Agile software development (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/2ec77f77-54e3-4230-b50b-ea84c252ba41.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-2f98aa6f-f01c-4db7-8932-3667dcd0a19a-pdf",
+    "title": "Certificate of Completion — Data Structures and Algorithms using Java (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Data Structures & Algorithms (DSA)",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/2f98aa6f-f01c-4db7-8932-3667dcd0a19a.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-45597094-8cdb-4bd0-a731-e8604da4095c-pdf",
+    "title": "Certificate of Completion — Agile Scrum in Practice (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/45597094-8cdb-4bd0-a731-e8604da4095c.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-9e852bdd-be0b-4d67-8d43-96639f183086-pdf",
+    "title": "Certificate of Completion — Introduction to NoSQL databases (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/9e852bdd-be0b-4d67-8d43-96639f183086.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-b65c7c32-2029-4eb9-9162-68811093d924-pdf",
+    "title": "Certificate of Completion — Database Management System Part - 2 (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/b65c7c32-2029-4eb9-9162-68811093d924.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-d4e418fe-22dd-44de-831b-d7c355add039-pdf",
+    "title": "Certificate of Completion — Java Programming Fundamentals (Infosys Springboard)",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/Infosys springboard/d4e418fe-22dd-44de-831b-d7c355add039.pdf",
+    "isPdf": true
+  },
+  {
+    "id": "cert-infosys-springboard-image001-png",
+    "title": "Virtual Internship 7.0 Completion — Infosys Springboard",
+    "issuer": "Infosys Springboard",
+    "brandKey": "infosys",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Infosys Springboard",
+    "url": "/images/certificates/Infosys springboard/image001.png",
+    "isPdf": false
+  },
+  {
+    "id": "cert-nit-img-3-jpg",
+    "title": "AI For ALL National Recognition — NIT Tiruchirappalli",
+    "issuer": "NIT Tiruchirappalli",
+    "brandKey": "nit-trichy",
+    "domain": "Hackathons, Leadership & Community",
+    "badge": "Top 55 / 650+",
+    "url": "/images/certificates/nit img 3.jpg",
+    "isPdf": false
+  },
+  {
+    "id": "cert-nptel-iot-jpeg",
+    "title": "Introduction to Internet of Things — NPTEL (IIT)",
+    "issuer": "NPTEL (IIT)",
+    "brandKey": "nptel",
+    "domain": "Applied AI, Machine Learning & IoT",
+    "badge": "Elite",
+    "url": "/images/certificates/nptel iot.jpeg",
+    "isPdf": false
+  }
+]

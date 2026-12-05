@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   SiArduino,
+  SiBlogger,
   SiC,
   SiCodechef,
   SiCodeforces,
@@ -18,16 +19,21 @@ import {
   SiJsonwebtokens,
   SiLeetcode,
   SiLinux,
+  SiMedium,
   SiMongodb,
   SiMysql,
   SiOpenapiinitiative,
   SiPostgresql,
   SiPython,
   SiReact,
+  SiResearchgate,
   SiSocketdotio,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiWhatsapp,
+  SiX,
+  SiYoutube,
 } from 'react-icons/si';
 import { FaAws, FaCss3Alt, FaDatabase, FaJava, FaLinkedin } from 'react-icons/fa6';
 import { FileText, Globe, Mail, Phone } from 'lucide-react';
@@ -170,15 +176,25 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ name, className = 'w-4 h-4
   if (key.includes('infosys')) {
     return <SiInfosys className={className} style={{ color: '#007CC3' }} aria-hidden="true" />;
   }
-  if (key === 'github') return <SiGithub className={className} aria-hidden="true" />;
+  if (key === 'github') return <SiGithub className={className} style={{ color: '#181717' }} aria-hidden="true" />;
   if (key.includes('aws') || key.includes('amazon')) {
     return <FaAws className={className} style={{ color: '#FF9900' }} aria-hidden="true" />;
   }
   if (key === 'linkedin') return <FaLinkedin className={className} style={{ color: '#0A66C2' }} aria-hidden="true" />;
+  if (key === 'x' || key === 'twitter') return <SiX className={className} style={{ color: '#0F1419' }} aria-hidden="true" />;
+  if (key === 'youtube') return <SiYoutube className={className} style={{ color: '#FF0000' }} aria-hidden="true" />;
+  if (key === 'medium') return <SiMedium className={className} style={{ color: '#000000' }} aria-hidden="true" />;
+  if (key.includes('blog')) return <SiBlogger className={className} style={{ color: '#FF5722' }} aria-hidden="true" />;
+  if (key.includes('researchgate')) return <SiResearchgate className={className} style={{ color: '#00CCBB' }} aria-hidden="true" />;
+  if (key.includes('whatsapp')) return <SiWhatsapp className={className} style={{ color: '#25D366' }} aria-hidden="true" />;
   if (key === 'leetcode') return <SiLeetcode className={className} style={{ color: '#FFA116' }} aria-hidden="true" />;
   if (key === 'codeforces') return <SiCodeforces className={className} style={{ color: '#1F8ACB' }} aria-hidden="true" />;
   if (key === 'codechef') return <SiCodechef className={className} style={{ color: '#8B5E3C' }} aria-hidden="true" />;
   if (key === 'hackerrank') return <SiHackerrank className={className} style={{ color: '#00EA64' }} aria-hidden="true" />;
+  if (key.includes('naukri') || key.includes('code360')) return <CoreCSBadge code="C360" className={className} />;
+  if (key.includes('atcoder')) return <CoreCSBadge code="AC" className={className} />;
+  if (key.includes('interviewbit')) return <CoreCSBadge code="IB" className={className} />;
+  if (key.includes('topmate')) return <CoreCSBadge code="TM" className={className} />;
   if (key.includes('hugging')) return <SiHuggingface className={className} style={{ color: '#F59E0B' }} aria-hidden="true" />;
   if (key === 'vercel') return <SiVercel className={className} aria-hidden="true" />;
 

@@ -1,7 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, FileDown, Loader2, Send, Sparkles, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  FileDown,
+  Loader2,
+  Mail,
+  MessageSquare,
+  Send,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { SITE_PROFILE } from '@/data/portfolio';
 import liveStats from '@/data/liveStats.json';
 import { FLAGSHIP_PROJECTS } from '@/data/projects';
@@ -16,30 +26,82 @@ interface CopilotAnswer {
   links: { label: string; to?: string; href?: string }[];
 }
 
+const VERIFIED_PROFILE_URLS = [
+  'Codolio: https://codolio.com/profile/cibi-k',
+  'GitHub: https://github.com/cibi-k',
+  'LeetCode: https://leetcode.com/u/CibiK319/',
+  'GeeksforGeeks: https://www.geeksforgeeks.org/profile/cibik',
+  'CodeChef: https://www.codechef.com/users/cibi_k',
+  'Codeforces: https://codeforces.com/profile/cibik',
+  'HackerRank: https://www.hackerrank.com/profile/cibik',
+  'Naukri Code360: https://www.naukri.com/code360/profile/cibik',
+  'AtCoder: https://atcoder.jp/users/cibi_k',
+  'InterviewBit: https://www.interviewbit.com/profile/cibi-k',
+  'Unstop: https://unstop.com/u/cibik23674',
+  'ResearchGate: https://www.researchgate.net/profile/Cibi-K',
+  'LinkedIn: https://www.linkedin.com/in/cibi-k',
+  'X: https://x.com/cibikdev',
+  'YouTube: https://www.youtube.com/@cibi-k_',
+  'Topmate: https://topmate.io/cibik',
+  'Medium: https://medium.com/@kcibiofficial',
+  'Blogspot: https://cibi-k.blogspot.com',
+];
+
 const QUICK_PROMPTS = [
   'Latest Codolio & DSA stats',
   'Show hackathon wins',
+  'All coding & social profiles',
   'Internships & tech stack',
   'Download Resume',
-  'Send a message to Cibi',
 ];
 
 function buildLocalRagAnswer(query: string): CopilotAnswer {
   const q = query.toLowerCase();
   const college = ACADEMICS_RECORDS[0];
 
-  if (q.includes('codolio') || q.includes('dsa') || q.includes('stat') || q.includes('codechef') || q.includes('problem')) {
+  if (
+    q.includes('profile') ||
+    q.includes('link') ||
+    q.includes('leetcode') ||
+    q.includes('github') ||
+    q.includes('linkedin') ||
+    q.includes('social')
+  ) {
+    return {
+      title: 'All Verified Coding & Social Profiles',
+      body: `Cibi maintains 18+ verified profiles across Codolio, GitHub, LeetCode, GeeksforGeeks, CodeChef, Codeforces, HackerRank, Naukri Code360, AtCoder, InterviewBit, Unstop, ResearchGate, LinkedIn, X, YouTube, Topmate, Medium, and Blogspot.`,
+      links: [
+        { label: 'Open Links Directory', to: '/links' },
+        { label: 'Codolio Profile', href: 'https://codolio.com/profile/cibi-k' },
+        { label: 'GitHub Profile', href: 'https://github.com/cibi-k' },
+      ],
+    };
+  }
+
+  if (
+    q.includes('codolio') ||
+    q.includes('dsa') ||
+    q.includes('stat') ||
+    q.includes('codechef') ||
+    q.includes('problem')
+  ) {
     return {
       title: `Live Coding Stats (${liveStats.codolio.totalSolved.toLocaleString()}+ Solved)`,
       body: `Synced from Codolio: ${liveStats.codolio.totalSolved.toLocaleString()} total problems solved (${liveStats.codolio.curatedDsa} curated DSA: ${liveStats.codolio.mediumSolved} Medium, ${liveStats.codolio.hardSolved} Hard), ${liveStats.codolio.maxStreak}-day max streak across ${liveStats.codolio.activeDays} active days, ${liveStats.codolio.contestsAttended} contests attended, and ${liveStats.codolio.codechefStars} (peak rating ${liveStats.codolio.codechefPeakRating}).`,
       links: [
-        { label: 'View Achievements & Stats', to: '/achievements' },
+        { label: 'Coding Profiles & Stats', to: '/links' },
         { label: '50+ Certificates Vault', to: '/certificates' },
       ],
     };
   }
 
-  if (q.includes('hackathon') || q.includes('win') || q.includes('techraga') || q.includes('hackp') || q.includes('nit')) {
+  if (
+    q.includes('hackathon') ||
+    q.includes('win') ||
+    q.includes('techraga') ||
+    q.includes('hackp') ||
+    q.includes('nit')
+  ) {
     const wins = MULTI_IMAGE_ACHIEVEMENTS.slice(0, 3)
       .map((a) => `${a.title} (${a.outcome})`)
       .join(' • ');
@@ -47,13 +109,19 @@ function buildLocalRagAnswer(query: string): CopilotAnswer {
       title: 'Hackathon Wins & National Qualifications',
       body: `${wins}. Also qualified as an Official Institutional Nominee for Smart India Hackathon (SIH) 2026.`,
       links: [
-        { label: 'Explore Multi-Image Gallery', to: '/achievements' },
+        { label: 'Explore Achievement Gallery', to: '/achievements' },
         { label: 'FoodBridge Case Study', to: '/projects/foodbridge' },
       ],
     };
   }
 
-  if (q.includes('intern') || q.includes('stack') || q.includes('experience') || q.includes('trustshare') || q.includes('infosys')) {
+  if (
+    q.includes('intern') ||
+    q.includes('stack') ||
+    q.includes('experience') ||
+    q.includes('trustshare') ||
+    q.includes('infosys')
+  ) {
     const roles = MERGED_EXPERIENCE_TIMELINE.filter((e) => e.category === 'Internships')
       .map((e) => `${e.role} @ ${e.organization} (${e.period})`)
       .join('; ');
@@ -73,7 +141,7 @@ function buildLocalRagAnswer(query: string): CopilotAnswer {
       body: `Cibi K — ${college.program} at ${college.institution} (${college.status}, CGPA ${college.scoreValue}). Download the latest verified PDF resume directly below.`,
       links: [
         { label: 'Download Resume (PDF)', href: SITE_PROFILE.resumeUrl },
-        { label: 'View Academics & Bio', to: '/about' },
+        { label: 'View Education Timeline', to: '/about' },
       ],
     };
   }
@@ -81,9 +149,9 @@ function buildLocalRagAnswer(query: string): CopilotAnswer {
   if (q.includes('message') || q.includes('contact') || q.includes('email') || q.includes('hire')) {
     return {
       title: 'Send a Direct Message to Cibi K',
-      body: `You can send an email directly to ${SITE_PROFILE.email} via the /contact form (powered by Nodemailer serverless delivery) or connect on LinkedIn and GitHub.`,
+      body: `You can send an email directly to ${SITE_PROFILE.email} using the Quick Message button in the bottom-right dock or the full /contact page.`,
       links: [
-        { label: 'Open Contact Form', to: '/contact' },
+        { label: 'Open Contact Page', to: '/contact' },
         { label: 'All Verified Links', to: '/links' },
       ],
     };
@@ -95,7 +163,10 @@ function buildLocalRagAnswer(query: string): CopilotAnswer {
       body: 'Evaluated 5 NLP architectures across 20,000 code-mixed Tanglish comments and co-developed ConG-MoE v2, lifting mixed-sentiment recall from 20.55% to 74.49% (+31.0% macro-F1), slashing mixed-to-positive misclassification from 75.00% to 14.04%, at 0.33 ms single-core CPU latency.',
       links: [
         { label: 'Inspect Research Benchmarks', to: '/research' },
-        { label: 'Hugging Face Live Demo', href: 'https://huggingface.co/spaces/pragadheesh06/ConG-MoE' },
+        {
+          label: 'Hugging Face Live Demo',
+          href: 'https://huggingface.co/spaces/pragadheesh06/ConG-MoE',
+        },
       ],
     };
   }
@@ -107,18 +178,175 @@ function buildLocalRagAnswer(query: string): CopilotAnswer {
     links: [
       { label: 'Explore Projects', to: '/projects' },
       { label: '50+ Certificates', to: '/certificates' },
-      { label: 'Contact Cibi K', to: '/contact' },
+      { label: 'All Verified Links', to: '/links' },
       { label: 'Download Resume', href: SITE_PROFILE.resumeUrl },
     ],
   };
 }
 
+const ThemeCatMascot: React.FC<{ jiggling: boolean; reducedMotion: boolean | null }> = ({
+  jiggling,
+  reducedMotion,
+}) => {
+  return (
+    <motion.div
+      animate={
+        reducedMotion
+          ? undefined
+          : jiggling
+          ? { rotate: [0, -14, 14, -10, 8, 0], scale: [1, 1.15, 0.96, 1.08, 1] }
+          : { y: [0, -3.5, 0] }
+      }
+      transition={
+        jiggling
+          ? { duration: 0.52, ease: 'easeInOut' }
+          : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+      }
+      className="relative h-10 w-10 shrink-0"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 64 64" fill="none" className="h-full w-full drop-shadow-sm">
+        {/* Swaying Tail */}
+        <motion.path
+          d="M46 47 C55 46, 59 37, 54 31"
+          stroke="#F59E0B"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          animate={
+            reducedMotion
+              ? undefined
+              : {
+                  d: [
+                    'M46 47 C55 46, 59 37, 54 31',
+                    'M46 47 C57 43, 60 33, 52 28',
+                    'M46 47 C55 46, 59 37, 54 31',
+                  ],
+                }
+          }
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+        />
+
+        {/* Cat Body (Deep Navy + Iris Rim) */}
+        <rect
+          x="16"
+          y="33"
+          width="30"
+          height="22"
+          rx="11"
+          fill="#14162B"
+          stroke="#818CF8"
+          strokeWidth="1.6"
+        />
+
+        {/* Left & Right Ears with subtle twitch */}
+        <motion.path
+          d="M17 24 L14 10 L26 17 Z"
+          fill="#14162B"
+          stroke="#818CF8"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          animate={reducedMotion ? undefined : { rotate: [0, -4, 0, 2, 0] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '20px 20px' }}
+        />
+        <path d="M17.5 21 L16 13.5 L23 18 Z" fill="#F59E0B" fillOpacity="0.85" />
+
+        <motion.path
+          d="M45 24 L48 10 L36 17 Z"
+          fill="#14162B"
+          stroke="#818CF8"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          animate={reducedMotion ? undefined : { rotate: [0, 4, 0, -2, 0] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+          style={{ transformOrigin: '42px 20px' }}
+        />
+        <path d="M44.5 21 L46 13.5 L39 18 Z" fill="#5856D6" fillOpacity="0.9" />
+
+        {/* Cat Head */}
+        <rect
+          x="13"
+          y="16"
+          width="36"
+          height="26"
+          rx="13"
+          fill="#14162B"
+          stroke="#818CF8"
+          strokeWidth="1.6"
+        />
+
+        {/* Forehead Iris Gem */}
+        <circle cx="31" cy="21.5" r="2.1" fill="#5856D6" />
+
+        {/* Blinking Amber & Indigo Eyes */}
+        <motion.ellipse
+          cx="23.5"
+          cy="28.5"
+          rx="2.6"
+          ry="3"
+          fill="#F59E0B"
+          animate={
+            reducedMotion
+              ? undefined
+              : { scaleY: [1, 1, 0.1, 1, 1] }
+          }
+          transition={{
+            duration: 4.2,
+            repeat: Infinity,
+            times: [0, 0.88, 0.92, 0.96, 1],
+          }}
+          style={{ transformOrigin: '23.5px 28.5px' }}
+        />
+        <motion.ellipse
+          cx="38.5"
+          cy="28.5"
+          rx="2.6"
+          ry="3"
+          fill="#F59E0B"
+          animate={
+            reducedMotion
+              ? undefined
+              : { scaleY: [1, 1, 0.1, 1, 1] }
+          }
+          transition={{
+            duration: 4.2,
+            repeat: Infinity,
+            times: [0, 0.88, 0.92, 0.96, 1],
+          }}
+          style={{ transformOrigin: '38.5px 28.5px' }}
+        />
+        <circle cx="24.2" cy="27.5" r="0.8" fill="#FFFFFF" />
+        <circle cx="39.2" cy="27.5" r="0.8" fill="#FFFFFF" />
+
+        {/* Nose & Whiskers */}
+        <polygon points="31,32 29.3,34 32.7,34" fill="#FBBF24" />
+        <path
+          d="M16 31.5 H20 M16 34 H20 M42 31.5 H46 M42 34 H46"
+          stroke="#9CA3C4"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+      </svg>
+    </motion.div>
+  );
+};
+
 export const AskCibiCopilot: React.FC = () => {
-  const [open, setOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [quickContactOpen, setQuickContactOpen] = useState(false);
+  const [catJiggling, setCatJiggling] = useState(false);
+
+  // AI Copilot state
   const [input, setInput] = useState('');
   const [activeQuery, setActiveQuery] = useState('Overview');
   const [aiOverride, setAiOverride] = useState<CopilotAnswer | null>(null);
   const [loadingAi, setLoadingAi] = useState(false);
+
+  // Quick-Contact SMTP state
+  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [contactNotice, setContactNotice] = useState('');
+
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
 
@@ -126,13 +354,23 @@ export const AskCibiCopilot: React.FC = () => {
   const displayedAnswer = aiOverride ?? localAnswer;
 
   useEffect(() => {
-    if (!open) return;
+    if (!aiOpen && !quickContactOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setAiOpen(false);
+        setQuickContactOpen(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open]);
+  }, [aiOpen, quickContactOpen]);
+
+  const handleCatClick = () => {
+    setCatJiggling(true);
+    setQuickContactOpen(false);
+    window.setTimeout(() => setCatJiggling(false), 550);
+    setAiOpen(true);
+  };
 
   const runQuery = async (queryText: string) => {
     setActiveQuery(queryText);
@@ -143,7 +381,7 @@ export const AskCibiCopilot: React.FC = () => {
 
     setLoadingAi(true);
     try {
-      const contextSummary = `Name: Cibi K. College: Karpagam College of Engineering, B.Tech IT 2nd Year Sem 4, CGPA 8.48/10. Solved: ${liveStats.codolio.totalSolved} problems, 214d streak, CodeChef 2-Star 1570. Internships: Infosys Springboard (Oct 2026-Present, TrustShare FastAPI/AES-256), Thiranex (May-Jun 2026). Leadership: Google Student Ambassador, GDG On Campus Core Member, Quantum X Secretary. Wins: 1st Prize TECHRAGA '26 (FoodBridge), Google Bengaluru HAC'KP Finalist, NIT Trichy Top 55/650+, SIH 2026 Nominee. Research: ConG-MoE v2 Tanglish sentiment (74.49% mixed recall, 0.33ms CPU).`;
+      const contextSummary = `Name: Cibi K. College: Karpagam College of Engineering, B.Tech IT 2nd Year Sem 4, CGPA 8.48/10. Solved: ${liveStats.codolio.totalSolved} problems, 214d streak, CodeChef 2-Star 1570. Internships: Infosys Springboard (Oct 2026-Present, TrustShare FastAPI/AES-256), Thiranex (May-Jun 2026). Leadership: Google Student Ambassador, GDG On Campus Core Member, Quantum X Secretary. Wins: 1st Prize TECHRAGA '26 (FoodBridge), Google Bengaluru HAC'KP Finalist, NIT Trichy Top 55/650+, SIH 2026 Nominee. Research: ConG-MoE v2 Tanglish sentiment (74.49% mixed recall, 0.33ms CPU). Profiles: ${VERIFIED_PROFILE_URLS.join(', ')}.`;
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -187,20 +425,201 @@ export const AskCibiCopilot: React.FC = () => {
     runQuery(q);
   };
 
+  const handleQuickContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) return;
+    setContactStatus('sending');
+    setContactNotice('');
+
+    const isLocalhost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: contactForm.name,
+          email: contactForm.email,
+          subject: `Quick Message from ${contactForm.name}`,
+          message: contactForm.message,
+        }),
+      });
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await res.json().catch(() => ({}))
+        : {};
+
+      if (res.ok && data.ok) {
+        setContactStatus('sent');
+        setContactNotice('Message Sent to Cibi!');
+        setContactForm({ name: '', email: '', message: '' });
+      } else if (isLocalhost && (!contentType.includes('application/json') || res.status === 404)) {
+        setContactStatus('error');
+        setContactNotice("Local preview mode — live SMTP runs on cibik.dev or via 'vercel dev'.");
+      } else {
+        setContactStatus('error');
+        setContactNotice(data.error || 'Unable to send right now.');
+      }
+    } catch {
+      setContactStatus('error');
+      setContactNotice(
+        isLocalhost
+          ? "Local preview mode — live SMTP runs on cibik.dev or via 'vercel dev'."
+          : 'Unable to reach /api/contact.'
+      );
+    }
+  };
+
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open Ask Cibi's AI Portfolio Agent"
-        className="fixed bottom-5 right-5 z-40 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-marigold/60 bg-espresso px-5 py-2.5 font-mono text-xs font-bold text-cream shadow-studio-dark transition-transform duration-200 hover:scale-105"
-      >
-        <Sparkles className="h-4 w-4 text-marigold" aria-hidden="true" />
-        <span>Ask Cibi&apos;s AI ✦</span>
-      </button>
+      {/* Persistent Bottom-Right Liquid Glass Dock */}
+      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]">
+        {/* Module 1: Quick-Contact SMTP Launcher */}
+        <button
+          type="button"
+          onClick={() => {
+            setAiOpen(false);
+            setQuickContactOpen((prev) => !prev);
+          }}
+          aria-label="Open Quick-Contact SMTP Form"
+          aria-expanded={quickContactOpen}
+          className={`inline-flex h-11 items-center gap-2 rounded-full px-3.5 font-mono text-xs font-semibold transition-colors ${
+            quickContactOpen
+              ? 'bg-marigold text-espresso'
+              : 'bg-surface/90 text-ink-primary border border-hairline hover:border-iris'
+          }`}
+        >
+          <MessageSquare className="h-4 w-4 text-iris shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">Quick Message</span>
+        </button>
 
+        {/* Module 2: Animated Web-Theme Cat Mascot ("Ask Cibi's AI") */}
+        <button
+          type="button"
+          onClick={handleCatClick}
+          aria-label="Open Ask Cibi's AI Portfolio Agent"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-iris/40 bg-espresso pl-1.5 pr-4 font-mono text-xs font-bold text-cream shadow-sm transition-transform duration-200 hover:scale-[1.03]"
+        >
+          <ThemeCatMascot jiggling={catJiggling} reducedMotion={shouldReduceMotion} />
+          <span className="whitespace-nowrap">Ask Cibi&apos;s AI</span>
+        </button>
+      </div>
+
+      {/* Quick-Contact SMTP Popover */}
       <AnimatePresence>
-        {open && (
+        {quickContactOpen && (
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.22 }}
+            className="fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[370px] max-h-[80dvh] flex flex-col liquid-glass rounded-[26px] overflow-hidden shadow-studio-dark"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Quick Message to Cibi K"
+          >
+            <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5 shrink-0">
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-iris" aria-hidden="true" />
+                <div>
+                  <h2 className="font-display text-sm font-bold text-ink-primary">
+                    Quick Message
+                  </h2>
+                  <p className="font-mono text-[10px] text-ink-secondary">
+                    SMTP → kcibiofficial@gmail.com
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setQuickContactOpen(false)}
+                aria-label="Close Quick Message"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary hover:border-iris"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-5 overflow-y-auto">
+              {contactStatus === 'sent' ? (
+                <div className="rounded-2xl border border-iris/30 bg-iris/10 p-4 text-center space-y-2.5">
+                  <CheckCircle2 className="h-8 w-8 text-iris mx-auto" aria-hidden="true" />
+                  <p className="font-display text-base font-bold text-ink-primary">
+                    {contactNotice}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setContactStatus('idle')}
+                    className="rounded-full bg-espresso px-4 py-1.5 font-mono text-xs font-semibold text-marigold"
+                  >
+                    Send Another
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleQuickContactSubmit} className="space-y-3">
+                  <input
+                    type="text"
+                    required
+                    value={contactForm.name}
+                    onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                    placeholder="Your Name"
+                    aria-label="Your Name"
+                    className="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink-primary focus:border-iris focus:outline-none"
+                  />
+                  <input
+                    type="email"
+                    required
+                    value={contactForm.email}
+                    onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                    placeholder="Your Email"
+                    aria-label="Your Email"
+                    className="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink-primary focus:border-iris focus:outline-none"
+                  />
+                  <textarea
+                    required
+                    rows={3}
+                    value={contactForm.message}
+                    onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                    placeholder="Write a quick message..."
+                    aria-label="Message"
+                    className="w-full rounded-xl border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink-primary focus:border-iris focus:outline-none resize-none"
+                  />
+
+                  {contactStatus === 'error' && contactNotice && (
+                    <p className="rounded-xl border border-amber/40 bg-amber/10 px-3 py-2 font-mono text-[11px] text-ink-primary">
+                      {contactNotice}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={contactStatus === 'sending'}
+                    className="w-full inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-espresso px-4 font-mono text-xs font-bold text-marigold hover:bg-espresso-charcoal transition-colors disabled:opacity-60"
+                  >
+                    {contactStatus === 'sending' ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" aria-hidden="true" />
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Ask Cibi's AI Agent Drawer */}
+      <AnimatePresence>
+        {aiOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -210,7 +629,7 @@ export const AskCibiCopilot: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Ask Cibi's AI Portfolio Agent"
-            onClick={() => setOpen(false)}
+            onClick={() => setAiOpen(false)}
           >
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
@@ -218,11 +637,11 @@ export const AskCibiCopilot: React.FC = () => {
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl max-h-[85dvh] flex flex-col ios-glass rounded-[28px] border border-hairline shadow-studio-dark overflow-hidden"
+              className="w-full max-w-xl max-h-[85dvh] flex flex-col liquid-glass rounded-[28px] shadow-studio-dark overflow-hidden"
             >
               <div className="flex items-center justify-between border-b border-hairline px-5 sm:px-6 py-4 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-espresso text-marigold">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-espresso text-marigold">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
@@ -230,13 +649,13 @@ export const AskCibiCopilot: React.FC = () => {
                       Ask Cibi&apos;s AI Agent
                     </h2>
                     <p className="font-mono text-[10px] text-ink-secondary">
-                      Grounded in liveStats.json, projects, research &amp; 50+ credentials
+                      Grounded in Codolio stats, 18+ profiles, projects &amp; 50+ credentials
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={() => setAiOpen(false)}
                   aria-label="Close Copilot"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary hover:border-iris"
                 >
@@ -262,7 +681,7 @@ export const AskCibiCopilot: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="chamfer-inset p-5 space-y-3">
+                <div className="rounded-2xl border border-hairline bg-surface-inset/80 p-5 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-ink-primary">
                       {displayedAnswer.title}
@@ -277,7 +696,7 @@ export const AskCibiCopilot: React.FC = () => {
                           key={lnk.label}
                           type="button"
                           onClick={() => {
-                            setOpen(false);
+                            setAiOpen(false);
                             navigate(lnk.to!);
                           }}
                           className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-3.5 py-1.5 font-mono text-xs font-semibold text-marigold hover:opacity-90"
@@ -307,13 +726,13 @@ export const AskCibiCopilot: React.FC = () => {
 
               <form
                 onSubmit={handleAsk}
-                className="flex items-center gap-2 border-t border-hairline px-5 py-3.5 bg-surface/60"
+                className="flex items-center gap-2 border-t border-hairline px-5 py-3.5 bg-surface/60 shrink-0"
               >
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about Codolio stats, FoodBridge, ConG-MoE v2, internships..."
+                  placeholder="Ask about Codolio stats, FoodBridge, ConG-MoE v2, profiles..."
                   aria-label="Ask a question about Cibi K"
                   className="flex-1 bg-transparent text-sm text-ink-primary placeholder:text-ink-secondary/70 focus:outline-none"
                 />

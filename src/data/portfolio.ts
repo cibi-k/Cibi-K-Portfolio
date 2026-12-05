@@ -103,7 +103,7 @@ export const MARQUEE_ITEMS = [
   'Backend & Cloud Security',
   'Applied NLP Research',
   '2,847+ DSA Problems',
-  'AWS Certified',
+  'Zero-Exposure Security',
   'Competitive Programming',
 ];
 
@@ -198,12 +198,6 @@ export const TECH_STACK_CATEGORIES = [
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
-  {
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    badge: 'Cloud',
-    detail: 'Validated cloud architecture, IAM security, compute/storage primitives, and AWS operational best practices.',
-  },
   {
     title: 'Introduction to Internet of Things (Elite)',
     issuer: 'NPTEL (IIT)',

@@ -168,15 +168,17 @@ function syncLinkedInPositions(changes) {
 }
 
 async function sendSyncReportEmail(changes) {
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, '').trim();
   if (!smtpUser || !smtpPass) {
     console.log('SMTP_USER/SMTP_PASS not set — skipping email report.');
     return;
   }
 
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
     auth: { user: smtpUser, pass: smtpPass },
   });
 

@@ -208,26 +208,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. EDITORIAL MANIFESTO STRIP */}
-      <section className="border-b border-hairline bg-surface/50 backdrop-blur-md py-6">
-        <div className="page-container flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-display text-lg sm:text-xl font-bold tracking-tight">
-          <div className="flex items-center gap-3">
-            <span className="text-ink-secondary">Theory</span>
-            <span className="text-iris">→</span>
-            <span className="text-ink-primary">Production Systems</span>
-          </div>
-          <div className="hidden md:block h-5 w-px bg-hairline" aria-hidden="true" />
-          <div className="flex items-center gap-3">
-            <span className="text-ink-secondary">Raw Data</span>
-            <span className="text-amber">→</span>
-            <span className="text-ink-primary">Low-Latency Intelligence</span>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CORE ENGINEERING DOMAINS FLIP-LIST (01. - 04. CHAMFERED) */}
-      <section className="page-container py-16 sm:py-20" aria-labelledby="domains-heading">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      {/* 2. CORE ENGINEERING DOMAINS — INTERACTIVE LIQUID GLASS BENTO GRID */}
+      <section className="page-container py-14 sm:py-20" aria-labelledby="domains-heading">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+        >
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-iris font-semibold mb-2">
               Core Engineering Domains
@@ -240,22 +229,28 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
           <p className="font-mono text-xs text-ink-secondary">
-            Hover or click any row to inspect stack &amp; case study
+            Click any Liquid Glass card to inspect stack &amp; architecture
           </p>
-        </div>
+        </motion.div>
 
         <FlipDomainRows />
       </section>
 
-      {/* 4. FEATURED FLAGSHIP PROJECTS PREVIEW */}
+      {/* 3. FEATURED FLAGSHIP PROJECTS PREVIEW */}
       <section
-        className="relative overflow-hidden border-t border-hairline bg-surface-inset/45 py-16 sm:py-20"
+        className="relative overflow-hidden border-t border-hairline bg-surface-inset/30 py-14 sm:py-20"
         aria-labelledby="featured-projects-heading"
       >
         <TechPatternOverlay variant="engineering" accentColor="#5856D6" />
 
         <div className="page-container relative z-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.4 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+          >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-iris font-semibold mb-2">
                 Selected Builds
@@ -269,11 +264,19 @@ export const HomePage: React.FC = () => {
             </div>
 
             <DualToneButton label="View All Projects" to="/projects" variant="light" />
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            {featuredProjects.map((project, idx) => (
+              <motion.div
+                key={project.slug}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+              >
+                <ProjectCard project={project} />
+              </motion.div>
             ))}
           </div>
         </div>
