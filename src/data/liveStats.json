@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-06T04:25:03.338Z",
+  "lastSyncedAt": "2026-12-06T19:33:31.526Z",
   "codolio": {
     "profileUrl": "https://codolio.com/profile/cibi-k",
     "totalSolved": 2847,
@@ -16,6 +16,13 @@
     "username": "cibi-k",
     "publicReposCount": 12,
     "repos": [
+      {
+        "name": "Cibi-K-Portfolio",
+        "language": "HTML",
+        "stars": 0,
+        "url": "https://github.com/cibi-k/Cibi-K-Portfolio",
+        "homepage": "https://cibi-k.vercel.app"
+      },
       {
         "name": "FoodBridge",
         "language": "Python",
@@ -64,13 +71,6 @@
         "stars": 0,
         "url": "https://github.com/cibi-k/EduGenie",
         "homepage": null
-      },
-      {
-        "name": "Cibi-K-Portfolio",
-        "language": "TypeScript",
-        "stars": 0,
-        "url": "https://github.com/cibi-k/Cibi-K-Portfolio",
-        "homepage": "https://cibi-k.vercel.app"
       },
       {
         "name": "Festraa",
