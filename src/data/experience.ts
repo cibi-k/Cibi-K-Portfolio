@@ -34,7 +34,7 @@ export const MERGED_EXPERIENCE_TIMELINE: TimelineExperienceItem[] = [
   },
   {
     id: 'gdg-on-campus-kce',
-    role: 'Core Member',
+    role: 'Captain — Relations Management',
     organization: 'Google Developers Group (GDG) On Campus — Karpagam College of Engineering',
     brandKey: 'gdg',
     employmentType: 'Full-time',
@@ -42,16 +42,16 @@ export const MERGED_EXPERIENCE_TIMELINE: TimelineExperienceItem[] = [
     period: 'Nov 2026 – Present',
     location: 'Coimbatore, Tamil Nadu · On-site',
     summary:
-      'Leading technical sessions, developer community initiatives, and hands-on engineering events.',
+      'Leading external developer partnerships, speaker & community relations, campus collaborations, and technical outreach across the developer ecosystem.',
     bullets: [
-      'Co-organized developer workshops, peer coding sessions, and campus tech events strengthening engineering culture.',
-      'Mentored peers on modern full-stack workflows, Git collaboration, and hackathon prototyping.',
+      'Spearheaded external developer partnerships, speaker/community relations, and cross-campus technical collaborations.',
+      'Co-organized developer workshops, peer coding sessions, and technical outreach events strengthening engineering culture.',
     ],
-    stack: ['GDG On Campus', 'Peer Coding', 'Technical Events'],
+    stack: ['Relations Management', 'Developer Partnerships', 'Technical Outreach'],
   },
   {
     id: 'infosys-springboard-java',
-    role: 'Java Developer Intern',
+    role: 'Python Developer Intern',
     organization: 'Infosys Springboard (Virtual Internship 7.0)',
     brandKey: 'infosys',
     employmentType: 'Internship',
@@ -59,12 +59,12 @@ export const MERGED_EXPERIENCE_TIMELINE: TimelineExperienceItem[] = [
     period: 'Oct 2026 – Present',
     location: 'Bengaluru, Karnataka · Remote',
     summary:
-      'Architecting secure backend services, REST APIs, database workflows (PostgreSQL & MongoDB), AES-256 encryption, JWT/OAuth2 authentication, and RBAC for TrustShare.',
+      'Architecting secure Python & FastAPI backend services, REST APIs, PostgreSQL & MongoDB workflows, AES-256 encryption, JWT/OAuth2 authentication, and RBAC for TrustShare.',
     bullets: [
-      'Architected backend workflows for TrustShare using FastAPI, PostgreSQL, and MongoDB with server-side AES-256 per-file encryption.',
+      'Engineered Python & FastAPI REST APIs for TrustShare backed by PostgreSQL and MongoDB with server-side AES-256 per-file encryption.',
       'Implemented JWT/OAuth2 authentication, role-based access control (RBAC), expiring share links, and security audit logging for enterprise collaboration.',
     ],
-    stack: ['Java', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB', 'JWT'],
+    stack: ['Python', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MongoDB', 'AES-256', 'JWT/OAuth2'],
   },
   {
     id: 'quantum-x-secretary',

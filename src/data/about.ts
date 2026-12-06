@@ -22,7 +22,7 @@ export const ABOUT_STORY_BLOCKS: AboutStoryBlock[] = [
   {
     id: 'nlp-algorithms-leadership',
     heading: 'Applied NLP Research, Algorithmic Rigor & Community Leadership',
-    body: 'In applied AI, I evaluated 5 NLP architectures across 20,000 code-mixed Tanglish comments and co-developed ConG-MoE v2—lifting mixed-sentiment recall from 20.55% to 74.49% while maintaining 0.33 ms single-core CPU latency for GPU-free moderation. This systems mindset is backed by 2,847+ algorithmic problems solved (214-day max streak; CodeChef 2-Star, peak 1570) and active campus leadership as a Google Student Ambassador, GDG on Campus Core Member, and Quantum X Club Secretary.',
+    body: 'In applied AI, I evaluated 5 NLP architectures across 20,000 code-mixed Tanglish comments and co-developed ConG-MoE v2—lifting mixed-sentiment recall from 20.55% to 74.49% while maintaining 0.33 ms single-core CPU latency for GPU-free moderation. This systems mindset is backed by 2,847+ algorithmic problems solved (214-day max streak; CodeChef 2-Star, peak 1570) and active campus leadership as a Google Student Ambassador, GDGoC Captain — Relations Management, and Quantum X Club Secretary.',
   },
 ];
 

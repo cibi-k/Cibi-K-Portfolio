@@ -103,17 +103,17 @@ export const MULTI_IMAGE_ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'gdg-campus-kce',
-    title: 'Core Member — Google Developers Group (GDG) On Campus, KCE',
+    title: 'Captain — Relations Management, GDGoC — KCE',
     event: 'GDG On Campus · Karpagam College of Engineering',
     brandKey: 'gdg',
     year: '2026',
-    outcome: 'Core Member',
+    outcome: 'Captain — Relations Management',
     summary:
-      'Selected as Core Member of GDG On Campus KCE, leading technical sessions, peer coding events, and campus developer community initiatives.',
+      'Appointed Captain — Relations Management at GDG On Campus KCE, driving external developer partnerships, speaker/community relations, campus collaborations, and technical outreach.',
     images: matchImages(['gdgoc', 'gdg'], [
-      { src: '/images/achievements/GDGoC Core Member.png', caption: 'GDG On Campus Core Member Selection' },
+      { src: '/images/achievements/GDGoC Core Member.png', caption: 'GDG On Campus Captain — Relations Management Selection' },
     ]),
-    tags: ['GDG On Campus', 'KCE', 'Community'],
+    tags: ['GDG On Campus', 'Relations Management', 'Community'],
   },
   {
     id: 'quantum-x-secretary',
@@ -132,16 +132,16 @@ export const MULTI_IMAGE_ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'infosys-springboard-2026',
     title: 'Infosys Springboard Virtual Internship 7.0',
-    event: 'Infosys Springboard · Java / Backend Engineering',
+    event: 'Infosys Springboard · Python Developer Intern',
     brandKey: 'infosys',
     year: '2026',
-    outcome: 'Selected',
+    outcome: 'Python Developer Intern',
     summary:
-      'Selected for Virtual Internship 7.0, architecting TrustShare with FastAPI, PostgreSQL/MongoDB, AES-256 encryption, and RBAC.',
+      'Selected as Python Developer Intern for Virtual Internship 7.0, architecting TrustShare with Python, FastAPI REST APIs, PostgreSQL/MongoDB, AES-256 encryption, and JWT/OAuth2 RBAC.',
     images: matchImages(['infosys', 'sprinboard'], [
       { src: '/images/achievements/infosys sprinboard  img1.jpeg', caption: 'Infosys Springboard Virtual Internship 7.0' },
     ]),
-    tags: ['Infosys', 'Backend', 'Security'],
+    tags: ['Infosys', 'Python', 'FastAPI'],
   },
   {
     id: 'thiranex-2026',

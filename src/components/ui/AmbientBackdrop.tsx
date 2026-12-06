@@ -15,7 +15,7 @@ export const AmbientBackdrop: React.FC = () => {
       aria-hidden="true"
     >
       {/* Persistent full-viewport architectural dot-matrix + subtle geometric grid */}
-      <div className="absolute inset-0 bg-ambient-grid opacity-90" />
+      <div className="absolute inset-0 bg-ambient-grid opacity-100" />
 
       {/* Slow-drifting Iris & Warm Amber Aurora Orbs with subtle scroll parallax */}
       <motion.div

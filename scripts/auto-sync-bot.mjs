@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { execSync } from 'child_process';
 import nodemailer from 'nodemailer';
 
 const ROOT = process.cwd();
@@ -238,9 +239,14 @@ async function main() {
   }
   prevStats.codolio = nextCodolio;
 
-  // 3. LinkedIn CSV Export Sync
+  // 3. LinkedIn CSV Export Sync & Re-extract LinkedIn/CodeChef/PDF Certificates
   syncLinkedInCertifications(changes);
   syncLinkedInPositions(changes);
+  try {
+    execSync('node scripts/extract-cert-titles.mjs', { stdio: 'inherit' });
+  } catch (err) {
+    console.warn('Certificate extraction warning:', err.message);
+  }
 
   // 4. Persist liveStats.json
   prevStats.lastSyncedAt = new Date().toISOString();

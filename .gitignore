@@ -16,6 +16,11 @@ dist-ssr
 .env.*.local
 .vercel
 
+# Saved webpage asset folders (keep source HTMLs for prebuild extraction)
+scripts/linkedin-export/*_files/
+scripts/codechef cert/*_files/
+scripts/codechef-cert/*_files/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — Cibi K | cibik.dev</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background-color: #f3f2fc;
+        background-image:
+          radial-gradient(circle at 18% 22%, rgba(88, 86, 214, 0.2) 0%, transparent 45%),
+          radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+          radial-gradient(rgba(20, 22, 43, 0.12) 1.2px, transparent 1.2px);
+        background-size: 100% 100%, 100% 100%, 24px 24px;
+        color: #14162b;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #090a14;
+          color: #f5f7ff;
+        }
+        .card {
+          background: rgba(21, 23, 43, 0.82) !important;
+          border-color: rgba(255, 255, 255, 0.14) !important;
+        }
+        .desc {
+          color: #9ca3c4 !important;
+        }
+      }
+      .card {
+        max-width: 520px;
+        width: 100%;
+        padding: 36px 28px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(22px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 24px 48px -16px rgba(20, 22, 43, 0.15);
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(245, 158, 11, 0.16);
+        color: #f59e0b;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+      }
+      .desc {
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #4e5370;
+      }
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 24px;
+        background: #14162b;
+        color: #f59e0b;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="pill">OFFLINE FALLBACK · CIBIK.DEV</span>
+      <h1>You&apos;re Currently Offline</h1>
+      <p class="desc">
+        Internet connectivity was interrupted. Once your connection returns, this page will
+        automatically reload Cibi K&apos;s portfolio.
+      </p>
+      <button type="button" onclick="window.location.reload()">Retry Connection</button>
+    </main>
+    <script>
+      window.addEventListener('online', function () {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>

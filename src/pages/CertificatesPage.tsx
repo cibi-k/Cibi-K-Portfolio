@@ -29,7 +29,12 @@ interface ExtractedCertItem {
   brandKey: string;
   domain: string;
   badge: string;
-  url: string;
+  url?: string;
+  issued?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  skills?: string[];
+  source?: string;
   isPdf: boolean;
 }
 
@@ -93,7 +98,8 @@ export const CertificatesPage: React.FC = () => {
 
   const domainSections = useMemo(() => {
     return DOMAIN_ORDER.map((domain) => {
-      const visualCerts = extractedCerts.filter((c) => c.domain === domain);
+      const visualCerts = extractedCerts.filter((c) => c.domain === domain && Boolean(c.url));
+      const externalCerts = extractedCerts.filter((c) => c.domain === domain && !c.url);
       const textCreds = CERTIFICATE_GROUPS.flatMap((group) =>
         group.credentials
           .filter(
@@ -106,14 +112,17 @@ export const CertificatesPage: React.FC = () => {
           }))
       );
 
+      const totalInDomain = visualCerts.length + externalCerts.length + textCreds.length;
+
       return {
         domain,
         visualCerts,
+        externalCerts,
         textCreds,
         displayCount:
           domain === 'Data Structures & Algorithms (DSA)'
-            ? '24 Credentials'
-            : `${visualCerts.length + textCreds.length} Credentials`,
+            ? `${Math.max(24, totalInDomain)} Credentials`
+            : `${totalInDomain} Credentials`,
       };
     });
   }, []);
@@ -298,6 +307,71 @@ export const CertificatesPage: React.FC = () => {
                         </h3>
                       </div>
                     </button>
+                  ))}
+                </div>
+              )}
+
+              {/* LinkedIn & CodeChef Extracted Credentials in this domain */}
+              {section.externalCerts.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {section.externalCerts.map((cert) => (
+                    <article
+                      key={cert.id}
+                      className="rounded-2xl border border-hairline bg-surface-inset/75 p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-iris/60 transition-colors"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white p-1 border border-hairline">
+                              <BrandLogo name={cert.brandKey} className="h-4 w-4" />
+                            </span>
+                            <span className="font-mono text-[11px] uppercase tracking-wider text-iris font-semibold truncate">
+                              {cert.issuer}
+                            </span>
+                          </div>
+                          <span className="rounded-full bg-amber/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink-primary shrink-0">
+                            {cert.issued || cert.badge}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display text-sm sm:text-base font-bold text-ink-primary leading-snug">
+                          {cert.title}
+                        </h3>
+
+                        {cert.credentialId && (
+                          <p className="font-mono text-[10px] text-ink-secondary truncate">
+                            ID: {cert.credentialId}
+                          </p>
+                        )}
+
+                        {cert.skills && cert.skills.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {cert.skills.slice(0, 4).map((skill) => (
+                              <span
+                                key={skill}
+                                className="rounded-full border border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-secondary"
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {cert.credentialUrl && (
+                        <div className="pt-2 border-t border-hairline">
+                          <a
+                            href={cert.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-iris hover:underline"
+                          >
+                            <span>Verify Credential</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
+                    </article>
                   ))}
                 </div>
               )}

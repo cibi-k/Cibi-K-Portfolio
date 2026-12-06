@@ -22,7 +22,7 @@ import { CertificatesPage } from './pages/CertificatesPage';
 import { ContactPage } from './pages/ContactPage';
 import { LinksPage } from './pages/LinksPage';
 import { SitemapPage } from './pages/SitemapPage';
-import NotFound from './pages/NotFound';
+import { NotFoundAndOfflinePage } from './pages/NotFoundAndOfflinePage';
 
 const queryClient = new QueryClient();
 
@@ -56,7 +56,7 @@ const App = () => {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/links" element={<LinksPage />} />
                 <Route path="/sitemap" element={<SitemapPage />} />
-                <Route path="*" element={<NotFound />} />
+                <Route path="*" element={<NotFoundAndOfflinePage />} />
               </Routes>
             </SiteLayout>
           </BrowserRouter>

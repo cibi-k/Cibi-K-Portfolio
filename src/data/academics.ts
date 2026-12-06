@@ -28,7 +28,7 @@ export const ACADEMICS_RECORDS: AcademicRecord[] = [
     scoreValue: '8.48 / 10',
     highlights: [
       'Core CS coursework: Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks',
-      'Google Student Ambassador (Sem 2, 2026) & GDG on Campus Core Member',
+      'Google Student Ambassador (Sem 2, 2026) & GDGoC Captain — Relations Management',
       'Secretary, Quantum X Club & Official SIH 2026 Institutional Nominee',
     ],
   },

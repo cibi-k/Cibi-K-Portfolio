@@ -94,12 +94,12 @@ export const CERTIFICATE_GROUPS: IssuerCertificateGroup[] = [
     credentials: [
       {
         id: 'infosys-vi-7',
-        title: 'Virtual Internship 7.0 — Java / Backend Engineering Selection',
-        category: 'Backend & Security Engineering',
+        title: 'Virtual Internship 7.0 — Python Developer Intern Selection',
+        category: 'Python & Security Engineering',
         filterGroup: 'Core Tech & Academic',
         dateOrScore: '2026',
         detail:
-          'Selected for Virtual Internship 7.0 building FastAPI, PostgreSQL/MongoDB, AES-256 encryption, and RBAC workflows.',
+          'Selected as Python Developer Intern for Virtual Internship 7.0 building FastAPI REST APIs, PostgreSQL/MongoDB, AES-256 encryption, and JWT/OAuth2 RBAC workflows.',
       },
     ],
   },

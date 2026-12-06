@@ -26,6 +26,7 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   const shouldReduceMotion = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [footerContactRevealed, setFooterContactRevealed] = useState(false);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -343,16 +344,30 @@ export const SiteLayout: React.FC<{ children: React.ReactNode }> = ({ children }
                 Direct &amp; Profiles
               </h2>
               <ul className="space-y-2.5 text-sm text-cream/80 list-none m-0 p-0">
-                <li>
-                  <a href={`mailto:${SITE_PROFILE.email}`} className="hover:text-marigold transition-colors">
-                    {SITE_PROFILE.email}
-                  </a>
-                </li>
-                <li>
-                  <a href={SITE_PROFILE.phoneHref} className="hover:text-marigold transition-colors font-mono text-xs">
-                    {SITE_PROFILE.phone}
-                  </a>
-                </li>
+                {footerContactRevealed ? (
+                  <>
+                    <li>
+                      <a href={`mailto:${SITE_PROFILE.email}`} className="hover:text-marigold transition-colors">
+                        {SITE_PROFILE.email}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={SITE_PROFILE.phoneHref} className="hover:text-marigold transition-colors font-mono text-xs">
+                        {SITE_PROFILE.phone}
+                      </a>
+                    </li>
+                  </>
+                ) : (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => setFooterContactRevealed(true)}
+                      className="rounded-full border border-cream/20 bg-espresso-charcoal px-3.5 py-1.5 font-mono text-xs text-marigold hover:border-marigold transition-colors"
+                    >
+                      Click to reveal Email &amp; Phone
+                    </button>
+                  </li>
+                )}
                 <li className="pt-2 flex flex-wrap gap-2">
                   <a
                     href={SITE_PROFILE.links.github}

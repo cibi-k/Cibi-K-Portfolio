@@ -19,6 +19,7 @@ import { MERGED_EXPERIENCE_TIMELINE } from '@/data/experience';
 import { MULTI_IMAGE_ACHIEVEMENTS } from '@/data/achievements';
 import { CERTIFICATE_GROUPS } from '@/data/certificates';
 import { ACADEMICS_RECORDS } from '@/data/academics';
+import { ThemeCatMascot } from '@/components/ui/ThemeCatMascot';
 
 interface CopilotAnswer {
   title: string;
@@ -184,157 +185,13 @@ function buildLocalRagAnswer(query: string): CopilotAnswer {
   };
 }
 
-const ThemeCatMascot: React.FC<{ jiggling: boolean; reducedMotion: boolean | null }> = ({
-  jiggling,
-  reducedMotion,
-}) => {
-  return (
-    <motion.div
-      animate={
-        reducedMotion
-          ? undefined
-          : jiggling
-          ? { rotate: [0, -14, 14, -10, 8, 0], scale: [1, 1.15, 0.96, 1.08, 1] }
-          : { y: [0, -3.5, 0] }
-      }
-      transition={
-        jiggling
-          ? { duration: 0.52, ease: 'easeInOut' }
-          : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
-      }
-      className="relative h-10 w-10 shrink-0"
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 64 64" fill="none" className="h-full w-full drop-shadow-sm">
-        {/* Swaying Tail */}
-        <motion.path
-          d="M46 47 C55 46, 59 37, 54 31"
-          stroke="#F59E0B"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          animate={
-            reducedMotion
-              ? undefined
-              : {
-                  d: [
-                    'M46 47 C55 46, 59 37, 54 31',
-                    'M46 47 C57 43, 60 33, 52 28',
-                    'M46 47 C55 46, 59 37, 54 31',
-                  ],
-                }
-          }
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-        />
-
-        {/* Cat Body (Deep Navy + Iris Rim) */}
-        <rect
-          x="16"
-          y="33"
-          width="30"
-          height="22"
-          rx="11"
-          fill="#14162B"
-          stroke="#818CF8"
-          strokeWidth="1.6"
-        />
-
-        {/* Left & Right Ears with subtle twitch */}
-        <motion.path
-          d="M17 24 L14 10 L26 17 Z"
-          fill="#14162B"
-          stroke="#818CF8"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-          animate={reducedMotion ? undefined : { rotate: [0, -4, 0, 2, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '20px 20px' }}
-        />
-        <path d="M17.5 21 L16 13.5 L23 18 Z" fill="#F59E0B" fillOpacity="0.85" />
-
-        <motion.path
-          d="M45 24 L48 10 L36 17 Z"
-          fill="#14162B"
-          stroke="#818CF8"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-          animate={reducedMotion ? undefined : { rotate: [0, 4, 0, -2, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-          style={{ transformOrigin: '42px 20px' }}
-        />
-        <path d="M44.5 21 L46 13.5 L39 18 Z" fill="#5856D6" fillOpacity="0.9" />
-
-        {/* Cat Head */}
-        <rect
-          x="13"
-          y="16"
-          width="36"
-          height="26"
-          rx="13"
-          fill="#14162B"
-          stroke="#818CF8"
-          strokeWidth="1.6"
-        />
-
-        {/* Forehead Iris Gem */}
-        <circle cx="31" cy="21.5" r="2.1" fill="#5856D6" />
-
-        {/* Blinking Amber & Indigo Eyes */}
-        <motion.ellipse
-          cx="23.5"
-          cy="28.5"
-          rx="2.6"
-          ry="3"
-          fill="#F59E0B"
-          animate={
-            reducedMotion
-              ? undefined
-              : { scaleY: [1, 1, 0.1, 1, 1] }
-          }
-          transition={{
-            duration: 4.2,
-            repeat: Infinity,
-            times: [0, 0.88, 0.92, 0.96, 1],
-          }}
-          style={{ transformOrigin: '23.5px 28.5px' }}
-        />
-        <motion.ellipse
-          cx="38.5"
-          cy="28.5"
-          rx="2.6"
-          ry="3"
-          fill="#F59E0B"
-          animate={
-            reducedMotion
-              ? undefined
-              : { scaleY: [1, 1, 0.1, 1, 1] }
-          }
-          transition={{
-            duration: 4.2,
-            repeat: Infinity,
-            times: [0, 0.88, 0.92, 0.96, 1],
-          }}
-          style={{ transformOrigin: '38.5px 28.5px' }}
-        />
-        <circle cx="24.2" cy="27.5" r="0.8" fill="#FFFFFF" />
-        <circle cx="39.2" cy="27.5" r="0.8" fill="#FFFFFF" />
-
-        {/* Nose & Whiskers */}
-        <polygon points="31,32 29.3,34 32.7,34" fill="#FBBF24" />
-        <path
-          d="M16 31.5 H20 M16 34 H20 M42 31.5 H46 M42 34 H46"
-          stroke="#9CA3C4"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-        />
-      </svg>
-    </motion.div>
-  );
-};
-
 export const AskCibiCopilot: React.FC = () => {
   const [aiOpen, setAiOpen] = useState(false);
   const [quickContactOpen, setQuickContactOpen] = useState(false);
   const [catJiggling, setCatJiggling] = useState(false);
+  const [sparkleBurst, setSparkleBurst] = useState(false);
+  const [roamOffsetX, setRoamOffsetX] = useState(0);
+  const [roamPaused, setRoamPaused] = useState(false);
 
   // AI Copilot state
   const [input, setInput] = useState('');
@@ -367,10 +224,48 @@ export const AskCibiCopilot: React.FC = () => {
 
   const handleCatClick = () => {
     setCatJiggling(true);
+    setSparkleBurst(true);
     setQuickContactOpen(false);
     window.setTimeout(() => setCatJiggling(false), 550);
+    window.setTimeout(() => setSparkleBurst(false), 750);
     setAiOpen(true);
   };
+
+  // Gentle autonomous roaming along the bottom safe-zone when drawers are closed
+  useEffect(() => {
+    if (shouldReduceMotion || aiOpen || quickContactOpen || roamPaused) {
+      setRoamOffsetX(0);
+      return;
+    }
+
+    const waypointsDesktop = [0, -110, -210, -80, 0];
+    const waypointsMobile = [0, -18, 0];
+    let step = 0;
+
+    const timer = window.setInterval(() => {
+      const isMobile = window.innerWidth < 640;
+      const pts = isMobile ? waypointsMobile : waypointsDesktop;
+      step = (step + 1) % pts.length;
+      setRoamOffsetX(pts[step]);
+    }, 5200);
+
+    return () => window.clearInterval(timer);
+  }, [aiOpen, quickContactOpen, roamPaused, shouldReduceMotion]);
+
+  // Pause roaming briefly during fast scroll
+  useEffect(() => {
+    let scrollTimer: number | undefined;
+    const onScroll = () => {
+      setRoamPaused(true);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => setRoamPaused(false), 1200);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+    };
+  }, []);
 
   const runQuery = async (queryText: string) => {
     setActiveQuery(queryText);
@@ -381,7 +276,7 @@ export const AskCibiCopilot: React.FC = () => {
 
     setLoadingAi(true);
     try {
-      const contextSummary = `Name: Cibi K. College: Karpagam College of Engineering, B.Tech IT 2nd Year Sem 4, CGPA 8.48/10. Solved: ${liveStats.codolio.totalSolved} problems, 214d streak, CodeChef 2-Star 1570. Internships: Infosys Springboard (Oct 2026-Present, TrustShare FastAPI/AES-256), Thiranex (May-Jun 2026). Leadership: Google Student Ambassador, GDG On Campus Core Member, Quantum X Secretary. Wins: 1st Prize TECHRAGA '26 (FoodBridge), Google Bengaluru HAC'KP Finalist, NIT Trichy Top 55/650+, SIH 2026 Nominee. Research: ConG-MoE v2 Tanglish sentiment (74.49% mixed recall, 0.33ms CPU). Profiles: ${VERIFIED_PROFILE_URLS.join(', ')}.`;
+      const contextSummary = `Name: Cibi K. College: Karpagam College of Engineering, B.Tech IT 2nd Year Sem 4, CGPA 8.48/10. Solved: ${liveStats.codolio.totalSolved} problems, 214d streak, CodeChef 2-Star 1570. Internships: Infosys Springboard Python Developer Intern (Oct 2026-Present, TrustShare Python/FastAPI/AES-256), Thiranex (May-Jun 2026). Leadership: Google Student Ambassador, GDGoC Captain — Relations Management, Quantum X Secretary. Wins: 1st Prize TECHRAGA '26 (FoodBridge), Google Bengaluru HAC'KP Finalist, NIT Trichy Top 55/650+, SIH 2026 Nominee. Research: ConG-MoE v2 Tanglish sentiment (74.49% mixed recall, 0.33ms CPU). Profiles: ${VERIFIED_PROFILE_URLS.join(', ')}.`;
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -474,8 +369,14 @@ export const AskCibiCopilot: React.FC = () => {
 
   return (
     <>
-      {/* Persistent Bottom-Right Liquid Glass Dock */}
-      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]">
+      {/* Persistent Bottom-Right Liquid Glass Dock with Gentle Roaming */}
+      <motion.div
+        animate={shouldReduceMotion ? undefined : { x: roamOffsetX }}
+        transition={{ type: 'spring', stiffness: 45, damping: 16 }}
+        onMouseEnter={() => setRoamPaused(true)}
+        onMouseLeave={() => setRoamPaused(false)}
+        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]"
+      >
         {/* Module 1: Quick-Contact SMTP Launcher */}
         <button
           type="button"
@@ -500,12 +401,23 @@ export const AskCibiCopilot: React.FC = () => {
           type="button"
           onClick={handleCatClick}
           aria-label="Open Ask Cibi's AI Portfolio Agent"
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-iris/40 bg-espresso pl-1.5 pr-4 font-mono text-xs font-bold text-cream shadow-sm transition-transform duration-200 hover:scale-[1.03]"
+          className="relative inline-flex h-11 items-center gap-2 rounded-full border border-iris/40 bg-espresso pl-1.5 pr-4 font-mono text-xs font-bold text-cream shadow-sm transition-transform duration-200 hover:scale-[1.03]"
         >
-          <ThemeCatMascot jiggling={catJiggling} reducedMotion={shouldReduceMotion} />
+          {sparkleBurst && (
+            <motion.span
+              initial={{ scale: 0.6, opacity: 1 }}
+              animate={{ scale: 1.7, opacity: 0 }}
+              transition={{ duration: 0.65 }}
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2 left-3 text-amber font-bold text-sm"
+            >
+              ✦ ✧
+            </motion.span>
+          )}
+          <ThemeCatMascot jiggling={catJiggling} className="h-10 w-10" />
           <span className="whitespace-nowrap">Ask Cibi&apos;s AI</span>
         </button>
-      </div>
+      </motion.div>
 
       {/* Quick-Contact SMTP Popover */}
       <AnimatePresence>

@@ -158,7 +158,7 @@ export const EDUCATION = {
   cgpa: '8.48/10',
   highlights: [
     'B.Tech in Information Technology with a 8.48/10 CGPA',
-    'Google Student Ambassador (Sem 2, 2026) & GDG on Campus Core Member',
+    'Google Student Ambassador (Sem 2, 2026) & GDGoC Captain — Relations Management',
     'Secretary, Quantum X Club — driving technical workshops & peer coding',
     'Official SIH 2026 institutional nominee & national hackathon finalist',
   ],
@@ -510,11 +510,11 @@ export const LEADERSHIP: LeadershipItem[] = [
   },
   {
     organization: 'GDG on Campus, KCE',
-    role: 'Core Member',
+    role: 'Captain — Relations Management',
     period: 'Nov 2026 – Present',
     summary:
-      'Co-organized developer workshops, peer coding sessions, and campus tech events strengthening engineering culture.',
-    focus: ['Peer Coding', 'Technical Workshops', 'Community Events'],
+      'Led external developer partnerships, speaker/community relations, campus collaborations, and technical outreach events.',
+    focus: ['Developer Partnerships', 'Speaker Relations', 'Technical Outreach'],
   },
   {
     organization: 'Quantum X Club, KCE',

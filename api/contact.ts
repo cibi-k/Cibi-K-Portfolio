@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import nodemailer from 'nodemailer';
 import type { IncomingMessage, ServerResponse } from 'http';
 
@@ -8,6 +9,8 @@ interface ContactPayload {
   subject?: string;
   message?: string;
   companyWebsite?: string; // Honeypot field
+  website?: string;
+  _gotcha?: string;
 }
 
 interface ReqLike extends IncomingMessage {
@@ -21,7 +24,30 @@ interface ResLike extends ServerResponse {
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
-const ipHits = new Map<string, { count: number; resetAt: number }>();
+const ipHits = new Map<string, number[]>();
+
+const ALLOWED_HOST_PATTERNS = [
+  /^cibik\.dev$/i,
+  /^www\.cibik\.dev$/i,
+  /^localhost(:\d+)?$/i,
+  /^127\.0\.0\.1(:\d+)?$/i,
+  /\.vercel\.app$/i,
+];
+
+function isAllowedOrigin(req: ReqLike): boolean {
+  const originHeader = req.headers.origin || req.headers.referer;
+  if (!originHeader || typeof originHeader !== 'string') return true;
+  try {
+    const parsed = new URL(originHeader);
+    return ALLOWED_HOST_PATTERNS.some((pattern) => pattern.test(parsed.host));
+  } catch {
+    return false;
+  }
+}
+
+function hashIp(ip: string): string {
+  return crypto.createHash('sha256').update(ip).digest('hex').slice(0, 24);
+}
 
 function escapeHtml(str: string): string {
   return str
@@ -32,20 +58,31 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function isRateLimited(ip: string): boolean {
+function checkRateLimit(ipHash: string): { limited: boolean; retryAfterSec: number } {
   const now = Date.now();
-  const entry = ipHits.get(ip);
-  if (!entry || now > entry.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const timestamps = (ipHits.get(ipHash) || []).filter((ts) => ts > windowStart);
+
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    const oldest = timestamps[0];
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    ipHits.set(ipHash, timestamps);
+    return { limited: true, retryAfterSec };
   }
-  entry.count += 1;
-  return entry.count > RATE_LIMIT_MAX;
+
+  timestamps.push(now);
+  ipHits.set(ipHash, timestamps);
+  return { limited: false, retryAfterSec: 0 };
 }
 
 export default async function handler(req: ReqLike, res: ResLike) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+
+  if (!isAllowedOrigin(req)) {
+    res.status(403).json({ error: 'Request origin is not permitted.' });
     return;
   }
 
@@ -56,23 +93,29 @@ export default async function handler(req: ReqLike, res: ResLike) {
     ? forwarded.split(',')[0].trim()
     : req.socket?.remoteAddress || 'unknown';
 
-  if (isRateLimited(ip)) {
+  const rate = checkRateLimit(hashIp(ip));
+  if (rate.limited) {
+    res.setHeader('Retry-After', String(rate.retryAfterSec));
     res.status(429).json({ error: 'Too many requests. Please try again in a few minutes.' });
     return;
   }
 
   const body = req.body ?? {};
   // Honeypot anti-spam check
-  if (body.companyWebsite && body.companyWebsite.trim().length > 0) {
+  if (
+    (body.companyWebsite && body.companyWebsite.trim().length > 0) ||
+    (body.website && body.website.trim().length > 0) ||
+    (body._gotcha && body._gotcha.trim().length > 0)
+  ) {
     res.status(200).json({ ok: true, message: 'Message received.' });
     return;
   }
 
-  const name = (body.name ?? '').trim();
-  const email = (body.email ?? '').trim();
-  const phone = (body.phone ?? '').trim();
-  const subject = (body.subject ?? '').trim();
-  const message = (body.message ?? '').trim();
+  const name = (body.name ?? '').trim().slice(0, 120);
+  const email = (body.email ?? '').trim().slice(0, 160);
+  const phone = (body.phone ?? '').trim().slice(0, 32);
+  const subject = (body.subject ?? '').trim().slice(0, 200);
+  const message = (body.message ?? '').trim().slice(0, 4000);
 
   if (!name || !email || !subject || !message) {
     res.status(400).json({ error: 'Please provide name, email, subject, and message.' });

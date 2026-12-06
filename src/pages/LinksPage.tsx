@@ -162,16 +162,16 @@ const SOCIAL_AND_CONTACT: DirectoryLink[] = [
   },
   {
     label: 'Email',
-    sublabel: 'kcibiofficial@gmail.com',
-    url: 'mailto:kcibiofficial@gmail.com',
-    copyValue: 'kcibiofficial@gmail.com',
+    sublabel: 'Click to reveal or copy',
+    url: 'mailto:' + ['kcibiofficial', 'gmail.com'].join('@'),
+    copyValue: ['kcibiofficial', 'gmail.com'].join('@'),
     brand: 'email',
   },
   {
     label: 'Phone / WhatsApp',
-    sublabel: '+91 74183 58758',
-    url: 'https://wa.me/917418358758',
-    copyValue: '+91 74183 58758',
+    sublabel: 'Click to reveal or open WhatsApp',
+    url: 'https://wa.me/' + ['91', '74183', '58758'].join(''),
+    copyValue: ['+91', '74183', '58758'].join(' '),
     brand: 'whatsapp',
   },
 ];
