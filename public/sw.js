@@ -1,9 +1,10 @@
-const CACHE_NAME = 'cibik-offline-v1';
+const CACHE_NAME = 'cibik-offline-v2';
 const OFFLINE_URL = '/offline.html';
+const PRECACHE_ASSETS = [OFFLINE_URL, '/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll([OFFLINE_URL]))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
   );
   self.skipWaiting();
 });
@@ -18,12 +19,13 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.mode !== 'navigate') return;
-  event.respondWith(
-    fetch(event.request).catch(async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(OFFLINE_URL);
-      return cached || Response.error();
-    })
-  );
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(OFFLINE_URL);
+        return cached || Response.error();
+      })
+    );
+  }
 });

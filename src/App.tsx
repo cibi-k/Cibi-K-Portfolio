@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
@@ -28,11 +28,26 @@ import { NotFoundAndOfflinePage } from './pages/NotFoundAndOfflinePage';
 const queryClient = new QueryClient();
 
 const App = () => {
+  const [isOffline, setIsOffline] = useState<boolean>(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
+
   useEffect(() => {
     const iconLink = document.querySelector<HTMLLinkElement>("link[rel='icon']");
     if (iconLink) iconLink.href = WEB_LOGO_URL;
     const appleLink = document.querySelector<HTMLLinkElement>("link[rel='apple-touch-icon']");
     if (appleLink) appleLink.href = WEB_LOGO_URL;
+  }, []);
+
+  useEffect(() => {
+    const goOffline = () => setIsOffline(true);
+    const goOnline = () => setIsOffline(false);
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
+    return () => {
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
+    };
   }, []);
 
   return (
@@ -46,20 +61,24 @@ const App = () => {
           <BrowserRouter>
             <ScrollToTop />
             <SiteLayout>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/experience" element={<ExperiencePage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
-                <Route path="/research" element={<ResearchPage />} />
-                <Route path="/achievements" element={<AchievementsPage />} />
-                <Route path="/certificates" element={<CertificatesPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/links" element={<LinksPage />} />
-                <Route path="/sitemap" element={<SitemapPage />} />
-                <Route path="*" element={<NotFoundAndOfflinePage />} />
-              </Routes>
+              {isOffline ? (
+                <NotFoundAndOfflinePage />
+              ) : (
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/experience" element={<ExperiencePage />} />
+                  <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
+                  <Route path="/research" element={<ResearchPage />} />
+                  <Route path="/achievements" element={<AchievementsPage />} />
+                  <Route path="/certificates" element={<CertificatesPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/links" element={<LinksPage />} />
+                  <Route path="/sitemap" element={<SitemapPage />} />
+                  <Route path="*" element={<NotFoundAndOfflinePage />} />
+                </Routes>
+              )}
             </SiteLayout>
           </BrowserRouter>
         </TooltipProvider>

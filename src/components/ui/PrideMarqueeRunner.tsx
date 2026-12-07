@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -15,151 +15,122 @@ const achievementPhotosGlob = import.meta.glob(
   { eager: true, query: '?url', import: 'default' }
 ) as Record<string, string>;
 
-interface PrideMilestone {
+interface ShowcaseSlide {
   id: string;
-  label: string;
-  shortLabel: string;
+  title: string;
+  event: string;
   subtitle: string;
   to: string;
-  tone: 'iris' | 'amber';
   brandKey: string;
   photoMatch: string;
   fallbackPhoto: string;
 }
 
-const PRIDE_MILESTONES: PrideMilestone[] = [
+interface MarqueeItem {
+  id: string;
+  label: string;
+  to: string;
+  tone: 'iris' | 'amber';
+  brandKey: string;
+  slideId?: string;
+}
+
+const PHOTO_SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
     id: 'techraga',
-    label: "TECHRAGA '26 — 1st Prize",
-    shortLabel: "TECHRAGA '26",
+    title: "TECHRAGA '26 — 1st Prize",
+    event: 'National Hackathon · FoodBridge',
     subtitle: '1st Prize Winner • FoodBridge Real-Time Food Rescue Platform',
     to: '/achievements',
-    tone: 'amber',
     brandKey: 'techraga',
     photoMatch: 'tech raga img 1',
     fallbackPhoto: '/images/achievements/tech raga img 1.jpeg',
   },
   {
     id: 'hackp',
-    label: "Google Bengaluru — HAC'KP 2026 National Finalist",
-    shortLabel: "Google HAC'KP",
+    title: "Google Bengaluru — HAC'KP 2026 National Finalist",
+    event: 'Google Ananta Campus · Bengaluru',
     subtitle: 'National Finalist @ Google Ananta Campus, Bengaluru',
     to: '/achievements',
-    tone: 'iris',
     brandKey: 'google',
     photoMatch: 'hackp img 1',
     fallbackPhoto: '/images/achievements/hackp img 1.jpg',
   },
   {
     id: 'nit-trichy',
-    label: 'NIT Trichy — AI For ALL Top 55 / 650+',
-    shortLabel: 'NIT Trichy',
+    title: 'NIT Trichy — AI For ALL Top 55 / 650+',
+    event: 'National Institute of Technology · Tiruchirappalli',
     subtitle: 'Top 55 out of 650+ Teams • AI For ALL National Hackathon',
     to: '/achievements',
-    tone: 'amber',
     brandKey: 'nit-trichy',
     photoMatch: 'nit img 1',
     fallbackPhoto: '/images/achievements/nit img 1.jpg',
   },
   {
     id: 'gsa',
-    label: 'Google Student Ambassador',
-    shortLabel: 'Google Ambassador',
+    title: 'Google Student Ambassador',
+    event: 'Google Developer Ecosystem · Sem 2, 2026',
     subtitle: 'Official Campus Developer Advocate & Gemini Workshop Lead',
     to: '/experience',
-    tone: 'iris',
     brandKey: 'google',
     photoMatch: 'google ambasdor img 1',
     fallbackPhoto: '/images/achievements/Google ambasdor img 1.jpeg',
   },
   {
     id: 'gdgoc',
-    label: 'GDGoC — Captain, Relations Management',
-    shortLabel: 'GDGoC Captain',
-    subtitle: 'Google Developer Groups On Campus — External Partnerships & Outreach',
+    title: 'GDGoC — Captain, Relations Management',
+    event: 'GDG On Campus · Karpagam College of Engineering',
+    subtitle: 'External Developer Partnerships, Speaker Relations & Technical Outreach',
     to: '/experience',
-    tone: 'amber',
     brandKey: 'google',
     photoMatch: 'gdgoc core member',
     fallbackPhoto: '/images/achievements/GDGoC Core Member.png',
   },
   {
     id: 'quantum-x',
-    label: 'Quantum X Club Secretary',
-    shortLabel: 'Quantum X',
+    title: 'Quantum X Club Secretary',
+    event: 'Karpagam College of Engineering',
     subtitle: 'Department Technical Club Secretary • Workshops & Peer Coding',
     to: '/experience',
-    tone: 'iris',
     brandKey: 'quantum-x',
     photoMatch: 'quantum x - img 1',
     fallbackPhoto: '/images/achievements/quantum x - img 1.jpg',
   },
   {
     id: 'infosys',
-    label: 'Infosys Springboard — Python Developer Intern',
-    shortLabel: 'Python Intern',
-    subtitle: 'Virtual Internship 7.0 • Python, FastAPI, REST APIs & AES-256 Vault',
+    title: 'Infosys Springboard — Python Developer Intern',
+    event: 'Virtual Internship 7.0 · Bengaluru',
+    subtitle: 'Python, FastAPI, REST APIs, PostgreSQL/MongoDB & AES-256 Vault',
     to: '/experience',
-    tone: 'amber',
     brandKey: 'infosys',
     photoMatch: 'infosys sprinboard',
     fallbackPhoto: '/images/achievements/infosys sprinboard  img1.jpeg',
   },
   {
     id: 'thiranex',
-    label: 'Thiranex Intern',
-    shortLabel: 'Thiranex',
+    title: 'Thiranex — Full-Stack Developer Intern',
+    event: 'Thiranex Engineering Internship',
     subtitle: 'Full-Stack Web Engineering Internship',
     to: '/experience',
-    tone: 'iris',
     brandKey: 'thiranex',
     photoMatch: 'thinex img 1',
     fallbackPhoto: '/images/achievements/thinex img 1.jpeg',
   },
-  {
-    id: 'dsa-stats',
-    label: '2,847+ Algorithmic Problems Solved',
-    shortLabel: '2,847+ Solved',
-    subtitle: '214-Day Max Streak • CodeChef 2-Star (Peak 1570) • 72 Contests',
-    to: '/links',
-    tone: 'amber',
-    brandKey: 'codolio',
-    photoMatch: 'techraga img 2',
-    fallbackPhoto: '/images/achievements/techraga img 2.jpeg',
-  },
-  {
-    id: 'cong-moe',
-    label: 'ConG-MoE v2 NLP Research',
-    shortLabel: 'ConG-MoE v2',
-    subtitle: '74.49% Mixed-Sentiment Recall @ 0.33 ms Single-Core CPU Latency',
-    to: '/research',
-    tone: 'iris',
-    brandKey: 'hugging face',
-    photoMatch: 'nit img 2',
-    fallbackPhoto: '/images/achievements/nit img 2.jpg',
-  },
-  {
-    id: 'is-a-dev',
-    label: 'is-a-dev/register Contributor',
-    shortLabel: 'is-a-dev OSS',
-    subtitle: 'Verified Open-Source Contributor • cibik.is-a.dev',
-    to: '/achievements',
-    tone: 'amber',
-    brandKey: 'github',
-    photoMatch: 'hackp img 2',
-    fallbackPhoto: '/images/achievements/hackp img 2.jpg',
-  },
-  {
-    id: 'sih-2026',
-    label: 'SIH 2026 Institutional Nominee',
-    shortLabel: 'SIH 2026',
-    subtitle: 'Smart India Hackathon 2026 Official KCE Institutional Nominee',
-    to: '/achievements',
-    tone: 'iris',
-    brandKey: 'sih',
-    photoMatch: 'tech raga img 3',
-    fallbackPhoto: '/images/achievements/tech raga img 3.jpg',
-  },
+];
+
+const MARQUEE_MILESTONES: MarqueeItem[] = [
+  { id: 'techraga', label: "TECHRAGA '26 — 1st Prize", to: '/achievements', tone: 'amber', brandKey: 'techraga', slideId: 'techraga' },
+  { id: 'hackp', label: "Google Bengaluru — HAC'KP 2026 National Finalist", to: '/achievements', tone: 'iris', brandKey: 'google', slideId: 'hackp' },
+  { id: 'nit-trichy', label: 'NIT Trichy — AI For ALL Top 55 / 650+', to: '/achievements', tone: 'amber', brandKey: 'nit-trichy', slideId: 'nit-trichy' },
+  { id: 'gsa', label: 'Google Student Ambassador', to: '/experience', tone: 'iris', brandKey: 'google', slideId: 'gsa' },
+  { id: 'gdgoc', label: 'GDGoC — Captain, Relations Management', to: '/experience', tone: 'amber', brandKey: 'google', slideId: 'gdgoc' },
+  { id: 'quantum-x', label: 'Quantum X Club Secretary', to: '/experience', tone: 'iris', brandKey: 'quantum-x', slideId: 'quantum-x' },
+  { id: 'infosys', label: 'Infosys Springboard — Python Developer Intern', to: '/experience', tone: 'amber', brandKey: 'infosys', slideId: 'infosys' },
+  { id: 'thiranex', label: 'Thiranex Intern', to: '/experience', tone: 'iris', brandKey: 'thiranex', slideId: 'thiranex' },
+  { id: 'dsa-stats', label: '2,847+ Algorithmic Problems Solved', to: '/links', tone: 'amber', brandKey: 'codolio' },
+  { id: 'cong-moe', label: 'ConG-MoE v2 NLP Research', to: '/research', tone: 'iris', brandKey: 'hugging face' },
+  { id: 'is-a-dev', label: 'is-a-dev/register Contributor', to: '/achievements', tone: 'amber', brandKey: 'github' },
+  { id: 'sih-2026', label: 'SIH 2026 Institutional Nominee', to: '/achievements', tone: 'iris', brandKey: 'sih' },
 ];
 
 function resolveAchievementPhoto(matchKey: string, fallback: string): string {
@@ -174,41 +145,55 @@ function resolveAchievementPhoto(matchKey: string, fallback: string): string {
 
 export const PrideMarqueeRunner: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const slides = useMemo(
     () =>
-      PRIDE_MILESTONES.map((m) => ({
-        ...m,
-        photoUrl: resolveAchievementPhoto(m.photoMatch, m.fallbackPhoto),
+      PHOTO_SHOWCASE_SLIDES.map((s) => ({
+        ...s,
+        photoUrl: resolveAchievementPhoto(s.photoMatch, s.fallbackPhoto),
       })),
     []
   );
 
   const activeSlide = slides[activeIndex];
+  const lightboxSlide = lightboxIndex !== null ? slides[lightboxIndex] : null;
 
   useEffect(() => {
-    if (paused || lightboxOpen || shouldReduceMotion) return;
+    if (paused || lightboxIndex !== null || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [paused, lightboxOpen, shouldReduceMotion, slides.length]);
+  }, [paused, lightboxIndex, shouldReduceMotion, slides.length]);
 
   useEffect(() => {
-    if (!lightboxOpen) return;
+    if (lightboxIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxOpen(false);
-      if (e.key === 'ArrowRight') setActiveIndex((prev) => (prev + 1) % slides.length);
-      if (e.key === 'ArrowLeft') setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') setLightboxIndex((prev) => (prev !== null ? (prev + 1) % slides.length : 0));
+      if (e.key === 'ArrowLeft')
+        setLightboxIndex((prev) => (prev !== null ? (prev - 1 + slides.length) % slides.length : 0));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxOpen, slides.length]);
+  }, [lightboxIndex, slides.length]);
 
-  const doubled = [...slides, ...slides];
+  const doubled = [...MARQUEE_MILESTONES, ...MARQUEE_MILESTONES];
+
+  const handleMarqueeClick = (item: MarqueeItem) => {
+    if (item.slideId) {
+      const idx = slides.findIndex((s) => s.id === item.slideId);
+      if (idx !== -1) {
+        setActiveIndex(idx);
+        return;
+      }
+    }
+    navigate(item.to);
+  };
 
   return (
     <div
@@ -227,14 +212,13 @@ export const PrideMarqueeRunner: React.FC = () => {
                 : 'animate-[marquee_44s_linear_infinite] group-hover:[animation-play-state:paused]'
             }`}
           >
-            {(shouldReduceMotion ? slides : doubled).map((item, idx) => {
-              const isSelected = item.id === activeSlide.id;
-              const realIdx = idx % slides.length;
+            {(shouldReduceMotion ? MARQUEE_MILESTONES : doubled).map((item, idx) => {
+              const isSelected = item.slideId === activeSlide.id;
               return (
                 <button
                   key={`${item.id}-${idx}`}
                   type="button"
-                  onClick={() => setActiveIndex(realIdx)}
+                  onClick={() => handleMarqueeClick(item)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs font-semibold transition-all duration-200 ${
                     isSelected
                       ? 'border-iris bg-iris text-white shadow-sm scale-[1.02]'
@@ -263,20 +247,20 @@ export const PrideMarqueeRunner: React.FC = () => {
               <motion.img
                 key={activeSlide.id}
                 src={activeSlide.photoUrl}
-                alt={activeSlide.label}
+                alt={activeSlide.title}
                 initial={shouldReduceMotion ? false : { opacity: 0, x: 24, scale: 1.03 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, x: -24 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setLightboxOpen(true)}
+                onClick={() => setLightboxIndex(activeIndex)}
                 className="h-full w-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105"
               />
             </AnimatePresence>
 
             <button
               type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label={`Inspect ${activeSlide.label} photo`}
+              onClick={() => setLightboxIndex(activeIndex)}
+              aria-label={`Inspect ${activeSlide.title} photo`}
               className="absolute bottom-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-espresso/80 text-white backdrop-blur-md border border-white/25 hover:bg-iris transition-colors"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -288,7 +272,7 @@ export const PrideMarqueeRunner: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-iris font-semibold">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber animate-pulse" aria-hidden="true" />
-                Milestone {String(activeIndex + 1).padStart(2, '0')} / {slides.length}
+                Photo {String(activeIndex + 1).padStart(2, '0')} / {slides.length}
               </span>
 
               <div className="flex items-center gap-1.5">
@@ -327,7 +311,7 @@ export const PrideMarqueeRunner: React.FC = () => {
                     <BrandLogo name={activeSlide.brandKey} className="h-4 w-4" />
                   </span>
                   <h3 className="font-display text-sm sm:text-base font-bold text-ink-primary line-clamp-1">
-                    {activeSlide.label}
+                    {activeSlide.title}
                   </h3>
                 </div>
                 <p className="text-xs text-ink-secondary leading-relaxed line-clamp-2">
@@ -337,14 +321,13 @@ export const PrideMarqueeRunner: React.FC = () => {
             </AnimatePresence>
 
             <div className="flex items-center justify-between gap-2 pt-0.5">
-              {/* Clickable milestone indicator pills */}
               <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[180px] sm:max-w-[220px]">
                 {slides.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    aria-label={`Show ${s.label}`}
+                    aria-label={`Show ${s.title}`}
                     className={`h-1.5 rounded-full transition-all duration-300 shrink-0 ${
                       idx === activeIndex
                         ? 'w-5 bg-iris'
@@ -366,18 +349,18 @@ export const PrideMarqueeRunner: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal Bound Strictly to Clicked Slide */}
       <AnimatePresence>
-        {lightboxOpen && (
+        {lightboxSlide && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxOpen(false)}
+            onClick={() => setLightboxIndex(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/85 backdrop-blur-md p-4"
             role="dialog"
             aria-modal="true"
-            aria-label={activeSlide.label}
+            aria-label={lightboxSlide.title}
           >
             <motion.div
               initial={shouldReduceMotion ? false : { scale: 0.94, opacity: 0 }}
@@ -389,15 +372,15 @@ export const PrideMarqueeRunner: React.FC = () => {
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] uppercase tracking-widest text-amber font-semibold">
-                    Verified Milestone
+                    {lightboxSlide.event}
                   </p>
                   <h4 className="font-display text-base sm:text-xl font-bold text-ink-primary truncate">
-                    {activeSlide.label}
+                    {lightboxSlide.title}
                   </h4>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setLightboxOpen(false)}
+                  onClick={() => setLightboxIndex(null)}
                   aria-label="Close lightbox"
                   className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary hover:border-iris"
                 >
@@ -407,19 +390,21 @@ export const PrideMarqueeRunner: React.FC = () => {
 
               <div className="relative overflow-hidden rounded-2xl bg-espresso-charcoal max-h-[70dvh] flex items-center justify-center">
                 <img
-                  src={activeSlide.photoUrl}
-                  alt={activeSlide.label}
+                  src={lightboxSlide.photoUrl}
+                  alt={lightboxSlide.title}
                   className="max-h-[70dvh] w-auto object-contain"
                 />
               </div>
 
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs sm:text-sm text-ink-secondary">{activeSlide.subtitle}</p>
+                <p className="text-xs sm:text-sm text-ink-secondary">{lightboxSlide.subtitle}</p>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() =>
-                      setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length)
+                      setLightboxIndex((prev) =>
+                        prev !== null ? (prev - 1 + slides.length) % slides.length : 0
+                      )
                     }
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary hover:border-iris"
                     aria-label="Previous photo"
@@ -428,7 +413,9 @@ export const PrideMarqueeRunner: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveIndex((prev) => (prev + 1) % slides.length)}
+                    onClick={() =>
+                      setLightboxIndex((prev) => (prev !== null ? (prev + 1) % slides.length : 0))
+                    }
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-primary hover:border-iris"
                     aria-label="Next photo"
                   >

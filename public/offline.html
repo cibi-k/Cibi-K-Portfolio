@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Offline — Cibi K | cibik.dev</title>
+    <title>Offline — Cat Runner | cibik.dev</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -17,8 +17,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px;
-        font-family: Inter, system-ui, -apple-system, sans-serif;
+        padding: 20px;
+        font-family: system-ui, -apple-system, sans-serif;
         background-color: #f3f2fc;
         background-image:
           radial-gradient(circle at 18% 22%, rgba(88, 86, 214, 0.2) 0%, transparent 45%),
@@ -33,73 +33,399 @@
           color: #f5f7ff;
         }
         .card {
-          background: rgba(21, 23, 43, 0.82) !important;
+          background: rgba(21, 23, 43, 0.84) !important;
           border-color: rgba(255, 255, 255, 0.14) !important;
         }
         .desc {
           color: #9ca3c4 !important;
         }
+        .arena {
+          background: rgba(15, 17, 34, 0.72) !important;
+        }
       }
       .card {
-        max-width: 520px;
+        max-width: 720px;
         width: 100%;
-        padding: 36px 28px;
+        padding: 28px;
         border-radius: 28px;
-        background: rgba(255, 255, 255, 0.82);
+        background: rgba(255, 255, 255, 0.84);
         backdrop-filter: blur(22px) saturate(180%);
         border: 1px solid rgba(255, 255, 255, 0.72);
-        box-shadow: 0 24px 48px -16px rgba(20, 22, 43, 0.15);
-        text-align: center;
+        box-shadow: 0 24px 48px -16px rgba(20, 22, 43, 0.16);
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
       }
       .pill {
         display: inline-block;
-        padding: 6px 14px;
+        padding: 6px 12px;
         border-radius: 999px;
         background: rgba(245, 158, 11, 0.16);
         color: #f59e0b;
         font-family: ui-monospace, monospace;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
-        margin-bottom: 16px;
       }
       h1 {
-        margin: 0 0 10px;
-        font-size: 2rem;
+        margin: 8px 0 4px;
+        font-size: 1.75rem;
         letter-spacing: -0.02em;
       }
       .desc {
-        margin: 0 0 24px;
-        font-size: 0.95rem;
-        line-height: 1.6;
+        margin: 0;
+        font-size: 0.88rem;
         color: #4e5370;
       }
-      button {
+      .scores {
+        display: flex;
+        gap: 10px;
+        font-family: ui-monospace, monospace;
+      }
+      .score-box {
+        padding: 8px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(88, 86, 214, 0.25);
+        text-align: right;
+      }
+      .score-box span {
+        display: block;
+        font-size: 10px;
+        opacity: 0.75;
+      }
+      .score-box strong {
+        font-size: 1.1rem;
+        color: #5856d6;
+      }
+      .arena {
+        position: relative;
+        height: 220px;
+        width: 100%;
+        border-radius: 22px;
+        border: 1px solid rgba(88, 86, 214, 0.3);
+        background: rgba(255, 255, 255, 0.65);
+        overflow: hidden;
+        cursor: pointer;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(243, 242, 252, 0.55);
+        backdrop-filter: blur(2px);
+      }
+      .btn {
         border: none;
         border-radius: 999px;
-        padding: 12px 24px;
+        padding: 10px 22px;
         background: #14162b;
         color: #f59e0b;
         font-family: ui-monospace, monospace;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
         cursor: pointer;
+      }
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
       }
     </style>
   </head>
   <body>
     <main class="card">
-      <span class="pill">OFFLINE FALLBACK · CIBIK.DEV</span>
-      <h1>You&apos;re Currently Offline</h1>
-      <p class="desc">
-        Internet connectivity was interrupted. Once your connection returns, this page will
-        automatically reload Cibi K&apos;s portfolio.
-      </p>
-      <button type="button" onclick="window.location.reload()">Retry Connection</button>
+      <div class="top">
+        <div>
+          <span class="pill" id="net-pill">OFFLINE FALLBACK · CIBIK.DEV</span>
+          <h1>Offline — Cat Runner</h1>
+          <p class="desc">Press Space, Up Arrow, W, or tap the canvas to jump &amp; double-jump!</p>
+        </div>
+        <div class="scores">
+          <div class="score-box">
+            <span>SCORE</span>
+            <strong id="score-val">0000</strong>
+          </div>
+          <div class="score-box">
+            <span>BEST</span>
+            <strong id="best-val" style="color:#f59e0b">0000</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="arena" id="arena">
+        <canvas id="game"></canvas>
+        <div class="overlay" id="overlay">
+          <strong id="overlay-title">Ready to Run?</strong>
+          <button type="button" class="btn" id="start-btn">Start / Jump</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span class="desc" id="net-msg">Waiting for internet connection to return...</span>
+        <button type="button" class="btn" onclick="window.location.reload()">Retry Connection</button>
+      </div>
     </main>
+
     <script>
-      window.addEventListener('online', function () {
-        window.location.reload();
-      });
+      (function () {
+        var canvas = document.getElementById('game');
+        var arena = document.getElementById('arena');
+        var overlay = document.getElementById('overlay');
+        var overlayTitle = document.getElementById('overlay-title');
+        var startBtn = document.getElementById('start-btn');
+        var scoreEl = document.getElementById('score-val');
+        var bestEl = document.getElementById('best-val');
+        var netPill = document.getElementById('net-pill');
+        var netMsg = document.getElementById('net-msg');
+
+        var BEST_KEY = 'cibik_cat_runner_best';
+        var best = 0;
+        try { best = Number(localStorage.getItem(BEST_KEY) || 0) || 0; } catch (e) {}
+        bestEl.textContent = String(best).padStart(4, '0');
+
+        var state = {
+          status: 'ready',
+          catY: 0,
+          vy: 0,
+          jumpsUsed: 0,
+          score: 0,
+          speed: 280,
+          legPhase: 0,
+          groundOffset: 0,
+          nextSpawnIn: 0.7,
+          obstacles: [],
+        };
+
+        function drawCat(ctx, x, y, legPhase, airborne, dead) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(6, 26);
+          var wag = dead ? 0 : Math.sin(legPhase * 0.7) * 5;
+          ctx.quadraticCurveTo(-4, 22 + wag, 2, 12 + wag);
+          ctx.stroke();
+
+          var stride = airborne || dead ? 0 : Math.sin(legPhase) * 6;
+          ctx.fillStyle = '#14162B';
+          function paw(px, off, col) {
+            ctx.save();
+            ctx.translate(px, 34);
+            ctx.rotate((off * Math.PI) / 48);
+            ctx.fillRect(-3, 0, 6, 11);
+            ctx.strokeStyle = col || '#818CF8';
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(-3, 0, 6, 11);
+            ctx.restore();
+          }
+          paw(13, -stride);
+          paw(20, stride);
+          paw(29, stride);
+          paw(35, -stride, '#F59E0B');
+
+          ctx.fillStyle = '#14162B';
+          ctx.strokeStyle = '#818CF8';
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(8, 19, 30, 18);
+          ctx.strokeRect(8, 19, 30, 18);
+          ctx.fillRect(18, 4, 30, 22);
+          ctx.strokeRect(18, 4, 30, 22);
+
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath();
+          ctx.arc(27, 15, 2.4, 0, Math.PI * 2);
+          ctx.arc(39, 15, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function render() {
+          var w = Math.max(280, arena.clientWidth);
+          var h = Math.max(190, arena.clientHeight);
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+          }
+          var ctx = canvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, w, h);
+
+          var groundY = h - 30;
+          ctx.strokeStyle = 'rgba(88, 86, 214, 0.4)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, groundY);
+          ctx.lineTo(w, groundY);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([12, 16]);
+          ctx.lineDashOffset = state.groundOffset;
+          ctx.beginPath();
+          ctx.moveTo(0, groundY + 11);
+          ctx.lineTo(w, groundY + 11);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          for (var i = 0; i < state.obstacles.length; i++) {
+            var o = state.obstacles[i];
+            ctx.fillStyle = '#14162B';
+            ctx.strokeStyle = o.kind === '404' ? '#818CF8' : '#F59E0B';
+            ctx.lineWidth = 1.6;
+            ctx.fillRect(o.x, groundY - o.h, o.w, o.h);
+            ctx.strokeRect(o.x, groundY - o.h, o.w, o.h);
+            ctx.fillStyle = o.kind === '404' ? '#818CF8' : '#F59E0B';
+            ctx.font = 'bold 11px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(o.kind === '404' ? '404' : '!', o.x + o.w / 2, groundY - o.h / 2 + 4);
+          }
+
+          drawCat(ctx, 34, groundY - 45 - state.catY, state.legPhase, state.catY > 1, state.status === 'gameover');
+          ctx.restore();
+        }
+
+        var lastTime = performance.now();
+        function loop(now) {
+          if (state.status !== 'running') return;
+          var dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+
+          state.vy -= 1520 * dt;
+          state.catY += state.vy * dt;
+          if (state.catY <= 0) {
+            state.catY = 0;
+            state.vy = 0;
+            state.jumpsUsed = 0;
+          }
+          state.speed = Math.min(580, 280 + state.score * 0.35);
+          state.score += dt * 16;
+          state.legPhase += dt * (state.speed * 0.065);
+          state.groundOffset = (state.groundOffset + state.speed * dt) % 28;
+
+          state.nextSpawnIn -= dt;
+          if (state.nextSpawnIn <= 0) {
+            var kinds = ['cone', '404', 'crystal'];
+            var k = kinds[Math.floor(Math.random() * kinds.length)];
+            state.obstacles.push({
+              x: arena.clientWidth + 20,
+              kind: k,
+              w: k === '404' ? 34 : 28,
+              h: k === 'cone' ? 36 : 30,
+            });
+            state.nextSpawnIn = Math.max(0.65, 1.4 - (state.speed - 280) / 520 + Math.random() * 0.55);
+          }
+
+          for (var i = state.obstacles.length - 1; i >= 0; i--) {
+            state.obstacles[i].x -= state.speed * dt;
+            if (state.obstacles[i].x < -50) state.obstacles.splice(i, 1);
+          }
+
+          var crashed = false;
+          for (var j = 0; j < state.obstacles.length; j++) {
+            var ob = state.obstacles[j];
+            if (76 > ob.x + 5 && 44 < ob.x + ob.w - 5 && state.catY < ob.h - 6) {
+              crashed = true;
+              break;
+            }
+          }
+
+          var intScore = Math.floor(state.score);
+          scoreEl.textContent = String(intScore).padStart(4, '0');
+
+          if (crashed) {
+            state.status = 'gameover';
+            if (intScore > best) {
+              best = intScore;
+              bestEl.textContent = String(best).padStart(4, '0');
+              try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+            }
+            overlayTitle.textContent = 'Game Over · Score ' + intScore;
+            startBtn.textContent = 'Play Again';
+            overlay.style.display = 'flex';
+            render();
+            return;
+          }
+
+          render();
+          requestAnimationFrame(loop);
+        }
+
+        function startGame() {
+          state.status = 'running';
+          state.catY = 0;
+          state.vy = 0;
+          state.jumpsUsed = 0;
+          state.score = 0;
+          state.speed = 280;
+          state.obstacles = [];
+          state.nextSpawnIn = 0.65;
+          scoreEl.textContent = '0000';
+          overlay.style.display = 'none';
+          lastTime = performance.now();
+          requestAnimationFrame(loop);
+        }
+
+        function jump() {
+          if (state.status !== 'running') {
+            startGame();
+            return;
+          }
+          if (state.jumpsUsed < 2) {
+            state.vy = state.jumpsUsed === 0 ? 550 : 475;
+            state.jumpsUsed += 1;
+          }
+        }
+
+        arena.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          jump();
+        });
+        startBtn.addEventListener('pointerdown', function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          startGame();
+        });
+        startBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          startGame();
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+            e.preventDefault();
+            jump();
+          }
+        });
+        window.addEventListener('resize', render);
+        window.addEventListener('online', function () {
+          netPill.textContent = 'CONNECTION RESTORED · RELOADING';
+          netMsg.textContent = 'Back online! Reloading cibik.dev...';
+          setTimeout(function () { window.location.reload(); }, 600);
+        });
+
+        render();
+      })();
     </script>
   </body>
 </html>

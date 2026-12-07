@@ -5,28 +5,163 @@ import {
   ArrowLeft,
   Award,
   FolderGit2,
-  Gem,
   Mail,
   Play,
   RefreshCw,
   RotateCcw,
-  TriangleAlert,
   Trophy,
   Wifi,
   WifiOff,
 } from 'lucide-react';
-import { ThemeCatMascot, type CatMood } from '@/components/ui/ThemeCatMascot';
 
 interface Obstacle {
-  id: number;
   x: number;
-  kind: 'cone' | 'bug' | 'crystal';
+  kind: 'cone' | '404' | 'crystal';
   width: number;
   height: number;
 }
 
 const BEST_SCORE_KEY = 'cibik_cat_runner_best';
-const GROUND_Y = 0;
+
+function drawCat(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  legPhase: number,
+  isAirborne: boolean,
+  isDead: boolean,
+  isDark: boolean
+) {
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Tail
+  ctx.strokeStyle = '#F59E0B';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(6, 26);
+  const tailWag = isDead ? 0 : Math.sin(legPhase * 0.7) * 5;
+  ctx.quadraticCurveTo(-4, 22 + tailWag, 2, 12 + tailWag);
+  ctx.stroke();
+
+  // Legs (alternating stride)
+  const stride = isAirborne || isDead ? 0 : Math.sin(legPhase) * 6;
+  ctx.fillStyle = '#14162B';
+  ctx.strokeStyle = '#818CF8';
+  ctx.lineWidth = 1.4;
+
+  const drawPaw = (px: number, offset: number, accent?: string) => {
+    ctx.save();
+    ctx.translate(px, 34);
+    ctx.rotate((offset * Math.PI) / 48);
+    ctx.beginPath();
+    ctx.roundRect(-3, 0, 6, 11, 3);
+    ctx.fill();
+    ctx.strokeStyle = accent || '#818CF8';
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  drawPaw(13, -stride);
+  drawPaw(20, stride);
+  drawPaw(29, stride);
+  drawPaw(35, -stride, '#F59E0B');
+
+  // Body
+  ctx.fillStyle = '#14162B';
+  ctx.strokeStyle = '#818CF8';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(8, 19, 30, 18, 9);
+  ctx.fill();
+  ctx.stroke();
+
+  // Head
+  ctx.beginPath();
+  ctx.roundRect(18, 4, 30, 22, 11);
+  ctx.fill();
+  ctx.stroke();
+
+  // Ears
+  ctx.beginPath();
+  ctx.moveTo(21, 9);
+  ctx.lineTo(19, -2);
+  ctx.lineTo(29, 5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(45, 9);
+  ctx.lineTo(47, -2);
+  ctx.lineTo(37, 5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Eyes
+  if (isDead) {
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(25, 13);
+    ctx.lineTo(29, 17);
+    ctx.moveTo(29, 13);
+    ctx.lineTo(25, 17);
+    ctx.moveTo(37, 13);
+    ctx.lineTo(41, 17);
+    ctx.moveTo(41, 13);
+    ctx.lineTo(37, 17);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = '#F59E0B';
+    ctx.beginPath();
+    ctx.arc(27, 15, 2.4, 0, Math.PI * 2);
+    ctx.arc(39, 15, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = isDark ? '#F5F7FF' : '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(27.8, 14.2, 0.9, 0, Math.PI * 2);
+    ctx.arc(39.8, 14.2, 0.9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Nose
+  ctx.fillStyle = '#FBBF24';
+  ctx.beginPath();
+  ctx.moveTo(33, 18);
+  ctx.lineTo(31.5, 20);
+  ctx.lineTo(34.5, 20);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawObstacle(ctx: CanvasRenderingContext2D, obs: Obstacle, groundY: number) {
+  const topY = groundY - obs.height;
+  ctx.save();
+  ctx.translate(obs.x, topY);
+
+  ctx.fillStyle = '#14162B';
+  ctx.strokeStyle = obs.kind === '404' ? '#818CF8' : '#F59E0B';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, obs.width, obs.height, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = obs.kind === '404' ? '#818CF8' : '#F59E0B';
+  ctx.font = 'bold 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const label = obs.kind === '404' ? '404' : obs.kind === 'cone' ? '!' : '◆';
+  ctx.fillText(label, obs.width / 2, obs.height / 2 + 1);
+
+  ctx.restore();
+}
 
 export const NotFoundAndOfflinePage: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -35,7 +170,6 @@ export const NotFoundAndOfflinePage: React.FC = () => {
   );
   const [reconnectedNotice, setReconnectedNotice] = useState(false);
 
-  // Cat Runner Game State
   const [gameState, setGameState] = useState<'ready' | 'running' | 'gameover'>('ready');
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState<number>(() => {
@@ -46,20 +180,20 @@ export const NotFoundAndOfflinePage: React.FC = () => {
       return 0;
     }
   });
-  const [catY, setCatY] = useState(0);
-  const [obstacles, setObstacles] = useState<Obstacle[]>([]);
-  const [runnerMood, setRunnerMood] = useState<CatMood>('curious');
 
-  const arenaRef = useRef<HTMLDivElement>(null);
-  const stateRef = useRef({
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const engineRef = useRef({
     status: 'ready' as 'ready' | 'running' | 'gameover',
-    y: 0,
+    catY: 0,
     vy: 0,
     jumpsUsed: 0,
     score: 0,
-    speed: 270,
-    nextSpawnIn: 0.9,
-    obstacleId: 1,
+    speed: 280,
+    legPhase: 0,
+    groundOffset: 0,
+    nextSpawnIn: 0.75,
     obstacles: [] as Obstacle[],
   });
 
@@ -79,39 +213,118 @@ export const NotFoundAndOfflinePage: React.FC = () => {
     };
   }, []);
 
+  const renderFrame = useCallback(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const width = Math.max(280, container.clientWidth);
+    const height = Math.max(190, container.clientHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, width, height);
+
+    const isDark = document.documentElement.classList.contains('dark');
+    const groundY = height - 30;
+    const s = engineRef.current;
+
+    // Subtle starry dots
+    ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.35)' : 'rgba(88, 86, 214, 0.25)';
+    for (let i = 0; i < 12; i += 1) {
+      const sx = ((i * 97 - s.groundOffset * 0.25) % width + width) % width;
+      const sy = 22 + ((i * 37) % (groundY - 56));
+      ctx.beginPath();
+      ctx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Horizon line
+    ctx.strokeStyle = isDark ? 'rgba(129, 140, 248, 0.45)' : 'rgba(88, 86, 214, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, groundY);
+    ctx.lineTo(width, groundY);
+    ctx.stroke();
+
+    // Scrolling dashed ground track
+    ctx.strokeStyle = isDark ? 'rgba(251, 191, 36, 0.35)' : 'rgba(245, 158, 11, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([12, 16]);
+    ctx.lineDashOffset = s.groundOffset;
+    ctx.beginPath();
+    ctx.moveTo(0, groundY + 11);
+    ctx.lineTo(width, groundY + 11);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Obstacles
+    for (const obs of s.obstacles) {
+      drawObstacle(ctx, obs, groundY);
+    }
+
+    // Cat Player
+    const catBaseY = groundY - 45 - s.catY;
+    drawCat(
+      ctx,
+      34,
+      catBaseY,
+      s.legPhase,
+      s.catY > 1,
+      s.status === 'gameover',
+      isDark
+    );
+
+    ctx.restore();
+  }, []);
+
   const startGame = useCallback(() => {
-    stateRef.current = {
+    engineRef.current = {
       status: 'running',
-      y: 0,
+      catY: 0,
       vy: 0,
       jumpsUsed: 0,
       score: 0,
-      speed: 270,
-      nextSpawnIn: 0.75,
-      obstacleId: 1,
+      speed: 280,
+      legPhase: 0,
+      groundOffset: 0,
+      nextSpawnIn: 0.65,
       obstacles: [],
     };
-    setCatY(0);
-    setObstacles([]);
     setScore(0);
-    setRunnerMood('strolling');
     setGameState('running');
   }, []);
 
   const triggerJump = useCallback(() => {
-    const s = stateRef.current;
+    const s = engineRef.current;
     if (s.status !== 'running') {
       startGame();
       return;
     }
     if (s.jumpsUsed < 2) {
-      s.vy = s.jumpsUsed === 0 ? 540 : 470;
+      s.vy = s.jumpsUsed === 0 ? 550 : 475;
       s.jumpsUsed += 1;
-      setRunnerMood(s.jumpsUsed === 2 ? 'playful' : 'strolling');
     }
   }, [startGame]);
 
-  // Keyboard controls: Space, ArrowUp, or W
+  // Initial paint + resize listener
+  useEffect(() => {
+    renderFrame();
+    const onResize = () => renderFrame();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [renderFrame]);
+
+  // Keyboard controls: Space, ArrowUp, W
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
@@ -125,62 +338,65 @@ export const NotFoundAndOfflinePage: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [triggerJump]);
 
-  // Game Loop
+  // Main Canvas Animation Loop
   useEffect(() => {
-    if (gameState !== 'running') return;
+    if (gameState !== 'running') {
+      renderFrame();
+      return;
+    }
+
     let frameId = 0;
     let lastTime = performance.now();
 
-    const step = (now: number) => {
+    const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const s = stateRef.current;
+      const s = engineRef.current;
       if (s.status !== 'running') return;
 
-      // Gravity & jump physics (y is height above ground >= 0)
-      s.vy -= 1480 * dt;
-      s.y += s.vy * dt;
-      if (s.y <= GROUND_Y) {
-        s.y = GROUND_Y;
+      // Physics
+      s.vy -= 1520 * dt;
+      s.catY += s.vy * dt;
+      if (s.catY <= 0) {
+        s.catY = 0;
         s.vy = 0;
         s.jumpsUsed = 0;
       }
 
-      // Speed progression & score
-      s.speed = Math.min(560, 270 + s.score * 0.35);
+      s.speed = Math.min(580, 280 + s.score * 0.35);
       s.score += dt * 16;
-      const intScore = Math.floor(s.score);
+      s.legPhase += dt * (s.speed * 0.065);
+      s.groundOffset = (s.groundOffset + s.speed * dt) % 28;
 
-      // Spawn obstacles
+      const arenaWidth = containerRef.current?.clientWidth || 640;
+
       s.nextSpawnIn -= dt;
       if (s.nextSpawnIn <= 0) {
-        const arenaW = arenaRef.current?.clientWidth || 620;
-        const kinds: Obstacle['kind'][] = ['cone', 'bug', 'crystal'];
+        const kinds: Obstacle['kind'][] = ['cone', '404', 'crystal'];
         const kind = kinds[Math.floor(Math.random() * kinds.length)];
         s.obstacles.push({
-          id: s.obstacleId++,
-          x: arenaW + 24,
+          x: arenaWidth + 20,
           kind,
-          width: kind === 'crystal' ? 28 : 30,
+          width: kind === '404' ? 34 : 28,
           height: kind === 'cone' ? 36 : 30,
         });
-        s.nextSpawnIn = Math.max(0.68, 1.45 - (s.speed - 270) / 500 + Math.random() * 0.55);
+        s.nextSpawnIn = Math.max(0.65, 1.4 - (s.speed - 280) / 520 + Math.random() * 0.55);
       }
 
-      // Move obstacles & check AABB collision
-      const catLeft = 44;
-      const catRight = 84;
-      const catBottom = s.y;
-
-      let crashed = false;
       s.obstacles = s.obstacles
         .map((obs) => ({ ...obs, x: obs.x - s.speed * dt }))
         .filter((obs) => obs.x > -50);
 
+      // Forgiving AABB collision
+      const catLeft = 44;
+      const catRight = 76;
+      const catBottom = s.catY;
+      let crashed = false;
+
       for (const obs of s.obstacles) {
-        const obsLeft = obs.x + 4;
-        const obsRight = obs.x + obs.width - 4;
+        const obsLeft = obs.x + 5;
+        const obsRight = obs.x + obs.width - 5;
         const obsTop = obs.height - 6;
         if (catRight > obsLeft && catLeft < obsRight && catBottom < obsTop) {
           crashed = true;
@@ -188,18 +404,12 @@ export const NotFoundAndOfflinePage: React.FC = () => {
         }
       }
 
-      setCatY(s.y);
-      setObstacles([...s.obstacles]);
+      const intScore = Math.floor(s.score);
       setScore(intScore);
-
-      if (intScore > 120 && s.jumpsUsed === 0) {
-        setRunnerMood('playful');
-      }
 
       if (crashed) {
         s.status = 'gameover';
         setGameState('gameover');
-        setRunnerMood(intScore > bestScore ? 'happy' : 'alert');
         if (intScore > bestScore) {
           setBestScore(intScore);
           try {
@@ -208,39 +418,26 @@ export const NotFoundAndOfflinePage: React.FC = () => {
             // ignore storage errors
           }
         }
+        renderFrame();
         return;
       }
 
-      frameId = window.requestAnimationFrame(step);
+      renderFrame();
+      frameId = window.requestAnimationFrame(tick);
     };
 
-    frameId = window.requestAnimationFrame(step);
+    frameId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frameId);
-  }, [gameState, bestScore]);
+  }, [gameState, bestScore, renderFrame]);
 
   return (
     <section className="page-container relative py-12 sm:py-16 min-h-[78vh] flex items-center justify-center overflow-hidden">
-      {/* Floating Liquid Glass Orbs */}
       <motion.div
-        animate={shouldReduceMotion ? undefined : { y: [-12, 12, -12], x: [0, 14, 0] }}
-        transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-[6%] h-20 w-20 rounded-[24px] liquid-glass opacity-75 hidden sm:block"
-      />
-      <motion.div
-        animate={shouldReduceMotion ? undefined : { y: [10, -14, 10], rotate: [0, 12, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-12 right-[8%] h-16 w-16 rounded-full border border-amber/40 bg-amber/20 backdrop-blur-md hidden sm:block"
-      />
-
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-full max-w-3xl liquid-glass-card p-5 sm:p-9 space-y-6 overflow-hidden"
       >
-        {/* Header Row: Status Badge + 404/Offline Title + Scoreboard */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <span
@@ -282,7 +479,7 @@ export const NotFoundAndOfflinePage: React.FC = () => {
             <p className="text-xs sm:text-sm text-ink-secondary">
               Press <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">Space</kbd>,{' '}
               <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">↑</kbd>,{' '}
-              <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">W</kbd>, or tap the arena to jump &amp; double-jump!
+              <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">W</kbd>, or tap the canvas to jump &amp; double-jump!
             </p>
           </div>
 
@@ -306,76 +503,21 @@ export const NotFoundAndOfflinePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Chrome-Dino-Style Liquid Glass Cat Runner Arena */}
+        {/* Self-Contained HTML5 Canvas Cat Runner */}
         <div
-          ref={arenaRef}
-          onClick={triggerJump}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              triggerJump();
-            }
+          ref={containerRef}
+          onPointerDown={(e) => {
+            e.preventDefault();
+            triggerJump();
           }}
-          aria-label="Cat Runner Mini-Game — Click or press Space to jump"
+          role="application"
+          aria-label="Cat Runner Game Canvas — Click, tap, or press Space to jump"
           className="relative h-52 sm:h-60 w-full rounded-[24px] border border-iris/30 bg-gradient-to-b from-iris/10 via-surface-inset/60 to-surface/90 overflow-hidden cursor-pointer select-none shadow-inner"
         >
-          {/* Ambient Stars */}
-          <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
-            <span className="absolute top-6 left-[18%] text-iris text-xs">✦</span>
-            <span className="absolute top-12 left-[48%] text-amber text-xs">✧</span>
-            <span className="absolute top-8 left-[78%] text-iris text-sm">✦</span>
-          </div>
+          <canvas ref={canvasRef} className="block h-full w-full" />
 
-          {/* Ground Horizon & Scrolling Track */}
-          <div className="absolute bottom-7 inset-x-0 h-px bg-iris/40" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className={`absolute bottom-3 inset-x-0 h-2 opacity-40 ${
-              gameState === 'running' ? 'animate-[marquee_1.8s_linear_infinite]' : ''
-            }`}
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(to right, var(--iris) 0 12px, transparent 12px 28px)',
-              width: '200%',
-            }}
-          />
-
-          {/* Cat Player */}
-          <div
-            className="absolute left-9 sm:left-10 bottom-7 will-change-transform"
-            style={{ transform: `translateY(${-catY}px)` }}
-          >
-            <ThemeCatMascot
-              mood={runnerMood}
-              facingRight
-              showBadge={gameState !== 'running'}
-              className="h-14 w-14 sm:h-16 sm:w-16"
-            />
-          </div>
-
-          {/* Obstacles */}
-          {obstacles.map((obs) => (
-            <div
-              key={obs.id}
-              className="absolute bottom-7 flex items-center justify-center rounded-xl border border-hairline bg-espresso/90 text-marigold shadow-sm"
-              style={{
-                left: `${obs.x}px`,
-                width: `${obs.width}px`,
-                height: `${obs.height}px`,
-              }}
-              aria-hidden="true"
-            >
-              {obs.kind === 'cone' && <TriangleAlert className="h-4 w-4 text-amber" />}
-              {obs.kind === 'bug' && <span className="font-mono text-[10px] font-bold text-iris">404</span>}
-              {obs.kind === 'crystal' && <Gem className="h-4 w-4 text-marigold" />}
-            </div>
-          ))}
-
-          {/* Start / Game Over Overlay */}
           {gameState !== 'running' && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-canvas/55 backdrop-blur-[3px] p-4 text-center gap-3">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-canvas/50 backdrop-blur-[2px] p-4 text-center gap-3">
               <p className="font-display text-lg sm:text-xl font-bold text-ink-primary">
                 {gameState === 'ready'
                   ? 'Ready to Run?'
@@ -385,6 +527,11 @@ export const NotFoundAndOfflinePage: React.FC = () => {
               </p>
               <button
                 type="button"
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  startGame();
+                }}
                 onClick={(e) => {
                   e.stopPropagation();
                   startGame();
@@ -394,7 +541,7 @@ export const NotFoundAndOfflinePage: React.FC = () => {
                 {gameState === 'ready' ? (
                   <>
                     <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Start Cat Runner</span>
+                    <span>Start / Jump</span>
                   </>
                 ) : (
                   <>
@@ -407,7 +554,6 @@ export const NotFoundAndOfflinePage: React.FC = () => {
           )}
         </div>
 
-        {/* Instant Navigation Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <Link
             to="/"
@@ -448,7 +594,7 @@ export const NotFoundAndOfflinePage: React.FC = () => {
               className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-iris/40 bg-iris/15 px-4 font-mono text-xs font-semibold text-iris"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              <span>Retry</span>
+              <span>Back Online — Reload</span>
             </button>
           )}
         </div>

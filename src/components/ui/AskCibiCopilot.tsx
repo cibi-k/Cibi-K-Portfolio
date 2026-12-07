@@ -196,6 +196,8 @@ export const AskCibiCopilot: React.FC = () => {
   );
   const [catY, setCatY] = useState<number>(0);
   const [catHovered, setCatHovered] = useState(false);
+  const [catBehavior, setCatBehavior] = useState<'walk' | 'sleep' | 'constant'>('walk');
+  const [catMenuOpen, setCatMenuOpen] = useState(false);
 
   // AI Copilot state
   const [input, setInput] = useState('');
@@ -215,16 +217,24 @@ export const AskCibiCopilot: React.FC = () => {
   const displayedAnswer = aiOverride ?? localAnswer;
 
   useEffect(() => {
-    if (!aiOpen && !quickContactOpen) return;
+    if (!aiOpen && !quickContactOpen && !catMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setAiOpen(false);
         setQuickContactOpen(false);
+        setCatMenuOpen(false);
       }
     };
+    const onPointerDown = () => {
+      if (catMenuOpen) setCatMenuOpen(false);
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [aiOpen, quickContactOpen]);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [aiOpen, quickContactOpen, catMenuOpen]);
 
   const catXRef = React.useRef(catX);
   catXRef.current = catX;
@@ -238,29 +248,48 @@ export const AskCibiCopilot: React.FC = () => {
     return { maxX, minY };
   };
 
-  // Click directly on the Cat: playful hop/dash to a new safe spot + purr/zoom/happy reaction
+  // Click directly on the Cat: playful hop/dash (if in Walk mode) + reaction
   const handleCatDashClick = () => {
-    const { maxX, minY } = getSafeBounds();
-    const currentX = catXRef.current;
-    const candidates = [
-      { x: 20, y: 0 },
-      { x: Math.round(maxX * 0.3), y: Math.round(minY * 0.65) },
-      { x: Math.round(maxX * 0.62), y: Math.round(minY * 0.35) },
-      { x: maxX, y: 0 },
-    ].filter((pt) => Math.abs(pt.x - currentX) > 40);
-
-    const target = candidates[Math.floor(Math.random() * candidates.length)] ?? { x: 24, y: 0 };
+    setCatMenuOpen(false);
     const clickMoods: CatMood[] = ['purr', 'zoom', 'happy'];
     const nextMood = clickMoods[Math.floor(Math.random() * clickMoods.length)];
 
-    setFacingRight(target.x >= currentX);
-    setCatX(target.x);
-    setCatY(target.y);
+    if (catBehavior === 'walk') {
+      const { maxX, minY } = getSafeBounds();
+      const currentX = catXRef.current;
+      const candidates = [
+        { x: 20, y: 0 },
+        { x: Math.round(maxX * 0.3), y: Math.round(minY * 0.65) },
+        { x: Math.round(maxX * 0.62), y: Math.round(minY * 0.35) },
+        { x: maxX, y: 0 },
+      ].filter((pt) => Math.abs(pt.x - currentX) > 40);
+
+      const target = candidates[Math.floor(Math.random() * candidates.length)] ?? { x: 24, y: 0 };
+      setFacingRight(target.x >= currentX);
+      setCatX(target.x);
+      setCatY(target.y);
+    }
+
     setCatJiggling(true);
     setCatMood(nextMood);
 
     window.setTimeout(() => setCatJiggling(false), 620);
-    window.setTimeout(() => setCatMood('idle'), 1400);
+    window.setTimeout(
+      () => setCatMood(catBehavior === 'sleep' ? 'sleepy' : 'idle'),
+      1400
+    );
+  };
+
+  const handleSelectCatBehavior = (mode: 'walk' | 'sleep' | 'constant') => {
+    setCatBehavior(mode);
+    setCatMenuOpen(false);
+    if (mode === 'sleep') {
+      setCatMood('sleepy');
+    } else if (mode === 'constant') {
+      setCatMood('idle');
+    } else {
+      setCatMood('strolling');
+    }
   };
 
   // Dedicated button (or double-click on Cat) opens "Ask Cibi's AI" chat drawer
@@ -281,9 +310,17 @@ export const AskCibiCopilot: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Autonomous movement & mood reactions ONLY when cursor is NOT over the Cat and drawers are closed
+  // Autonomous movement & mood reactions ONLY in 'walk' mode when cursor is NOT over the Cat and drawers are closed
   useEffect(() => {
-    if (shouldReduceMotion || aiOpen || quickContactOpen || catHovered) {
+    if (catBehavior === 'sleep') {
+      setCatMood('sleepy');
+      return;
+    }
+    if (catBehavior === 'constant') {
+      setCatMood(catHovered ? 'curious' : 'idle');
+      return;
+    }
+    if (shouldReduceMotion || aiOpen || quickContactOpen || catHovered || catMenuOpen) {
       return;
     }
 
@@ -322,7 +359,7 @@ export const AskCibiCopilot: React.FC = () => {
       window.clearTimeout(initialTimer);
       window.clearInterval(loopTimer);
     };
-  }, [aiOpen, quickContactOpen, catHovered, shouldReduceMotion]);
+  }, [catBehavior, aiOpen, quickContactOpen, catHovered, catMenuOpen, shouldReduceMotion]);
 
   const runQuery = async (queryText: string) => {
     setActiveQuery(queryText);
@@ -426,33 +463,88 @@ export const AskCibiCopilot: React.FC = () => {
 
   return (
     <>
-      {/* Independent Click-to-Dash & Autonomous Strolling Cat Companion */}
-      <motion.button
-        type="button"
-        onClick={handleCatDashClick}
-        onDoubleClick={handleOpenAiDrawer}
-        onMouseEnter={() => {
-          setCatHovered(true);
-          setCatMood('curious');
-        }}
-        onMouseLeave={() => {
-          setCatHovered(false);
-          setCatMood('idle');
-        }}
+      {/* Independent Click-to-Dash, Right-Click Menu & Autonomous Strolling Cat Companion */}
+      <motion.div
         animate={shouldReduceMotion ? undefined : { x: catX, y: catY }}
         transition={{ type: 'spring', stiffness: 46, damping: 14, mass: 0.9 }}
-        aria-label="Cibi's Interactive Cat Mascot — Click to make it dash, double-click to open Ask Cibi's AI"
-        title="Click to play! Double-click or use Ask Cibi's AI button"
-        className="fixed bottom-3 left-0 z-40 rounded-2xl p-1 focus-visible:outline-none cursor-pointer"
+        className="fixed bottom-3 left-0 z-40"
       >
-        <ThemeCatMascot
-          mood={catMood}
-          facingRight={facingRight}
-          jiggling={catJiggling}
-          showBadge
-          className="h-14 w-14 sm:h-16 sm:w-16"
-        />
-      </motion.button>
+        <button
+          type="button"
+          onClick={handleCatDashClick}
+          onDoubleClick={handleOpenAiDrawer}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setCatMenuOpen((prev) => !prev);
+          }}
+          onMouseEnter={() => {
+            setCatHovered(true);
+            if (catBehavior !== 'sleep') setCatMood('curious');
+          }}
+          onMouseLeave={() => {
+            setCatHovered(false);
+            setCatMood(catBehavior === 'sleep' ? 'sleepy' : 'idle');
+          }}
+          aria-label="Cibi's Interactive Cat Mascot — Left-click to play, Right-click for Sleep / Walk / Constant menu"
+          title="Left-click to play • Right-click for Sleep / Walk / Constant"
+          className="rounded-2xl p-1 focus-visible:outline-none cursor-pointer"
+        >
+          <ThemeCatMascot
+            mood={catBehavior === 'sleep' ? 'sleepy' : catMood}
+            facingRight={facingRight}
+            jiggling={catJiggling}
+            showBadge
+            className="h-14 w-14 sm:h-16 sm:w-16"
+          />
+        </button>
+
+        {/* Custom Right-Click Liquid Glass Control Menu */}
+        <AnimatePresence>
+          {catMenuOpen && (
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: 6, scale: 0.94 }}
+              transition={{ duration: 0.16 }}
+              onPointerDown={(e) => e.stopPropagation()}
+              role="menu"
+              aria-label="Cat behavior mode"
+              className="absolute bottom-full left-0 mb-2 w-44 liquid-glass rounded-2xl p-1.5 shadow-studio-dark space-y-1"
+            >
+              <span className="block px-2.5 pt-1 pb-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
+                Cat Mode
+              </span>
+              {(
+                [
+                  { id: 'sleep', label: 'Sleep (Zzz)' },
+                  { id: 'walk', label: 'Walk / Roam' },
+                  { id: 'constant', label: 'Stay Constant' },
+                ] as const
+              ).map((opt) => {
+                const active = catBehavior === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={active}
+                    onClick={() => handleSelectCatBehavior(opt.id)}
+                    className={`w-full flex items-center justify-between rounded-xl px-2.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                      active
+                        ? 'bg-espresso text-marigold'
+                        : 'text-ink-primary hover:bg-surface-inset'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-marigold" />}
+                  </button>
+                );
+              })}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
 
       {/* Anchored Bottom-Right Liquid Glass Dock (Buttons Stay Fixed) */}
       <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]">
