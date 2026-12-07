@@ -197,7 +197,7 @@ export const PrideMarqueeRunner: React.FC = () => {
 
   return (
     <div
-      className="w-full max-w-2xl overflow-x-hidden space-y-4 pt-2"
+      className="w-full overflow-x-hidden space-y-5"
       aria-label="Synchronized pride milestones and achievement gallery"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

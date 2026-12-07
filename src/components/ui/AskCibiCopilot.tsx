@@ -196,8 +196,18 @@ export const AskCibiCopilot: React.FC = () => {
   );
   const [catY, setCatY] = useState<number>(0);
   const [catHovered, setCatHovered] = useState(false);
-  const [catBehavior, setCatBehavior] = useState<'walk' | 'sleep' | 'constant'>('walk');
+  const [catBehavior, setCatBehavior] = useState<'walk' | 'sleep' | 'constant'>(() => {
+    if (typeof window === 'undefined') return 'walk';
+    try {
+      const saved = window.localStorage.getItem('cibik_cat_mode');
+      if (saved === 'sleep' || saved === 'constant' || saved === 'walk') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'walk';
+  });
   const [catMenuOpen, setCatMenuOpen] = useState(false);
+  const catContainerRef = React.useRef<HTMLDivElement>(null);
 
   // AI Copilot state
   const [input, setInput] = useState('');
@@ -225,8 +235,14 @@ export const AskCibiCopilot: React.FC = () => {
         setCatMenuOpen(false);
       }
     };
-    const onPointerDown = () => {
-      if (catMenuOpen) setCatMenuOpen(false);
+    const onPointerDown = (e: PointerEvent) => {
+      if (
+        catMenuOpen &&
+        catContainerRef.current &&
+        !catContainerRef.current.contains(e.target as Node)
+      ) {
+        setCatMenuOpen(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pointerdown', onPointerDown);
@@ -283,6 +299,11 @@ export const AskCibiCopilot: React.FC = () => {
   const handleSelectCatBehavior = (mode: 'walk' | 'sleep' | 'constant') => {
     setCatBehavior(mode);
     setCatMenuOpen(false);
+    try {
+      window.localStorage.setItem('cibik_cat_mode', mode);
+    } catch {
+      // ignore storage errors
+    }
     if (mode === 'sleep') {
       setCatMood('sleepy');
     } else if (mode === 'constant') {
@@ -465,9 +486,10 @@ export const AskCibiCopilot: React.FC = () => {
     <>
       {/* Independent Click-to-Dash, Right-Click Menu & Autonomous Strolling Cat Companion */}
       <motion.div
+        ref={catContainerRef}
         animate={shouldReduceMotion ? undefined : { x: catX, y: catY }}
         transition={{ type: 'spring', stiffness: 46, damping: 14, mass: 0.9 }}
-        className="fixed bottom-3 left-0 z-40"
+        className="fixed bottom-3 left-0 z-40 flex items-end gap-1"
       >
         <button
           type="button"
@@ -497,6 +519,20 @@ export const AskCibiCopilot: React.FC = () => {
             showBadge
             className="h-14 w-14 sm:h-16 sm:w-16"
           />
+        </button>
+
+        {/* Quick Mode Pill for Touch & Keyboard Users */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setCatMenuOpen((prev) => !prev);
+          }}
+          aria-label="Open Cat Mode Menu (Walk, Sleep, Stay)"
+          aria-expanded={catMenuOpen}
+          className="mb-1.5 inline-flex h-6 items-center rounded-full border border-hairline bg-surface/90 px-2 font-mono text-[10px] font-semibold text-ink-secondary backdrop-blur-md hover:border-iris hover:text-ink-primary transition-colors shadow-sm"
+        >
+          {catBehavior === 'sleep' ? 'Zzz' : catBehavior === 'constant' ? 'Stay' : 'Walk'}
         </button>
 
         {/* Custom Right-Click Liquid Glass Control Menu */}

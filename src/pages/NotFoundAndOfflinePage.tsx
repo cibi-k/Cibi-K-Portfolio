@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -13,6 +13,7 @@ import {
   Wifi,
   WifiOff,
 } from 'lucide-react';
+import { getResumeSpot } from '@/lib/resumeSpot';
 
 interface Obstacle {
   x: number;
@@ -163,12 +164,20 @@ function drawObstacle(ctx: CanvasRenderingContext2D, obs: Obstacle, groundY: num
   ctx.restore();
 }
 
-export const NotFoundAndOfflinePage: React.FC = () => {
+interface NotFoundAndOfflinePageProps {
+  onResumeOnline?: () => void;
+}
+
+export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
+  onResumeOnline,
+}) => {
   const shouldReduceMotion = useReducedMotion();
+  const navigate = useNavigate();
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const [reconnectedNotice, setReconnectedNotice] = useState(false);
+  const [savedSpot] = useState(() => getResumeSpot());
 
   const [gameState, setGameState] = useState<'ready' | 'running' | 'gameover'>('ready');
   const [score, setScore] = useState(0);
@@ -196,6 +205,18 @@ export const NotFoundAndOfflinePage: React.FC = () => {
     nextSpawnIn: 0.75,
     obstacles: [] as Obstacle[],
   });
+
+  const handleResumeWhereLeftOff = useCallback(() => {
+    if (onResumeOnline) onResumeOnline();
+    if (savedSpot) {
+      navigate(savedSpot.path);
+      window.setTimeout(() => {
+        window.scrollTo({ top: savedSpot.scrollY, behavior: 'smooth' });
+      }, 120);
+    } else {
+      navigate('/');
+    }
+  }, [onResumeOnline, savedSpot, navigate]);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -555,6 +576,24 @@ export const NotFoundAndOfflinePage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          {savedSpot && (
+            <button
+              type="button"
+              disabled={!isOnline}
+              onClick={handleResumeWhereLeftOff}
+              className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 font-mono text-xs font-bold transition-all ${
+                isOnline
+                  ? 'bg-iris text-white shadow-sm hover:scale-[1.03]'
+                  : 'border border-iris/30 bg-iris/10 text-iris/70 cursor-not-allowed'
+              }`}
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                Continue Where You Left Off ({savedSpot.path})
+              </span>
+            </button>
+          )}
+
           <Link
             to="/"
             className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-espresso px-5 font-mono text-xs font-bold text-marigold hover:bg-espresso-charcoal transition-colors"

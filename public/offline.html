@@ -179,7 +179,7 @@
 
       <div class="actions">
         <span class="desc" id="net-msg">Waiting for internet connection to return...</span>
-        <button type="button" class="btn" onclick="window.location.reload()">Retry Connection</button>
+        <button type="button" class="btn" id="resume-btn">Continue Where You Left Off</button>
       </div>
     </main>
 
@@ -418,10 +418,31 @@
           }
         });
         window.addEventListener('resize', render);
+        var resumeBtn = document.getElementById('resume-btn');
+        var savedSpot = null;
+        try {
+          var rawSpot = sessionStorage.getItem('cibik_last_spot') || localStorage.getItem('cibik_last_spot');
+          if (rawSpot) savedSpot = JSON.parse(rawSpot);
+        } catch (e) {}
+
+        function goBackToSpot() {
+          if (savedSpot && savedSpot.path) {
+            window.location.href = savedSpot.path;
+          } else {
+            window.location.reload();
+          }
+        }
+        if (resumeBtn) {
+          if (savedSpot && savedSpot.path) {
+            resumeBtn.textContent = 'Continue Where You Left Off (' + savedSpot.path + ')';
+          }
+          resumeBtn.addEventListener('click', goBackToSpot);
+        }
+
         window.addEventListener('online', function () {
-          netPill.textContent = 'CONNECTION RESTORED · RELOADING';
-          netMsg.textContent = 'Back online! Reloading cibik.dev...';
-          setTimeout(function () { window.location.reload(); }, 600);
+          netPill.textContent = 'CONNECTION RESTORED · RESUMING';
+          netMsg.textContent = 'Back online! Returning to where you left off...';
+          setTimeout(goBackToSpot, 600);
         });
 
         render();

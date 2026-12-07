@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { Toaster } from '@/components/ui/toaster';
@@ -8,9 +8,11 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
+import { SeoHead } from '@/components/layout/SeoHead';
 import { SiteLayout } from '@/layouts/SiteLayout';
 import { EntryPreloader } from '@/components/ui/EntryPreloader';
 import { WEB_LOGO_URL } from '@/lib/webLogo';
+import { saveResumeSpot } from '@/lib/resumeSpot';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -26,6 +28,33 @@ import { SitemapPage } from './pages/SitemapPage';
 import { NotFoundAndOfflinePage } from './pages/NotFoundAndOfflinePage';
 
 const queryClient = new QueryClient();
+
+const ResumeSpotTracker = ({ isOffline }: { isOffline: boolean }) => {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (isOffline) return;
+    saveResumeSpot(location.pathname, location.search, window.scrollY);
+  }, [location.pathname, location.search, isOffline]);
+
+  useEffect(() => {
+    if (isOffline) return;
+    let timer: number | undefined;
+    const onScroll = () => {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        saveResumeSpot(location.pathname, location.search, window.scrollY);
+      }, 150);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [location.pathname, location.search, isOffline]);
+
+  return null;
+};
 
 const App = () => {
   const [isOffline, setIsOffline] = useState<boolean>(
@@ -60,9 +89,13 @@ const App = () => {
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
+            <SeoHead />
+            <ResumeSpotTracker isOffline={isOffline} />
             <SiteLayout>
               {isOffline ? (
-                <NotFoundAndOfflinePage />
+                <NotFoundAndOfflinePage
+                  onResumeOnline={() => setIsOffline(false)}
+                />
               ) : (
                 <Routes>
                   <Route path="/" element={<HomePage />} />

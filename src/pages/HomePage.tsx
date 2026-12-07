@@ -56,8 +56,8 @@ export const HomePage: React.FC = () => {
       >
         <TechPatternOverlay variant="hero" accentColor="#5856D6" />
 
-        <div className="page-container relative z-10 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="page-container relative z-10 py-16 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
             {/* Left Column: Staggered Hero Choreography */}
             <motion.div
               initial={shouldReduceMotion ? false : 'hidden'}
@@ -66,7 +66,7 @@ export const HomePage: React.FC = () => {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.08 } },
               }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-7 space-y-7"
             >
               {/* Role & Academic Status Pills */}
               <motion.div
@@ -74,7 +74,7 @@ export const HomePage: React.FC = () => {
                   hidden: { opacity: 0, y: 12 },
                   visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
                 }}
-                className="flex flex-wrap items-center gap-2"
+                className="flex flex-wrap items-center gap-2.5"
               >
                 <div className="inline-flex items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5">
                   <span className="h-2 w-2 rounded-full bg-iris animate-pulse" aria-hidden="true" />
@@ -88,8 +88,8 @@ export const HomePage: React.FC = () => {
                     Captain — Relations Management · GDGoC
                   </span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-iris/30 bg-iris/10 px-3 py-1.5 font-mono text-[11px] font-bold text-iris">
-                  8.48 CGPA
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-iris/30 bg-iris/10 px-3.5 py-1.5 font-mono text-[11px] font-bold text-iris">
+                  B.Tech IT · 8.48 CGPA
                 </div>
               </motion.div>
 
@@ -175,16 +175,6 @@ export const HomePage: React.FC = () => {
                     <ArrowRight className="h-4 w-4 text-iris" aria-hidden="true" />
                   </Link>
                 </motion.div>
-              </motion.div>
-
-              {/* Synchronized Pride Marquee + Sliding Achievement Photo Showcase */}
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 16 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-                }}
-              >
-                <PrideMarqueeRunner />
               </motion.div>
             </motion.div>
 
@@ -275,8 +265,45 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. CORE ENGINEERING DOMAINS — INTERACTIVE LIQUID GLASS BENTO GRID */}
-      <section className="page-container py-14 sm:py-20" aria-labelledby="domains-heading">
+      {/* 2. HIGHLIGHTS & ACHIEVEMENT GALLERY (DEDICATED BREATHING-ROOM SECTION) */}
+      <section
+        className="border-b border-hairline bg-surface-inset/20 py-14 md:py-20"
+        aria-labelledby="highlights-heading"
+      >
+        <div className="page-container space-y-6">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.38 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+          >
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-iris font-semibold mb-1.5">
+                Verified Milestones &amp; Gallery
+              </p>
+              <h2
+                id="highlights-heading"
+                className="font-display text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight"
+              >
+                Hackathons, Leadership &amp; <span className="text-amber">Impact</span>
+              </h2>
+            </div>
+            <Link
+              to="/achievements"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-iris hover:underline"
+            >
+              <span>Explore Full Achievements</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </motion.div>
+
+          <PrideMarqueeRunner />
+        </div>
+      </section>
+
+      {/* 3. CORE ENGINEERING DOMAINS — INTERACTIVE LIQUID GLASS BENTO GRID */}
+      <section className="page-container py-16 md:py-24" aria-labelledby="domains-heading">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -303,9 +330,9 @@ export const HomePage: React.FC = () => {
         <FlipDomainRows />
       </section>
 
-      {/* 3. FEATURED FLAGSHIP PROJECTS PREVIEW */}
+      {/* 4. FEATURED FLAGSHIP PROJECTS PREVIEW */}
       <section
-        className="relative overflow-hidden border-t border-hairline bg-surface-inset/30 py-14 sm:py-20"
+        className="relative overflow-hidden border-t border-hairline bg-surface-inset/30 py-16 md:py-24"
         aria-labelledby="featured-projects-heading"
       >
         <TechPatternOverlay variant="engineering" accentColor="#5856D6" />
@@ -333,7 +360,7 @@ export const HomePage: React.FC = () => {
             <DualToneButton label="View All Projects" to="/projects" variant="light" />
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
             {featuredProjects.map((project, idx) => (
               <motion.div
                 key={project.slug}
