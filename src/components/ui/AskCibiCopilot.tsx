@@ -231,25 +231,31 @@ export const AskCibiCopilot: React.FC = () => {
     setAiOpen(true);
   };
 
-  // Gentle autonomous roaming along the bottom safe-zone when drawers are closed
+  // Active smooth patrol along the bottom safe-zone when drawers are closed
   useEffect(() => {
     if (shouldReduceMotion || aiOpen || quickContactOpen || roamPaused) {
       setRoamOffsetX(0);
       return;
     }
 
-    const waypointsDesktop = [0, -110, -210, -80, 0];
-    const waypointsMobile = [0, -18, 0];
     let step = 0;
-
-    const timer = window.setInterval(() => {
+    const advancePatrol = () => {
       const isMobile = window.innerWidth < 640;
-      const pts = isMobile ? waypointsMobile : waypointsDesktop;
+      const maxTravel = isMobile ? 16 : Math.min(460, Math.max(220, Math.floor(window.innerWidth * 0.38)));
+      const pts = isMobile
+        ? [0, -maxTravel, 0]
+        : [0, -Math.round(maxTravel * 0.35), -Math.round(maxTravel * 0.72), -maxTravel, -Math.round(maxTravel * 0.52), -Math.round(maxTravel * 0.18), 0];
       step = (step + 1) % pts.length;
       setRoamOffsetX(pts[step]);
-    }, 5200);
+    };
 
-    return () => window.clearInterval(timer);
+    const initialKick = window.setTimeout(advancePatrol, 900);
+    const timer = window.setInterval(advancePatrol, 2900);
+
+    return () => {
+      window.clearTimeout(initialKick);
+      window.clearInterval(timer);
+    };
   }, [aiOpen, quickContactOpen, roamPaused, shouldReduceMotion]);
 
   // Pause roaming briefly during fast scroll
@@ -369,10 +375,20 @@ export const AskCibiCopilot: React.FC = () => {
 
   return (
     <>
-      {/* Persistent Bottom-Right Liquid Glass Dock with Gentle Roaming */}
+      {/* Persistent Bottom-Right Liquid Glass Dock with Active Viewport Patrol */}
       <motion.div
-        animate={shouldReduceMotion ? undefined : { x: roamOffsetX }}
-        transition={{ type: 'spring', stiffness: 45, damping: 16 }}
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                x: roamOffsetX,
+                y: aiOpen || quickContactOpen || roamPaused ? 0 : [0, -3, 0],
+              }
+        }
+        transition={{
+          x: { type: 'spring', stiffness: 42, damping: 14, mass: 0.9 },
+          y: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' },
+        }}
         onMouseEnter={() => setRoamPaused(true)}
         onMouseLeave={() => setRoamPaused(false)}
         className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]"

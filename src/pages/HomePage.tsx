@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { SITE_PROFILE } from '@/data/portfolio';
 import { FLAGSHIP_PROJECTS } from '@/data/projects';
@@ -16,6 +23,9 @@ export const HomePage: React.FC = () => {
   const [imgError, setImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const featuredProjects = FLAGSHIP_PROJECTS.slice(0, 3);
+  const { scrollY } = useScroll();
+  const heroOrbitParallax = useTransform(scrollY, [0, 700], [0, -45]);
+  const heroShapesParallax = useTransform(scrollY, [0, 700], [0, 35]);
 
   // Subtle 3D pointer tilt for hero portrait
   const rawRotateX = useMotionValue(0);
@@ -48,23 +58,49 @@ export const HomePage: React.FC = () => {
 
         <div className="page-container relative z-10 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Left Column */}
+            {/* Left Column: Staggered Hero Choreography */}
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 space-y-7"
+              initial={shouldReduceMotion ? false : 'hidden'}
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.08 } },
+              }}
+              className="lg:col-span-7 space-y-6"
             >
-              {/* Crisp Academic / Engineering Badge (No IST clock, No availability pill) */}
-              <div className="inline-flex items-center gap-2.5 rounded-full ios-glass px-4 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-iris" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold text-ink-primary">
-                  B.Tech IT Undergraduate • Full-Stack &amp; Applied AI
-                </span>
-              </div>
+              {/* Role & Academic Status Pills */}
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 12 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+                }}
+                className="flex flex-wrap items-center gap-2"
+              >
+                <div className="inline-flex items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5">
+                  <span className="h-2 w-2 rounded-full bg-iris animate-pulse" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-semibold text-ink-primary">
+                    Python Developer Intern · Infosys Springboard
+                  </span>
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5">
+                  <span className="h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-semibold text-ink-primary">
+                    Captain — Relations Management · GDGoC
+                  </span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-iris/30 bg-iris/10 px-3 py-1.5 font-mono text-[11px] font-bold text-iris">
+                  8.48 CGPA
+                </div>
+              </motion.div>
 
               {/* Headline with UI-Kit Selection Bounding Box on Accent */}
-              <div className="relative">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+                }}
+                className="relative"
+              >
                 <h1
                   id="home-hero-heading"
                   className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-ink-primary leading-[1.1] text-balance"
@@ -93,34 +129,63 @@ export const HomePage: React.FC = () => {
                   </span>
                 </h1>
                 <ThreeRaySparkle className="hidden sm:block absolute -top-5 right-4 h-7 w-7 text-amber" />
-              </div>
+              </motion.div>
 
-              <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
+              <motion.p
+                variants={{
+                  hidden: { opacity: 0, y: 14 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+                }}
+                className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl"
+              >
                 Information Technology undergraduate at Karpagam College of Engineering, focused on
                 architecting scalable full-stack web applications, zero-exposure encrypted cloud
                 backends, and low-latency NLP systems — combining clean system design with 2,847+
                 algorithmic problems solved.
-              </p>
+              </motion.p>
 
               {/* 3D Tactile Extruded Pill CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <DualToneButton
-                  label="Get Resume ↗"
-                  href={SITE_PROFILE.resumeUrl}
-                  external
-                  variant="light"
-                />
-                <Link
-                  to="/projects"
-                  className="pill-3d inline-flex min-h-[46px] items-center gap-2 rounded-full border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-iris"
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 12 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.38 } },
+                }}
+                className="flex flex-wrap items-center gap-4 pt-1"
+              >
+                <motion.div
+                  whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.02 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                 >
-                  <span>Explore Projects</span>
-                  <ArrowRight className="h-4 w-4 text-iris" aria-hidden="true" />
-                </Link>
-              </div>
+                  <DualToneButton
+                    label="Get Resume ↗"
+                    href={SITE_PROFILE.resumeUrl}
+                    external
+                    variant="light"
+                  />
+                </motion.div>
+                <motion.div
+                  whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.02 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                >
+                  <Link
+                    to="/projects"
+                    className="pill-3d inline-flex min-h-[46px] items-center gap-2 rounded-full border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-iris"
+                  >
+                    <span>Explore Projects</span>
+                    <ArrowRight className="h-4 w-4 text-iris" aria-hidden="true" />
+                  </Link>
+                </motion.div>
+              </motion.div>
 
-              {/* Dual-Row Animated Running Achievements & Pride Showcase */}
-              <PrideMarqueeRunner />
+              {/* Synchronized Pride Marquee + Sliding Achievement Photo Showcase */}
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+                }}
+              >
+                <PrideMarqueeRunner />
+              </motion.div>
             </motion.div>
 
             {/* Right Column: iOS Frosted Portrait + 3 Floating 3D Clay/Glass Shapes OUTSIDE Frame */}
@@ -137,6 +202,7 @@ export const HomePage: React.FC = () => {
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-2 left-2 z-0 h-14 w-14 rounded-2xl border border-white/70 shadow-studio"
                   style={{
+                    y: shouldReduceMotion ? 0 : heroShapesParallax,
                     background: 'linear-gradient(135deg, rgba(88,86,214,0.85), rgba(129,140,248,0.55))',
                     backdropFilter: 'blur(12px)',
                   }}
@@ -160,6 +226,7 @@ export const HomePage: React.FC = () => {
                 <motion.svg
                   viewBox="0 0 420 420"
                   fill="none"
+                  style={shouldReduceMotion ? undefined : { y: heroOrbitParallax }}
                   animate={shouldReduceMotion ? undefined : { rotate: 360 }}
                   transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
                   className="pointer-events-none absolute inset-0 h-full w-full"
@@ -213,7 +280,7 @@ export const HomePage: React.FC = () => {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.4 }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
@@ -247,7 +314,7 @@ export const HomePage: React.FC = () => {
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.4 }}
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
           >
@@ -272,7 +339,7 @@ export const HomePage: React.FC = () => {
                 key={project.slug}
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.35, delay: idx * 0.08 }}
               >
                 <ProjectCard project={project} />

@@ -9,6 +9,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { SiteLayout } from '@/layouts/SiteLayout';
+import { EntryPreloader } from '@/components/ui/EntryPreloader';
 import { WEB_LOGO_URL } from '@/lib/webLogo';
 
 import { HomePage } from './pages/HomePage';
@@ -39,6 +40,7 @@ const App = () => {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <TooltipProvider>
+          <EntryPreloader />
           <Toaster />
           <Sonner />
           <BrowserRouter>
