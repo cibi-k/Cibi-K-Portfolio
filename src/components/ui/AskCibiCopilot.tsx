@@ -19,7 +19,7 @@ import { MERGED_EXPERIENCE_TIMELINE } from '@/data/experience';
 import { MULTI_IMAGE_ACHIEVEMENTS } from '@/data/achievements';
 import { CERTIFICATE_GROUPS } from '@/data/certificates';
 import { ACADEMICS_RECORDS } from '@/data/academics';
-import { ThemeCatMascot } from '@/components/ui/ThemeCatMascot';
+import { ThemeCatMascot, type CatMood } from '@/components/ui/ThemeCatMascot';
 
 interface CopilotAnswer {
   title: string;
@@ -189,9 +189,12 @@ export const AskCibiCopilot: React.FC = () => {
   const [aiOpen, setAiOpen] = useState(false);
   const [quickContactOpen, setQuickContactOpen] = useState(false);
   const [catJiggling, setCatJiggling] = useState(false);
-  const [sparkleBurst, setSparkleBurst] = useState(false);
-  const [roamOffsetX, setRoamOffsetX] = useState(0);
-  const [roamPaused, setRoamPaused] = useState(false);
+  const [catMood, setCatMood] = useState<CatMood>('idle');
+  const [facingRight, setFacingRight] = useState(true);
+  const [catX, setCatX] = useState<number>(() =>
+    typeof window !== 'undefined' ? Math.max(16, window.innerWidth - 340) : 24
+  );
+  const [catHovered, setCatHovered] = useState(false);
 
   // AI Copilot state
   const [input, setInput] = useState('');
@@ -222,56 +225,124 @@ export const AskCibiCopilot: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [aiOpen, quickContactOpen]);
 
+  const catXRef = React.useRef(catX);
+  catXRef.current = catX;
+
   const handleCatClick = () => {
     setCatJiggling(true);
-    setSparkleBurst(true);
+    setCatMood('happy');
     setQuickContactOpen(false);
-    window.setTimeout(() => setCatJiggling(false), 550);
-    window.setTimeout(() => setSparkleBurst(false), 750);
-    setAiOpen(true);
+    window.setTimeout(() => setCatJiggling(false), 600);
+    window.setTimeout(() => {
+      setCatMood('idle');
+      setAiOpen(true);
+    }, 320);
   };
 
-  // Active smooth patrol along the bottom safe-zone when drawers are closed
+  // Keep catX safely clamped inside viewport on resize
   useEffect(() => {
-    if (shouldReduceMotion || aiOpen || quickContactOpen || roamPaused) {
-      setRoamOffsetX(0);
+    const getMaxSafeX = () => {
+      const dockReserve = window.innerWidth < 640 ? 190 : 320;
+      return Math.max(16, window.innerWidth - dockReserve);
+    };
+
+    const handleResize = () => {
+      const maxSafe = getMaxSafeX();
+      setCatX((prev) => Math.max(16, Math.min(maxSafe, prev)));
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Mouse-reactive walking + velocity/proximity mood state machine
+  useEffect(() => {
+    if (shouldReduceMotion || aiOpen || quickContactOpen) {
+      setCatMood('idle');
       return;
     }
 
-    let step = 0;
-    const advancePatrol = () => {
-      const isMobile = window.innerWidth < 640;
-      const maxTravel = isMobile ? 16 : Math.min(460, Math.max(220, Math.floor(window.innerWidth * 0.38)));
-      const pts = isMobile
-        ? [0, -maxTravel, 0]
-        : [0, -Math.round(maxTravel * 0.35), -Math.round(maxTravel * 0.72), -maxTravel, -Math.round(maxTravel * 0.52), -Math.round(maxTravel * 0.18), 0];
-      step = (step + 1) % pts.length;
-      setRoamOffsetX(pts[step]);
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+    let lastMouseTime = Date.now();
+    let settleTimer: number | undefined;
+    let lastPatrolTime = Date.now();
+
+    const getMaxSafeX = () => {
+      const dockReserve = window.innerWidth < 640 ? 190 : 320;
+      return Math.max(16, window.innerWidth - dockReserve);
     };
 
-    const initialKick = window.setTimeout(advancePatrol, 900);
-    const timer = window.setInterval(advancePatrol, 2900);
+    const onMouseMove = (e: MouseEvent) => {
+      if (catHovered) return;
+      const now = Date.now();
+      const dt = Math.max(16, now - lastMouseTime);
+      const dx = e.clientX - lastMouseX;
+      const dy = e.clientY - lastMouseY;
+      const speed = Math.hypot(dx, dy) / dt;
 
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      lastMouseTime = now;
+      lastPatrolTime = now;
+
+      const currentX = catXRef.current;
+      const catCenterX = currentX + 32;
+      const catCenterY = window.innerHeight - 40;
+      const distToCat = Math.hypot(e.clientX - catCenterX, e.clientY - catCenterY);
+
+      if (speed > 1.75 && distToCat < 180) {
+        setCatMood('surprised');
+        if (settleTimer) window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => setCatMood('curious'), 700);
+        return;
+      }
+
+      const maxSafe = getMaxSafeX();
+      const targetX = Math.max(16, Math.min(maxSafe, e.clientX - 32));
+      const delta = targetX - currentX;
+
+      if (Math.abs(delta) > 26) {
+        setFacingRight(delta > 0);
+        setCatX(targetX);
+        setCatMood(speed > 0.9 ? 'excited' : 'walking');
+
+        if (settleTimer) window.clearTimeout(settleTimer);
+        const walkTime = Math.min(1300, Math.max(450, Math.abs(delta) * 2.2));
+        settleTimer = window.setTimeout(() => {
+          setCatMood(distToCat < 150 ? 'curious' : 'idle');
+        }, walkTime);
+      } else if (distToCat < 140) {
+        setCatMood('curious');
+      }
+    };
+
+    const idlePatrolTimer = window.setInterval(() => {
+      if (catHovered) return;
+      if (Date.now() - lastPatrolTime < 3400) return;
+
+      const maxSafe = getMaxSafeX();
+      if (maxSafe <= 36) return;
+
+      const currentX = catXRef.current;
+      const spots = [24, Math.round(maxSafe * 0.35), Math.round(maxSafe * 0.7), maxSafe];
+      const candidates = spots.filter((s) => Math.abs(s - currentX) > 45);
+      const nextSpot = candidates[Math.floor(Math.random() * candidates.length)] ?? 24;
+
+      setFacingRight(nextSpot > currentX);
+      setCatX(nextSpot);
+      setCatMood('walking');
+      if (settleTimer) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => setCatMood('idle'), 1100);
+    }, 3600);
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
     return () => {
-      window.clearTimeout(initialKick);
-      window.clearInterval(timer);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.clearInterval(idlePatrolTimer);
+      if (settleTimer) window.clearTimeout(settleTimer);
     };
-  }, [aiOpen, quickContactOpen, roamPaused, shouldReduceMotion]);
-
-  // Pause roaming briefly during fast scroll
-  useEffect(() => {
-    let scrollTimer: number | undefined;
-    const onScroll = () => {
-      setRoamPaused(true);
-      if (scrollTimer) window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => setRoamPaused(false), 1200);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (scrollTimer) window.clearTimeout(scrollTimer);
-    };
-  }, []);
+  }, [aiOpen, quickContactOpen, catHovered, shouldReduceMotion]);
 
   const runQuery = async (queryText: string) => {
     setActiveQuery(queryText);
@@ -375,24 +446,35 @@ export const AskCibiCopilot: React.FC = () => {
 
   return (
     <>
-      {/* Persistent Bottom-Right Liquid Glass Dock with Active Viewport Patrol */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? undefined
-            : {
-                x: roamOffsetX,
-                y: aiOpen || quickContactOpen || roamPaused ? 0 : [0, -3, 0],
-              }
-        }
-        transition={{
-          x: { type: 'spring', stiffness: 42, damping: 14, mass: 0.9 },
-          y: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' },
+      {/* Independent Walking & Cursor-Reactive Cat Companion */}
+      <motion.button
+        type="button"
+        onClick={handleCatClick}
+        onMouseEnter={() => {
+          setCatHovered(true);
+          setCatMood('curious');
         }}
-        onMouseEnter={() => setRoamPaused(true)}
-        onMouseLeave={() => setRoamPaused(false)}
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]"
+        onMouseLeave={() => {
+          setCatHovered(false);
+          setCatMood('idle');
+        }}
+        animate={shouldReduceMotion ? undefined : { x: catX }}
+        transition={{ type: 'spring', stiffness: 44, damping: 16, mass: 0.9 }}
+        aria-label="Cibi's Interactive AI Cat Mascot — Click to open Ask Cibi's AI"
+        title="Click me to ask Cibi's AI!"
+        className="fixed bottom-3 left-0 z-40 rounded-2xl p-1 focus-visible:outline-none cursor-pointer"
       >
+        <ThemeCatMascot
+          mood={catMood}
+          facingRight={facingRight}
+          jiggling={catJiggling}
+          showBadge
+          className="h-14 w-14 sm:h-16 sm:w-16"
+        />
+      </motion.button>
+
+      {/* Anchored Bottom-Right Liquid Glass Dock (Buttons Stay Fixed) */}
+      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2 liquid-glass rounded-full p-1.5 shadow-studio-dark max-w-[calc(100vw-2rem)]">
         {/* Module 1: Quick-Contact SMTP Launcher */}
         <button
           type="button"
@@ -412,28 +494,17 @@ export const AskCibiCopilot: React.FC = () => {
           <span className="hidden sm:inline">Quick Message</span>
         </button>
 
-        {/* Module 2: Animated Web-Theme Cat Mascot ("Ask Cibi's AI") */}
+        {/* Module 2: Anchored "Ask Cibi's AI" Trigger Button */}
         <button
           type="button"
           onClick={handleCatClick}
           aria-label="Open Ask Cibi's AI Portfolio Agent"
-          className="relative inline-flex h-11 items-center gap-2 rounded-full border border-iris/40 bg-espresso pl-1.5 pr-4 font-mono text-xs font-bold text-cream shadow-sm transition-transform duration-200 hover:scale-[1.03]"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-iris/40 bg-espresso px-4 font-mono text-xs font-bold text-cream shadow-sm transition-transform duration-200 hover:scale-[1.03]"
         >
-          {sparkleBurst && (
-            <motion.span
-              initial={{ scale: 0.6, opacity: 1 }}
-              animate={{ scale: 1.7, opacity: 0 }}
-              transition={{ duration: 0.65 }}
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2 left-3 text-amber font-bold text-sm"
-            >
-              ✦ ✧
-            </motion.span>
-          )}
-          <ThemeCatMascot jiggling={catJiggling} className="h-10 w-10" />
+          <Sparkles className="h-4 w-4 text-marigold shrink-0" aria-hidden="true" />
           <span className="whitespace-nowrap">Ask Cibi&apos;s AI</span>
         </button>
-      </motion.div>
+      </div>
 
       {/* Quick-Contact SMTP Popover */}
       <AnimatePresence>
