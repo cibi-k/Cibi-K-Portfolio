@@ -14,6 +14,7 @@ import { BreadcrumbHeader } from '@/components/ui/BreadcrumbHeader';
 import { BrandLogo } from '@/components/BrandLogo';
 import { DarkCtaBanner } from '@/components/ui/DarkCtaBanner';
 import liveStats from '@/data/liveStats.json';
+import { validateEmailClient } from '@/lib/emailValidation';
 
 interface DirectoryLink {
   label: string;
@@ -196,6 +197,12 @@ export const LinksPage: React.FC = () => {
   const handleSmtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    const emailCheck = validateEmailClient(form.email);
+    if (!emailCheck.valid) {
+      setStatus('error');
+      setStatusMessage(emailCheck.reason);
+      return;
+    }
     setStatus('sending');
     setStatusMessage('');
 

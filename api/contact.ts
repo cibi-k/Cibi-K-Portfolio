@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import dns from 'dns';
 import nodemailer from 'nodemailer';
 import type { IncomingMessage, ServerResponse } from 'http';
 
@@ -122,9 +123,110 @@ export default async function handler(req: ReqLike, res: ResLike) {
     return;
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DISPOSABLE_DOMAINS = new Set([
+  'mailinator.com',
+  'tempmail.com',
+  'temp-mail.org',
+  '10minutemail.com',
+  'guerrillamail.com',
+  'yopmail.com',
+  'throwawaymail.com',
+  'sharklasers.com',
+  'trashmail.com',
+  'getnada.com',
+  'dispostable.com',
+  'maildrop.cc',
+]);
+
+const TYPO_DOMAIN_SUGGESTIONS: Record<string, string> = {
+  'gmial.com': 'gmail.com',
+  'gamil.com': 'gmail.com',
+  'gmal.com': 'gmail.com',
+  'gnail.com': 'gmail.com',
+  'yahooo.com': 'yahoo.com',
+  'outlok.com': 'outlook.com',
+  'hotmial.com': 'hotmail.com',
+};
+
+async function verifyEmailDomainDeliverable(domain: string): Promise<boolean> {
+  const withTimeout = <T,>(promise: Promise<T>, ms = 2500): Promise<T> =>
+    Promise.race([
+      promise,
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('DNS timeout')), ms)),
+    ]);
+
+  try {
+    const mxRecords = await withTimeout(dns.promises.resolveMx(domain));
+    if (Array.isArray(mxRecords) && mxRecords.length > 0) return true;
+  } catch {
+    // fallback to A/AAAA check
+  }
+
+  try {
+    const aRecords = await withTimeout(dns.promises.resolve4(domain));
+    if (Array.isArray(aRecords) && aRecords.length > 0) return true;
+  } catch {
+    // ignore
+  }
+
+  try {
+    const aaaaRecords = await withTimeout(dns.promises.resolve6(domain));
+    if (Array.isArray(aaaaRecords) && aaaaRecords.length > 0) return true;
+  } catch {
+    // ignore
+  }
+
+  return false;
+}
+
+  const emailRegex =
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
   if (!emailRegex.test(email)) {
-    res.status(400).json({ error: 'Please enter a valid email address.' });
+    res.status(400).json({
+      ok: false,
+      valid: false,
+      domainVerified: false,
+      reason: 'Invalid email syntax.',
+      error: 'Please enter a valid email address.',
+    });
+    return;
+  }
+
+  const [localPart, rawDomain] = email.split('@');
+  const domain = (rawDomain || '').toLowerCase();
+
+  if (TYPO_DOMAIN_SUGGESTIONS[domain]) {
+    const suggestion = `${localPart}@${TYPO_DOMAIN_SUGGESTIONS[domain]}`;
+    res.status(400).json({
+      ok: false,
+      valid: false,
+      domainVerified: false,
+      reason: `Possible domain typo. Did you mean ${suggestion}?`,
+      error: `Possible domain typo. Did you mean ${suggestion}?`,
+    });
+    return;
+  }
+
+  if (DISPOSABLE_DOMAINS.has(domain)) {
+    res.status(400).json({
+      ok: false,
+      valid: false,
+      domainVerified: false,
+      reason: 'Disposable or temporary email domains are not accepted.',
+      error: 'Disposable or temporary email domains are not accepted.',
+    });
+    return;
+  }
+
+  const domainHasMailServer = await verifyEmailDomainDeliverable(domain);
+  if (!domainHasMailServer) {
+    res.status(400).json({
+      ok: false,
+      valid: false,
+      domainVerified: false,
+      reason: 'Invalid or undeliverable email domain — no mail server found.',
+      error: 'Invalid or undeliverable email domain — no mail server found.',
+    });
     return;
   }
 
@@ -182,7 +284,13 @@ export default async function handler(req: ReqLike, res: ResLike) {
         `,
       });
 
-      res.status(200).json({ ok: true, message: "Sent! Delivered to Cibi's inbox." });
+      res.status(200).json({
+        ok: true,
+        valid: true,
+        domainVerified: true,
+        reason: 'Valid email domain',
+        message: 'Message Sent to Cibi!',
+      });
       return;
     } catch (err) {
       console.error('Nodemailer send error:', err);
@@ -212,7 +320,13 @@ export default async function handler(req: ReqLike, res: ResLike) {
         throw new Error(`Resend API error ${resendRes.status}`);
       }
 
-      res.status(200).json({ ok: true, message: "Sent! Delivered to Cibi's inbox." });
+      res.status(200).json({
+        ok: true,
+        valid: true,
+        domainVerified: true,
+        reason: 'Valid email domain',
+        message: 'Message Sent to Cibi!',
+      });
       return;
     } catch (err) {
       console.error('Resend send error:', err);
@@ -222,7 +336,9 @@ export default async function handler(req: ReqLike, res: ResLike) {
   }
 
   res.status(503).json({
-    configured: false,
-    error: 'Email service environment variables (SMTP_USER/SMTP_PASS or RESEND_API_KEY) are not configured yet.',
+    ok: false,
+    valid: true,
+    domainVerified: true,
+    error: 'Email delivery service is temporarily unavailable. Please use direct email.',
   });
 }

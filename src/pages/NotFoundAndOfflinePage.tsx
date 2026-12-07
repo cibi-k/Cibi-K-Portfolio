@@ -22,7 +22,53 @@ interface Obstacle {
   height: number;
 }
 
+interface RankedScoreEntry {
+  rank: number;
+  name: string;
+  score: number;
+  createdAt?: string;
+}
+
 const BEST_SCORE_KEY = 'cibik_cat_runner_best';
+const PLAYER_NAME_KEY = 'cibik_cat_runner_name';
+const LOCAL_BOARD_KEY = 'cibik_cat_runner_board';
+
+const DEFAULT_BOARD: RankedScoreEntry[] = [
+  { rank: 1, name: 'Cibi K', score: 420 },
+  { rank: 2, name: 'ByteCat', score: 280 },
+  { rank: 3, name: 'IrisDev', score: 165 },
+];
+
+function rankEntries(entries: { name: string; score: number }[]): RankedScoreEntry[] {
+  const byName = new Map<string, { name: string; score: number }>();
+  for (const item of entries) {
+    const cleanName = item.name.trim().slice(0, 18) || 'Player';
+    const key = cleanName.toLowerCase();
+    const prev = byName.get(key);
+    if (!prev || item.score > prev.score) {
+      byName.set(key, { name: cleanName, score: Math.floor(item.score) });
+    }
+  }
+  return Array.from(byName.values())
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 15)
+    .map((entry, idx) => ({ ...entry, rank: idx + 1 }));
+}
+
+function loadLocalBoard(): RankedScoreEntry[] {
+  if (typeof window === 'undefined') return DEFAULT_BOARD;
+  try {
+    const raw = window.localStorage.getItem(LOCAL_BOARD_KEY);
+    if (!raw) return DEFAULT_BOARD;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return rankEntries(parsed);
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_BOARD;
+}
 
 function drawCat(
   ctx: CanvasRenderingContext2D,
@@ -189,6 +235,16 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
       return 0;
     }
   });
+  const [playerName, setPlayerName] = useState<string>(() => {
+    if (typeof window === 'undefined') return 'Player';
+    try {
+      return window.localStorage.getItem(PLAYER_NAME_KEY) || 'Player';
+    } catch {
+      return 'Player';
+    }
+  });
+  const [leaderboard, setLeaderboard] = useState<RankedScoreEntry[]>(() => loadLocalBoard());
+  const [lastSubmittedRank, setLastSubmittedRank] = useState<number | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -307,6 +363,81 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
 
     ctx.restore();
   }, []);
+
+  // Fetch live leaderboard when online
+  useEffect(() => {
+    if (!isOnline) return;
+    fetch('/api/scores')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.ok && Array.isArray(data.scores) && data.scores.length > 0) {
+          const merged = rankEntries([...loadLocalBoard(), ...data.scores]);
+          setLeaderboard(merged);
+          try {
+            window.localStorage.setItem(LOCAL_BOARD_KEY, JSON.stringify(merged));
+          } catch {
+            // ignore storage errors
+          }
+        }
+      })
+      .catch(() => {
+        // ignore in local Vite dev without /api/scores
+      });
+  }, [isOnline]);
+
+  const submitFinalScore = useCallback(
+    async (finalScore: number) => {
+      const cleanName = playerName.trim().slice(0, 18) || 'Player';
+      const localUpdated = rankEntries([...loadLocalBoard(), { name: cleanName, score: finalScore }]);
+      setLeaderboard(localUpdated);
+      try {
+        window.localStorage.setItem(LOCAL_BOARD_KEY, JSON.stringify(localUpdated));
+      } catch {
+        // ignore storage errors
+      }
+      const localRank =
+        localUpdated.find((e) => e.name.toLowerCase() === cleanName.toLowerCase())?.rank ??
+        localUpdated.length;
+      setLastSubmittedRank(localRank);
+
+      if (!isOnline) return;
+      try {
+        const res = await fetch('/api/scores', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: cleanName, score: finalScore }),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const data = await res.json();
+          if (data?.ok && Array.isArray(data.scores)) {
+            const merged = rankEntries([...localUpdated, ...data.scores]);
+            setLeaderboard(merged);
+            const mergedRank =
+              merged.find((e) => e.name.toLowerCase() === cleanName.toLowerCase())?.rank ??
+              data.rank;
+            if (typeof mergedRank === 'number') setLastSubmittedRank(mergedRank);
+            try {
+              window.localStorage.setItem(LOCAL_BOARD_KEY, JSON.stringify(merged));
+            } catch {
+              // ignore storage errors
+            }
+          }
+        }
+      } catch {
+        // fallback cleanly to localStorage leaderboard
+      }
+    },
+    [playerName, isOnline]
+  );
+
+  // Live dynamic rank calculated against leaderboard as score climbs
+  const liveRank =
+    leaderboard.filter(
+      (entry) =>
+        entry.name.toLowerCase() !== (playerName.trim() || 'Player').toLowerCase() &&
+        entry.score > score
+    ).length + 1;
 
   const startGame = useCallback(() => {
     engineRef.current = {
@@ -439,6 +570,7 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
             // ignore storage errors
           }
         }
+        submitFinalScore(intScore);
         renderFrame();
         return;
       }
@@ -449,7 +581,7 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
 
     frameId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frameId);
-  }, [gameState, bestScore, renderFrame]);
+  }, [gameState, bestScore, renderFrame, submitFinalScore]);
 
   return (
     <section className="page-container relative py-12 sm:py-16 min-h-[78vh] flex items-center justify-center overflow-hidden">
@@ -504,16 +636,42 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 self-start sm:self-center">
-            <div className="rounded-2xl border border-hairline bg-surface-inset/80 px-4 py-2 text-right">
+          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
+            <div className="rounded-2xl border border-hairline bg-surface-inset/80 px-3 py-1.5">
+              <label
+                htmlFor="runner-player-name"
+                className="block font-mono text-[9px] uppercase tracking-wider text-ink-secondary"
+              >
+                Player Tag
+              </label>
+              <input
+                id="runner-player-name"
+                type="text"
+                maxLength={18}
+                value={playerName}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setPlayerName(val);
+                  try {
+                    window.localStorage.setItem(PLAYER_NAME_KEY, val);
+                  } catch {
+                    // ignore storage errors
+                  }
+                }}
+                placeholder="Player"
+                className="w-24 bg-transparent font-mono text-xs font-bold text-ink-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="rounded-2xl border border-hairline bg-surface-inset/80 px-3.5 py-2 text-right">
               <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
-                Score
+                Score · #{liveRank}
               </span>
               <span className="font-display text-xl font-bold tabular-nums text-iris">
                 {String(score).padStart(4, '0')}
               </span>
             </div>
-            <div className="rounded-2xl border border-amber/35 bg-amber/10 px-4 py-2 text-right">
+            <div className="rounded-2xl border border-amber/35 bg-amber/10 px-3.5 py-2 text-right">
               <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
                 <Trophy className="h-3 w-3 text-amber" aria-hidden="true" /> Best
               </span>
@@ -533,9 +691,34 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
           }}
           role="application"
           aria-label="Cat Runner Game Canvas — Click, tap, or press Space to jump"
-          className="relative h-52 sm:h-60 w-full rounded-[24px] border border-iris/30 bg-gradient-to-b from-iris/10 via-surface-inset/60 to-surface/90 overflow-hidden cursor-pointer select-none shadow-inner"
+          className="relative h-56 sm:h-64 w-full rounded-[24px] border border-iris/30 bg-gradient-to-b from-iris/10 via-surface-inset/60 to-surface/90 overflow-hidden cursor-pointer select-none shadow-inner"
         >
           <canvas ref={canvasRef} className="block h-full w-full" />
+
+          {/* Live Translucent In-Game HUD Scoreboard (Top-Right, never blocks Cat or ground) */}
+          <div className="pointer-events-none absolute top-2.5 right-2.5 z-10 w-44 sm:w-52 rounded-2xl liquid-glass px-3 py-2 text-[10px] font-mono shadow-sm">
+            <div className="flex items-center justify-between border-b border-hairline pb-1 mb-1">
+              <span className="font-bold text-ink-primary truncate">
+                {playerName.trim() || 'Player'}
+              </span>
+              <span className="rounded-full bg-iris/15 px-1.5 py-0.5 font-bold text-iris">
+                Live #{liveRank}
+              </span>
+            </div>
+            <div className="space-y-0.5">
+              {leaderboard.slice(0, 3).map((entry) => (
+                <div key={`${entry.rank}-${entry.name}`} className="flex items-center justify-between gap-2">
+                  <span className="text-ink-secondary truncate">
+                    <span className={entry.rank === 1 ? 'text-amber font-bold' : 'text-iris font-semibold'}>
+                      #{entry.rank}
+                    </span>{' '}
+                    {entry.name}
+                  </span>
+                  <span className="font-bold tabular-nums text-ink-primary">{entry.score}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {gameState !== 'running' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-canvas/50 backdrop-blur-[2px] p-4 text-center gap-3">
@@ -543,8 +726,8 @@ export const NotFoundAndOfflinePage: React.FC<NotFoundAndOfflinePageProps> = ({
                 {gameState === 'ready'
                   ? 'Ready to Run?'
                   : score >= bestScore && score > 0
-                  ? `New High Score: ${score}!`
-                  : `Game Over · Score ${score}`}
+                  ? `New High Score: ${score} · Rank #${lastSubmittedRank ?? liveRank}!`
+                  : `Game Over · Score ${score} (Rank #${lastSubmittedRank ?? liveRank})`}
               </p>
               <button
                 type="button"

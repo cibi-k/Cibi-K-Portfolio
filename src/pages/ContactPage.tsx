@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Copy, Loader2, Mail, MapPin, Phone } from 'lucide-
 import { BreadcrumbHeader } from '@/components/ui/BreadcrumbHeader';
 import { BrandLogo } from '@/components/BrandLogo';
 import { SITE_PROFILE } from '@/data/portfolio';
+import { validateEmailClient } from '@/lib/emailValidation';
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -37,6 +38,13 @@ export const ContactPage: React.FC = () => {
       return;
     }
 
+    const emailCheck = validateEmailClient(form.email);
+    if (!emailCheck.valid) {
+      setStatus('error');
+      setStatusMessage(emailCheck.reason);
+      return;
+    }
+
     setStatus('sending');
     setStatusMessage('');
 
@@ -57,7 +65,11 @@ export const ContactPage: React.FC = () => {
 
       if (res.ok && data.ok) {
         setStatus('sent');
-        setStatusMessage('Message Sent to Cibi!');
+        setStatusMessage(
+          data.domainVerified
+            ? 'Message Sent to Cibi! (Valid email domain verified)'
+            : 'Message Sent to Cibi!'
+        );
       } else if (isLocalhost && (!contentType.includes('application/json') || res.status === 404)) {
         setStatus('error');
         setStatusMessage(
@@ -66,7 +78,7 @@ export const ContactPage: React.FC = () => {
       } else {
         setStatus('error');
         setStatusMessage(
-          data.error || 'Unable to send automatically right now. Use the 1-click email backup below.'
+          data.reason || data.error || 'Unable to send automatically right now. Use the 1-click email backup below.'
         );
       }
     } catch {
@@ -198,6 +210,25 @@ export const ContactPage: React.FC = () => {
                       placeholder="you@company.com"
                       className="w-full rounded-xl border border-hairline bg-surface-inset px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-secondary/60"
                     />
+                    {form.email.trim().length > 0 && (() => {
+                      const check = validateEmailClient(form.email);
+                      return (
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                          <span className={check.valid ? 'text-iris' : 'text-amber'}>
+                            {check.valid ? '✓ Valid email format (DNS MX checked on send)' : check.reason}
+                          </span>
+                          {check.suggestion && (
+                            <button
+                              type="button"
+                              onClick={() => setForm({ ...form, email: check.suggestion! })}
+                              className="rounded-full border border-iris/40 bg-iris/10 px-2 py-0.5 text-[10px] font-bold text-iris hover:bg-iris hover:text-white transition-colors"
+                            >
+                              Use {check.suggestion}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
 

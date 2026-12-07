@@ -20,6 +20,7 @@ import { MULTI_IMAGE_ACHIEVEMENTS } from '@/data/achievements';
 import { CERTIFICATE_GROUPS } from '@/data/certificates';
 import { ACADEMICS_RECORDS } from '@/data/academics';
 import { ThemeCatMascot, type CatMood } from '@/components/ui/ThemeCatMascot';
+import { validateEmailClient } from '@/lib/emailValidation';
 
 interface CopilotAnswer {
   title: string;
@@ -438,6 +439,12 @@ export const AskCibiCopilot: React.FC = () => {
   const handleQuickContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) return;
+    const emailCheck = validateEmailClient(contactForm.email);
+    if (!emailCheck.valid) {
+      setContactStatus('error');
+      setContactNotice(emailCheck.reason);
+      return;
+    }
     setContactStatus('sending');
     setContactNotice('');
 
