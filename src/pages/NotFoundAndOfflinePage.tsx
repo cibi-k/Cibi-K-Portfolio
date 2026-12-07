@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   Award,
-  Bug,
   FolderGit2,
   Gem,
   Mail,
@@ -95,7 +94,7 @@ export const NotFoundAndOfflinePage: React.FC = () => {
     setCatY(0);
     setObstacles([]);
     setScore(0);
-    setRunnerMood('walking');
+    setRunnerMood('strolling');
     setGameState('running');
   }, []);
 
@@ -108,14 +107,14 @@ export const NotFoundAndOfflinePage: React.FC = () => {
     if (s.jumpsUsed < 2) {
       s.vy = s.jumpsUsed === 0 ? 540 : 470;
       s.jumpsUsed += 1;
-      setRunnerMood(s.jumpsUsed === 2 ? 'excited' : 'walking');
+      setRunnerMood(s.jumpsUsed === 2 ? 'playful' : 'strolling');
     }
   }, [startGame]);
 
-  // Keyboard controls: Space or ArrowUp
+  // Keyboard controls: Space, ArrowUp, or W
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'Space' || e.code === 'ArrowUp') {
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
         const tag = (e.target as HTMLElement | null)?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         e.preventDefault();
@@ -194,13 +193,13 @@ export const NotFoundAndOfflinePage: React.FC = () => {
       setScore(intScore);
 
       if (intScore > 120 && s.jumpsUsed === 0) {
-        setRunnerMood('excited');
+        setRunnerMood('playful');
       }
 
       if (crashed) {
         s.status = 'gameover';
         setGameState('gameover');
-        setRunnerMood(intScore > bestScore ? 'happy' : 'surprised');
+        setRunnerMood(intScore > bestScore ? 'happy' : 'alert');
         if (intScore > bestScore) {
           setBestScore(intScore);
           try {
@@ -282,7 +281,8 @@ export const NotFoundAndOfflinePage: React.FC = () => {
             </h1>
             <p className="text-xs sm:text-sm text-ink-secondary">
               Press <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">Space</kbd>,{' '}
-              <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">↑</kbd>, or tap the arena to jump &amp; double-jump!
+              <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">↑</kbd>,{' '}
+              <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px]">W</kbd>, or tap the arena to jump &amp; double-jump!
             </p>
           </div>
 
@@ -368,7 +368,7 @@ export const NotFoundAndOfflinePage: React.FC = () => {
               aria-hidden="true"
             >
               {obs.kind === 'cone' && <TriangleAlert className="h-4 w-4 text-amber" />}
-              {obs.kind === 'bug' && <Bug className="h-4 w-4 text-iris" />}
+              {obs.kind === 'bug' && <span className="font-mono text-[10px] font-bold text-iris">404</span>}
               {obs.kind === 'crystal' && <Gem className="h-4 w-4 text-marigold" />}
             </div>
           ))}

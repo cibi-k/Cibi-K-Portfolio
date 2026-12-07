@@ -1,23 +1,16 @@
-import React, { useEffect, useRef } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
+import React from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 export type CatMood =
   | 'idle'
-  | 'walking'
+  | 'strolling'
   | 'curious'
-  | 'excited'
-  | 'surprised'
-  | 'happy'
-  | 'scrollDown'
+  | 'sleepy'
+  | 'playful'
+  | 'alert'
+  | 'purr'
   | 'zoom'
-  | 'perk';
+  | 'happy';
 
 interface ThemeCatMascotProps {
   mood?: CatMood;
@@ -29,13 +22,14 @@ interface ThemeCatMascotProps {
 }
 
 const MOOD_BADGE: Partial<Record<CatMood, { text: string; tone: string }>> = {
+  strolling: { text: 'stroll', tone: 'bg-surface/95 text-ink-primary border-hairline' },
   curious: { text: '?', tone: 'bg-iris text-white border-white/60' },
-  excited: { text: '♪', tone: 'bg-marigold text-espresso border-white/70' },
-  surprised: { text: '!', tone: 'bg-amber text-espresso border-white/80' },
+  sleepy: { text: 'zzz', tone: 'bg-espresso text-iris border-iris/50' },
+  playful: { text: '♪', tone: 'bg-marigold text-espresso border-white/70' },
+  alert: { text: '!', tone: 'bg-amber text-espresso border-white/80' },
+  purr: { text: 'purr ♥', tone: 'bg-iris text-white border-amber/70' },
+  zoom: { text: 'zoom!', tone: 'bg-marigold text-espresso border-white/80' },
   happy: { text: '♥ ✦', tone: 'bg-iris text-white border-amber/70' },
-  scrollDown: { text: '↓', tone: 'bg-espresso text-marigold border-iris/60' },
-  zoom: { text: 'wheee!', tone: 'bg-marigold text-espresso border-white/80' },
-  perk: { text: '↑ ?', tone: 'bg-iris text-white border-white/60' },
 };
 
 export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
@@ -47,62 +41,29 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
   className = 'h-14 w-14',
 }) => {
   const shouldReduceMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const effectiveMood: CatMood = confused ? 'curious' : mood;
   const isWalking =
-    effectiveMood === 'walking' ||
-    effectiveMood === 'excited' ||
+    effectiveMood === 'strolling' ||
+    effectiveMood === 'playful' ||
     effectiveMood === 'zoom';
   const stepDuration =
-    effectiveMood === 'zoom' ? 0.2 : effectiveMood === 'excited' ? 0.28 : 0.42;
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 220, damping: 24 });
-  const smoothY = useSpring(rawY, { stiffness: 220, damping: 24 });
-
-  const pupilX = useTransform(smoothX, [-1, 1], [-1.8, 1.8]);
-  const pupilY = useTransform(smoothY, [-1, 1], [-1.5, 1.5]);
-  const headRotate = useTransform(smoothX, [-1, 1], [-6, 6]);
-  const earSkew = useTransform(smoothX, [-1, 1], [-5, 5]);
-
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = containerRef.current?.getBoundingClientRect();
-      const cx = rect ? rect.left + rect.width / 2 : window.innerWidth - 120;
-      const cy = rect ? rect.top + rect.height / 2 : window.innerHeight - 60;
-      const dx = Math.max(
-        -1,
-        Math.min(1, (e.clientX - cx) / Math.max(window.innerWidth * 0.35, 220))
-      );
-      const dy = Math.max(
-        -1,
-        Math.min(1, (e.clientY - cy) / Math.max(window.innerHeight * 0.35, 220))
-      );
-      // Flip horizontal pupil offset when sprite is mirrored horizontally
-      rawX.set(facingRight ? dx : -dx);
-      rawY.set(dy);
-    };
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [rawX, rawY, shouldReduceMotion, facingRight]);
+    effectiveMood === 'zoom' ? 0.2 : effectiveMood === 'playful' ? 0.28 : 0.42;
 
   const badge = showBadge ? MOOD_BADGE[effectiveMood] : undefined;
 
   return (
-    <div ref={containerRef} className={`relative shrink-0 ${className}`} aria-hidden="true">
+    <div className={`relative shrink-0 ${className}`} aria-hidden="true">
       {/* Floating Reaction Micro-Badge */}
       <AnimatePresence>
         {badge && (
           <motion.span
             key={effectiveMood}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 6, scale: 0.7 }}
-            animate={{ opacity: 1, y: -4, scale: 1 }}
+            animate={{ opacity: 1, y: -5, scale: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10, scale: 0.75 }}
             transition={{ duration: 0.22 }}
-            className={`pointer-events-none absolute -top-3 right-0 z-20 rounded-full border px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none shadow-sm ${badge.tone}`}
+            className={`pointer-events-none absolute -top-3 right-0 z-20 rounded-full border px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none shadow-sm whitespace-nowrap ${badge.tone}`}
           >
             {badge.text}
           </motion.span>
@@ -113,12 +74,12 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
         animate={
           shouldReduceMotion
             ? undefined
-            : jiggling || effectiveMood === 'happy'
-            ? { y: [0, -10, 0, -6, 0], rotate: [0, -10, 10, -6, 0], scale: [1, 1.14, 0.96, 1.08, 1] }
-            : effectiveMood === 'surprised' || effectiveMood === 'perk'
-            ? { y: [0, -11, 0], scale: [1, 1.12, 1] }
-            : effectiveMood === 'scrollDown'
-            ? { y: [0, 3, 0], rotate: [0, 6, 0] }
+            : jiggling || effectiveMood === 'happy' || effectiveMood === 'purr'
+            ? { y: [0, -10, 0, -6, 0], rotate: [0, -9, 9, -5, 0], scale: [1, 1.14, 0.96, 1.07, 1] }
+            : effectiveMood === 'alert'
+            ? { y: [0, -11, 0], scale: [1, 1.1, 1] }
+            : effectiveMood === 'sleepy'
+            ? { y: [0, 2, 0], scaleY: [1, 0.96, 1] }
             : isWalking
             ? { y: [0, -3.5, 0, -3.5, 0] }
             : effectiveMood === 'curious'
@@ -126,9 +87,9 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
             : { y: [0, -2.5, 0] }
         }
         transition={
-          jiggling || effectiveMood === 'happy'
+          jiggling || effectiveMood === 'happy' || effectiveMood === 'purr'
             ? { duration: 0.55, ease: 'easeInOut' }
-            : effectiveMood === 'surprised'
+            : effectiveMood === 'alert'
             ? { duration: 0.36, ease: 'easeOut' }
             : isWalking
             ? { duration: stepDuration * 2, repeat: Infinity, ease: 'easeInOut' }
@@ -162,13 +123,13 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
                   }
             }
             transition={{
-              duration: effectiveMood === 'excited' ? 0.55 : 2.2,
+              duration: effectiveMood === 'zoom' || effectiveMood === 'playful' ? 0.55 : 2.2,
               repeat: Infinity,
               ease: 'easeInOut',
             }}
           />
 
-          {/* Back Left Paw (walks opposite to Front Left) */}
+          {/* Back Left Paw */}
           <motion.rect
             x="20"
             y="49"
@@ -280,60 +241,43 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
             style={{ transformOrigin: '45px 49px' }}
           />
 
-          {/* Tilting Head Group */}
+          {/* Head Group */}
           <motion.g
-            style={
+            animate={
               shouldReduceMotion
                 ? undefined
                 : {
                     rotate:
                       effectiveMood === 'curious'
                         ? 10
-                        : effectiveMood === 'scrollDown'
-                        ? 14
-                        : effectiveMood === 'perk'
-                        ? -8
-                        : effectiveMood === 'surprised'
-                        ? -4
-                        : headRotate,
-                    transformOrigin: '40px 28px',
+                        : effectiveMood === 'sleepy'
+                        ? 6
+                        : effectiveMood === 'alert'
+                        ? -5
+                        : 0,
                   }
             }
+            transition={{ duration: 0.3 }}
+            style={{ transformOrigin: '40px 28px' }}
           >
             {/* Left & Right Ears */}
-            <motion.g
-              style={
-                shouldReduceMotion
-                  ? undefined
-                  : { rotate: earSkew, transformOrigin: '29px 18px' }
-              }
-            >
-              <path
-                d="M25 22 L22 7 L34 15 Z"
-                fill="#14162B"
-                stroke="#818CF8"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path d="M25.5 19 L24 11 L31 16 Z" fill="#F59E0B" fillOpacity="0.88" />
-            </motion.g>
+            <path
+              d="M25 22 L22 7 L34 15 Z"
+              fill="#14162B"
+              stroke="#818CF8"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path d="M25.5 19 L24 11 L31 16 Z" fill="#F59E0B" fillOpacity="0.88" />
 
-            <motion.g
-              style={
-                shouldReduceMotion
-                  ? undefined
-                  : { rotate: earSkew, transformOrigin: '51px 18px' }
-              }
-            >
-              <path
-                d="M53 22 L56 7 L44 15 Z"
-                fill="#14162B"
-                stroke="#818CF8"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path d="M52.5 19 L54 11 L47 16 Z" fill="#5856D6" fillOpacity="0.92" />
-            </motion.g>
+            <path
+              d="M53 22 L56 7 L44 15 Z"
+              fill="#14162B"
+              stroke="#818CF8"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path d="M52.5 19 L54 11 L47 16 Z" fill="#5856D6" fillOpacity="0.92" />
 
             {/* Cat Head */}
             <rect
@@ -351,55 +295,58 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
             <circle cx="39" cy="19.5" r="2.1" fill="#5856D6" />
 
             {/* Eyes by Mood */}
-            {effectiveMood === 'happy' ? (
+            {effectiveMood === 'happy' || effectiveMood === 'purr' ? (
               <g stroke="#F59E0B" strokeWidth="2.2" strokeLinecap="round" fill="none">
                 <path d="M29 27 Q31.5 23.5 34 27" />
                 <path d="M44 27 Q46.5 23.5 49 27" />
+              </g>
+            ) : effectiveMood === 'sleepy' ? (
+              <g stroke="#818CF8" strokeWidth="2" strokeLinecap="round" fill="none">
+                <path d="M29 26.5 H34" />
+                <path d="M44 26.5 H49" />
               </g>
             ) : (
               <>
                 <ellipse cx="31.5" cy="26.5" rx="3.4" ry="3.6" fill="#F59E0B" fillOpacity="0.22" />
                 <ellipse cx="46.5" cy="26.5" rx="3.4" ry="3.6" fill="#F59E0B" fillOpacity="0.22" />
-                <motion.g style={shouldReduceMotion ? undefined : { x: pupilX, y: pupilY }}>
-                  <motion.ellipse
-                    cx="31.5"
-                    cy="26.5"
-                    rx={effectiveMood === 'surprised' ? 3 : 2.3}
-                    ry={effectiveMood === 'surprised' ? 3.5 : 2.7}
-                    fill="#F59E0B"
-                    animate={
-                      shouldReduceMotion || effectiveMood === 'surprised'
-                        ? undefined
-                        : { scaleY: [1, 1, 0.1, 1, 1] }
-                    }
-                    transition={{
-                      duration: 4.2,
-                      repeat: Infinity,
-                      times: [0, 0.88, 0.92, 0.96, 1],
-                    }}
-                    style={{ transformOrigin: '31.5px 26.5px' }}
-                  />
-                  <motion.ellipse
-                    cx="46.5"
-                    cy="26.5"
-                    rx={effectiveMood === 'surprised' ? 3 : 2.3}
-                    ry={effectiveMood === 'surprised' ? 3.5 : 2.7}
-                    fill="#F59E0B"
-                    animate={
-                      shouldReduceMotion || effectiveMood === 'surprised'
-                        ? undefined
-                        : { scaleY: [1, 1, 0.1, 1, 1] }
-                    }
-                    transition={{
-                      duration: 4.2,
-                      repeat: Infinity,
-                      times: [0, 0.88, 0.92, 0.96, 1],
-                    }}
-                    style={{ transformOrigin: '46.5px 26.5px' }}
-                  />
-                  <circle cx="32.2" cy="25.6" r="0.85" fill="#FFFFFF" />
-                  <circle cx="47.2" cy="25.6" r="0.85" fill="#FFFFFF" />
-                </motion.g>
+                <motion.ellipse
+                  cx="31.5"
+                  cy="26.5"
+                  rx={effectiveMood === 'alert' ? 3 : 2.3}
+                  ry={effectiveMood === 'alert' ? 3.5 : 2.7}
+                  fill="#F59E0B"
+                  animate={
+                    shouldReduceMotion || effectiveMood === 'alert'
+                      ? undefined
+                      : { scaleY: [1, 1, 0.1, 1, 1] }
+                  }
+                  transition={{
+                    duration: 4.2,
+                    repeat: Infinity,
+                    times: [0, 0.88, 0.92, 0.96, 1],
+                  }}
+                  style={{ transformOrigin: '31.5px 26.5px' }}
+                />
+                <motion.ellipse
+                  cx="46.5"
+                  cy="26.5"
+                  rx={effectiveMood === 'alert' ? 3 : 2.3}
+                  ry={effectiveMood === 'alert' ? 3.5 : 2.7}
+                  fill="#F59E0B"
+                  animate={
+                    shouldReduceMotion || effectiveMood === 'alert'
+                      ? undefined
+                      : { scaleY: [1, 1, 0.1, 1, 1] }
+                  }
+                  transition={{
+                    duration: 4.2,
+                    repeat: Infinity,
+                    times: [0, 0.88, 0.92, 0.96, 1],
+                  }}
+                  style={{ transformOrigin: '46.5px 26.5px' }}
+                />
+                <circle cx="32.2" cy="25.6" r="0.85" fill="#FFFFFF" />
+                <circle cx="47.2" cy="25.6" r="0.85" fill="#FFFFFF" />
               </>
             )}
 
