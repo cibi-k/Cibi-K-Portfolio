@@ -166,7 +166,7 @@ export const PrideMarqueeRunner: React.FC = () => {
     if (paused || lightboxIndex !== null || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 4200);
+    }, 2000);
     return () => window.clearInterval(timer);
   }, [paused, lightboxIndex, shouldReduceMotion, slides.length]);
 
@@ -300,10 +300,10 @@ export const PrideMarqueeRunner: React.FC = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, x: -20 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-1"
               >
                 <div className="flex items-center gap-2">
