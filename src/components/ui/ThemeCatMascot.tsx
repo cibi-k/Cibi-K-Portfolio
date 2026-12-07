@@ -8,7 +8,16 @@ import {
   useTransform,
 } from 'framer-motion';
 
-export type CatMood = 'idle' | 'walking' | 'curious' | 'excited' | 'surprised' | 'happy';
+export type CatMood =
+  | 'idle'
+  | 'walking'
+  | 'curious'
+  | 'excited'
+  | 'surprised'
+  | 'happy'
+  | 'scrollDown'
+  | 'zoom'
+  | 'perk';
 
 interface ThemeCatMascotProps {
   mood?: CatMood;
@@ -24,6 +33,9 @@ const MOOD_BADGE: Partial<Record<CatMood, { text: string; tone: string }>> = {
   excited: { text: '♪', tone: 'bg-marigold text-espresso border-white/70' },
   surprised: { text: '!', tone: 'bg-amber text-espresso border-white/80' },
   happy: { text: '♥ ✦', tone: 'bg-iris text-white border-amber/70' },
+  scrollDown: { text: '↓', tone: 'bg-espresso text-marigold border-iris/60' },
+  zoom: { text: 'wheee!', tone: 'bg-marigold text-espresso border-white/80' },
+  perk: { text: '↑ ?', tone: 'bg-iris text-white border-white/60' },
 };
 
 export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
@@ -38,8 +50,12 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const effectiveMood: CatMood = confused ? 'curious' : mood;
-  const isWalking = effectiveMood === 'walking' || effectiveMood === 'excited';
-  const stepDuration = effectiveMood === 'excited' ? 0.28 : 0.42;
+  const isWalking =
+    effectiveMood === 'walking' ||
+    effectiveMood === 'excited' ||
+    effectiveMood === 'zoom';
+  const stepDuration =
+    effectiveMood === 'zoom' ? 0.2 : effectiveMood === 'excited' ? 0.28 : 0.42;
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -99,8 +115,10 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
             ? undefined
             : jiggling || effectiveMood === 'happy'
             ? { y: [0, -10, 0, -6, 0], rotate: [0, -10, 10, -6, 0], scale: [1, 1.14, 0.96, 1.08, 1] }
-            : effectiveMood === 'surprised'
+            : effectiveMood === 'surprised' || effectiveMood === 'perk'
             ? { y: [0, -11, 0], scale: [1, 1.12, 1] }
+            : effectiveMood === 'scrollDown'
+            ? { y: [0, 3, 0], rotate: [0, 6, 0] }
             : isWalking
             ? { y: [0, -3.5, 0, -3.5, 0] }
             : effectiveMood === 'curious'
@@ -271,6 +289,10 @@ export const ThemeCatMascot: React.FC<ThemeCatMascotProps> = ({
                     rotate:
                       effectiveMood === 'curious'
                         ? 10
+                        : effectiveMood === 'scrollDown'
+                        ? 14
+                        : effectiveMood === 'perk'
+                        ? -8
                         : effectiveMood === 'surprised'
                         ? -4
                         : headRotate,

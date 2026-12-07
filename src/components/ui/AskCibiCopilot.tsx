@@ -194,6 +194,7 @@ export const AskCibiCopilot: React.FC = () => {
   const [catX, setCatX] = useState<number>(() =>
     typeof window !== 'undefined' ? Math.max(16, window.innerWidth - 340) : 24
   );
+  const [catY, setCatY] = useState<number>(0);
   const [catHovered, setCatHovered] = useState(false);
 
   // AI Copilot state
@@ -273,6 +274,8 @@ export const AskCibiCopilot: React.FC = () => {
       return Math.max(16, window.innerWidth - dockReserve);
     };
 
+    const getMinSafeY = () => (window.innerWidth < 640 ? -42 : -115);
+
     const onMouseMove = (e: MouseEvent) => {
       if (catHovered) return;
       const now = Date.now();
@@ -288,7 +291,7 @@ export const AskCibiCopilot: React.FC = () => {
 
       const currentX = catXRef.current;
       const catCenterX = currentX + 32;
-      const catCenterY = window.innerHeight - 40;
+      const catCenterY = window.innerHeight - 40 + catY;
       const distToCat = Math.hypot(e.clientX - catCenterX, e.clientY - catCenterY);
 
       if (speed > 1.75 && distToCat < 180) {
@@ -299,12 +302,18 @@ export const AskCibiCopilot: React.FC = () => {
       }
 
       const maxSafe = getMaxSafeX();
+      const minSafeY = getMinSafeY();
       const targetX = Math.max(16, Math.min(maxSafe, e.clientX - 32));
+      const targetY = Math.max(
+        minSafeY,
+        Math.min(0, Math.round(e.clientY - (window.innerHeight - 44)))
+      );
       const delta = targetX - currentX;
 
-      if (Math.abs(delta) > 26) {
-        setFacingRight(delta > 0);
+      if (Math.abs(delta) > 26 || Math.abs(targetY - catY) > 20) {
+        if (Math.abs(delta) > 6) setFacingRight(delta > 0);
         setCatX(targetX);
+        setCatY(targetY);
         setCatMood(speed > 0.9 ? 'excited' : 'walking');
 
         if (settleTimer) window.clearTimeout(settleTimer);
@@ -317,30 +326,72 @@ export const AskCibiCopilot: React.FC = () => {
       }
     };
 
+    let lastScrollY = window.scrollY;
+    let scrollSettle: number | undefined;
+    const triggerScrollReaction = (deltaY: number) => {
+      if (catHovered) return;
+      lastPatrolTime = Date.now();
+      if (Math.abs(deltaY) > 68) {
+        setCatMood('zoom');
+      } else if (deltaY > 4) {
+        setCatMood('scrollDown');
+      } else if (deltaY < -4) {
+        setCatMood('perk');
+      }
+      if (scrollSettle) window.clearTimeout(scrollSettle);
+      scrollSettle = window.setTimeout(() => setCatMood('idle'), 950);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      triggerScrollReaction(e.deltaY);
+    };
+
+    const onScroll = () => {
+      const nextY = window.scrollY;
+      const dy = nextY - lastScrollY;
+      lastScrollY = nextY;
+      if (Math.abs(dy) > 4) {
+        triggerScrollReaction(dy);
+      }
+    };
+
     const idlePatrolTimer = window.setInterval(() => {
       if (catHovered) return;
-      if (Date.now() - lastPatrolTime < 3400) return;
+      if (Date.now() - lastPatrolTime < 2600) return;
 
       const maxSafe = getMaxSafeX();
+      const minSafeY = getMinSafeY();
       if (maxSafe <= 36) return;
 
       const currentX = catXRef.current;
-      const spots = [24, Math.round(maxSafe * 0.35), Math.round(maxSafe * 0.7), maxSafe];
-      const candidates = spots.filter((s) => Math.abs(s - currentX) > 45);
-      const nextSpot = candidates[Math.floor(Math.random() * candidates.length)] ?? 24;
+      const spots = [
+        { x: 24, y: 0 },
+        { x: Math.round(maxSafe * 0.28), y: Math.round(minSafeY * 0.7) },
+        { x: Math.round(maxSafe * 0.56), y: Math.round(minSafeY * 0.3) },
+        { x: Math.round(maxSafe * 0.82), y: Math.round(minSafeY * 0.85) },
+        { x: maxSafe, y: 0 },
+      ];
+      const candidates = spots.filter((s) => Math.abs(s.x - currentX) > 40);
+      const nextSpot = candidates[Math.floor(Math.random() * candidates.length)] ?? spots[0];
 
-      setFacingRight(nextSpot > currentX);
-      setCatX(nextSpot);
+      setFacingRight(nextSpot.x > currentX);
+      setCatX(nextSpot.x);
+      setCatY(nextSpot.y);
       setCatMood('walking');
       if (settleTimer) window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => setCatMood('idle'), 1100);
-    }, 3600);
+      settleTimer = window.setTimeout(() => setCatMood('idle'), 1150);
+    }, 2800);
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', onScroll);
       window.clearInterval(idlePatrolTimer);
       if (settleTimer) window.clearTimeout(settleTimer);
+      if (scrollSettle) window.clearTimeout(scrollSettle);
     };
   }, [aiOpen, quickContactOpen, catHovered, shouldReduceMotion]);
 
@@ -458,8 +509,8 @@ export const AskCibiCopilot: React.FC = () => {
           setCatHovered(false);
           setCatMood('idle');
         }}
-        animate={shouldReduceMotion ? undefined : { x: catX }}
-        transition={{ type: 'spring', stiffness: 44, damping: 16, mass: 0.9 }}
+        animate={shouldReduceMotion ? undefined : { x: catX, y: catY }}
+        transition={{ type: 'spring', stiffness: 42, damping: 15, mass: 0.9 }}
         aria-label="Cibi's Interactive AI Cat Mascot — Click to open Ask Cibi's AI"
         title="Click me to ask Cibi's AI!"
         className="fixed bottom-3 left-0 z-40 rounded-2xl p-1 focus-visible:outline-none cursor-pointer"
