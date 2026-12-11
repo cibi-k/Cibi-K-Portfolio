@@ -195,6 +195,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ name, className = 'w-4 h-4
   if (key.includes('atcoder')) return <CoreCSBadge code="AC" className={className} />;
   if (key.includes('interviewbit')) return <CoreCSBadge code="IB" className={className} />;
   if (key.includes('topmate')) return <CoreCSBadge code="TM" className={className} />;
+  if (key.includes('excelerate')) return <CoreCSBadge code="EXL" className={className} />;
+  if (key.includes('looker')) return <CoreCSBadge code="LKR" className={className} />;
+  if (key === 'eda') return <CoreCSBadge code="EDA" className={className} />;
   if (key.includes('hugging')) return <SiHuggingface className={className} style={{ color: '#F59E0B' }} aria-hidden="true" />;
   if (key === 'vercel') return <SiVercel className={className} aria-hidden="true" />;
 

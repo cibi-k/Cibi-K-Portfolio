@@ -16,6 +16,23 @@ export interface TimelineExperienceItem {
 
 export const MERGED_EXPERIENCE_TIMELINE: TimelineExperienceItem[] = [
   {
+    id: 'excelerate-data-viz',
+    role: 'Data Visualization Associate Intern',
+    organization: 'Excelerate',
+    brandKey: 'excelerate',
+    employmentType: 'Early Internship',
+    category: 'Internships',
+    period: 'Dec 2026 – Jan 2027',
+    location: 'www.4excelerate.org · Remote',
+    summary:
+      'Curating, cleaning, and analyzing raw data with exploratory data analysis (EDA), building Looker Studio dashboards for key metrics, and presenting actionable insights to stakeholders (Dec 07, 2026 – Jan 07, 2027).',
+    bullets: [
+      'Curated, cleaned, and analyzed raw datasets using structured exploratory data analysis (EDA) workflows.',
+      'Built interactive Looker Studio dashboards tracking key metrics and presented actionable insights to stakeholders.',
+    ],
+    stack: ['EDA', 'Data Cleaning', 'Looker Studio', 'Data Visualization'],
+  },
+  {
     id: 'google-student-ambassador',
     role: 'Google Student Ambassador',
     organization: 'Google',

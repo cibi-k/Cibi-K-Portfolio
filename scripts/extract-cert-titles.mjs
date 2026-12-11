@@ -100,6 +100,18 @@ function inferBrandKey(issuer, title = '') {
 function classifyDomain(title, issuer = '', skills = '') {
   const text = `${title} ${issuer} ${skills}`.toLowerCase();
   if (
+    text.includes('looker') ||
+    text.includes('excelerate') ||
+    text.includes('tableau') ||
+    text.includes('power bi') ||
+    text.includes('visualization') ||
+    text.includes('analytics') ||
+    text.includes('dashboard') ||
+    text.includes('eda')
+  ) {
+    return 'Data Visualization & Analytics';
+  }
+  if (
     text.includes('data structure') ||
     text.includes('algorithm') ||
     text.includes('dsa') ||
@@ -551,7 +563,7 @@ async function main() {
     }
   }
 
-  // 2. Scan scripts/linkedin-export/ (*CERTIFICATES*.html, linkedin-certs.json, Certifications.csv)
+  // 2. Scan scripts/linkedin-export/ (HTML, JSON, CSV)
   if (fs.existsSync(LINKEDIN_DIR)) {
     for (const entry of fs.readdirSync(LINKEDIN_DIR, { withFileTypes: true })) {
       if (!entry.isFile()) continue;
@@ -559,7 +571,9 @@ async function main() {
       const lower = entry.name.toLowerCase();
       if (lower.includes('certificate') && lower.endsWith('.html')) {
         extracted.push(...parseLinkedInHtmlFile(fullPath));
-      } else if (lower === 'linkedin-certs.json' || lower === 'certifications.csv') {
+      } else if (lower.endsWith('.json')) {
+        extracted.push(...parseCertJsonOrCsv(fullPath, 'LinkedIn Verified'));
+      } else if (lower.endsWith('.csv') && !lower.includes('profile')) {
         extracted.push(...parseCertJsonOrCsv(fullPath, 'LinkedIn Verified'));
       }
     }

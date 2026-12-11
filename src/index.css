@@ -388,4 +388,50 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Smoked Optical Glass & Specular Sheen Micro-Interactions */
+  .smoked-optical-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(238, 237, 252, 0.62) 100%
+    );
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.75),
+      0 14px 32px -14px rgba(20, 22, 43, 0.14);
+  }
+
+  .dark .smoked-optical-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(22, 24, 48, 0.84) 0%,
+      rgba(12, 14, 28, 0.74) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.15),
+      0 18px 36px -14px rgba(4, 5, 12, 0.75);
+  }
+
+  .optical-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.22) 48%,
+      transparent 75%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .optical-sheen:hover::after {
+    transform: translateX(110%);
+  }
 }

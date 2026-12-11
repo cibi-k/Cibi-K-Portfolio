@@ -12,6 +12,7 @@ import { ArrowRight } from 'lucide-react';
 import { SITE_PROFILE } from '@/data/portfolio';
 import { FLAGSHIP_PROJECTS } from '@/data/projects';
 import { DualToneButton } from '@/components/ui/DualToneButton';
+import { MagneticAction } from '@/components/ui/OpticalGlassPrimitives';
 import { ThreeRaySparkle } from '@/components/ui/SparkleAccent';
 import { TechPatternOverlay } from '@/components/ui/TechPatternOverlay';
 import { PrideMarqueeRunner } from '@/components/ui/PrideMarqueeRunner';
@@ -85,6 +86,12 @@ export const HomePage: React.FC = () => {
                 <div className="inline-flex items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5">
                   <span className="h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
                   <span className="font-mono text-[11px] font-semibold text-ink-primary">
+                    Data Visualization Intern · Excelerate
+                  </span>
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5">
+                  <span className="h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-semibold text-ink-primary">
                     Captain — Relations Management · GDGoC
                   </span>
                 </div>
@@ -152,21 +159,15 @@ export const HomePage: React.FC = () => {
                 }}
                 className="flex flex-wrap items-center gap-4 pt-1"
               >
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.02 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                >
+                <MagneticAction>
                   <DualToneButton
                     label="Get Resume ↗"
                     href={SITE_PROFILE.resumeUrl}
                     external
                     variant="light"
                   />
-                </motion.div>
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.02 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                >
+                </MagneticAction>
+                <MagneticAction>
                   <Link
                     to="/projects"
                     className="pill-3d inline-flex min-h-[46px] items-center gap-2 rounded-full border border-hairline bg-surface px-6 py-2.5 text-sm font-semibold text-ink-primary transition-colors hover:border-iris"
@@ -174,7 +175,7 @@ export const HomePage: React.FC = () => {
                     <span>Explore Projects</span>
                     <ArrowRight className="h-4 w-4 text-iris" aria-hidden="true" />
                   </Link>
-                </motion.div>
+                </MagneticAction>
               </motion.div>
             </motion.div>
 

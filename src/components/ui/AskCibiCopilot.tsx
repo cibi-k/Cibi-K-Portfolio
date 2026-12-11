@@ -392,7 +392,7 @@ export const AskCibiCopilot: React.FC = () => {
 
     setLoadingAi(true);
     try {
-      const contextSummary = `Name: Cibi K. College: Karpagam College of Engineering, B.Tech IT 2nd Year Sem 4, CGPA 8.48/10. Solved: ${liveStats.codolio.totalSolved} problems, 214d streak, CodeChef 2-Star 1570. Internships: Infosys Springboard Python Developer Intern (Oct 2026-Present, TrustShare Python/FastAPI/AES-256), Thiranex (May-Jun 2026). Leadership: Google Student Ambassador, GDGoC Captain — Relations Management, Quantum X Secretary. Wins: 1st Prize TECHRAGA '26 (FoodBridge), Google Bengaluru HAC'KP Finalist, NIT Trichy Top 55/650+, SIH 2026 Nominee. Research: ConG-MoE v2 Tanglish sentiment (74.49% mixed recall, 0.33ms CPU). Profiles: ${VERIFIED_PROFILE_URLS.join(', ')}.`;
+      const contextSummary = `Name: Cibi K. College: Karpagam College of Engineering, B.Tech IT 2nd Year Sem 4, CGPA 8.48/10. Solved: ${liveStats.codolio.totalSolved} problems, 214d streak, CodeChef 2-Star 1570. Internships: Excelerate Data Visualization Associate Intern (Dec 2026-Jan 2027, EDA & Looker Studio dashboards), Infosys Springboard Python Developer Intern (Oct 2026-Present, TrustShare Python/FastAPI/AES-256), Thiranex (May-Jun 2026). Leadership: Google Student Ambassador, GDGoC Captain — Relations Management, Quantum X Secretary. Wins: 1st Prize TECHRAGA '26 (FoodBridge), Google Bengaluru HAC'KP Finalist, NIT Trichy Top 55/650+, SIH 2026 Nominee. Research: ConG-MoE v2 Tanglish sentiment (74.49% mixed recall, 0.33ms CPU). Profiles: ${VERIFIED_PROFILE_URLS.join(', ')}.`;
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {

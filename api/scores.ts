@@ -25,6 +25,32 @@ const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX_POSTS = 15;
 const postHits = new Map<string, number[]>();
 
+const ALLOWED_HOST_PATTERNS = [
+  /^cibik\.dev$/i,
+  /^www\.cibik\.dev$/i,
+  /^localhost(:\d+)?$/i,
+  /^127\.0\.0\.1(:\d+)?$/i,
+  /\.vercel\.app$/i,
+];
+
+function isAllowedHostAndOrigin(req: ReqLike): boolean {
+  const hostHeader = req.headers.host;
+  if (typeof hostHeader === 'string' && hostHeader.trim()) {
+    const cleanHost = hostHeader.trim().toLowerCase();
+    if (!ALLOWED_HOST_PATTERNS.some((pattern) => pattern.test(cleanHost))) {
+      return false;
+    }
+  }
+  const originHeader = req.headers.origin || req.headers.referer;
+  if (!originHeader || typeof originHeader !== 'string') return true;
+  try {
+    const parsed = new URL(originHeader);
+    return ALLOWED_HOST_PATTERNS.some((pattern) => pattern.test(parsed.host));
+  } catch {
+    return false;
+  }
+}
+
 // Seeded warm leaderboard store (persists across warm serverless invocations)
 let leaderboard: ScoreEntry[] = [
   { name: 'Cibi K', score: 420, createdAt: '2026-12-01T10:00:00.000Z' },
@@ -68,6 +94,11 @@ function isPostRateLimited(ipHash: string): boolean {
 }
 
 export default async function handler(req: ReqLike, res: ResLike) {
+  if (!isAllowedHostAndOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Request host or origin is not permitted.' });
+    return;
+  }
+
   if (req.method === 'GET') {
     res.status(200).json({
       ok: true,

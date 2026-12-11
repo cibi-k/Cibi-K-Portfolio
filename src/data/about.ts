@@ -17,7 +17,7 @@ export const ABOUT_STORY_BLOCKS: AboutStoryBlock[] = [
   {
     id: 'first-principles-engineering',
     heading: 'Engineering Resilient Systems from First Principles',
-    body: 'I am driven by the discipline of turning complex engineering problems into dependable, production-grade software. From orchestrating real-time surplus food pickups via OpenStreetMap/OSRM routing and Socket.IO in FoodBridge (1st Prize, TECHRAGA ’26) to architecting zero-exposure server-side AES-256 encrypted file-sharing workflows with FastAPI, PostgreSQL, and RBAC during my Infosys Springboard Virtual Internship 7.0, I care deeply about clean architecture, security, and measurable real-world impact.',
+    body: 'I am driven by the discipline of turning complex engineering problems into dependable, production-grade software. From orchestrating real-time surplus food pickups via OpenStreetMap/OSRM routing and Socket.IO in FoodBridge (1st Prize, TECHRAGA ’26) to architecting zero-exposure server-side AES-256 encrypted file-sharing workflows with FastAPI, PostgreSQL, and RBAC during my Infosys Springboard Python Developer Internship—and building Looker Studio analytics dashboards as a Data Visualization Associate Intern at Excelerate—I care deeply about clean architecture, security, and measurable real-world impact.',
   },
   {
     id: 'nlp-algorithms-leadership',

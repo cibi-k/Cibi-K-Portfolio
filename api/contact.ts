@@ -35,7 +35,15 @@ const ALLOWED_HOST_PATTERNS = [
   /\.vercel\.app$/i,
 ];
 
-function isAllowedOrigin(req: ReqLike): boolean {
+function isAllowedHostAndOrigin(req: ReqLike): boolean {
+  const hostHeader = req.headers.host;
+  if (typeof hostHeader === 'string' && hostHeader.trim()) {
+    const cleanHost = hostHeader.trim().toLowerCase();
+    if (!ALLOWED_HOST_PATTERNS.some((pattern) => pattern.test(cleanHost))) {
+      return false;
+    }
+  }
+
   const originHeader = req.headers.origin || req.headers.referer;
   if (!originHeader || typeof originHeader !== 'string') return true;
   try {
@@ -82,8 +90,8 @@ export default async function handler(req: ReqLike, res: ResLike) {
     return;
   }
 
-  if (!isAllowedOrigin(req)) {
-    res.status(403).json({ error: 'Request origin is not permitted.' });
+  if (!isAllowedHostAndOrigin(req)) {
+    res.status(403).json({ error: 'Request host or origin is not permitted.' });
     return;
   }
 
