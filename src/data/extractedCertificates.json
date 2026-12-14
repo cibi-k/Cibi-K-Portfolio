@@ -1,5 +1,16 @@
 [
   {
+    "id": "cert-dsa-certificates-codechef-pdf",
+    "title": "11th October 2026",
+    "issuer": "General",
+    "brandKey": "certificate",
+    "domain": "Full-Stack Web & Software Engineering",
+    "badge": "Verified PDF",
+    "url": "/images/certificates/dsa certificates codechef.pdf",
+    "source": "local-pdf",
+    "isPdf": true
+  },
+  {
     "id": "cert-iit-spoken-tutroial-c-jpeg",
     "title": "C Programming Training — Spoken Tutorial, IIT Bombay",
     "issuer": "Spoken Tutorial — IIT Bombay",

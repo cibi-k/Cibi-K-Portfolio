@@ -12,6 +12,7 @@
       content="Personal developer portfolio of Cibi K (cibik.dev) — Software Engineer, Full-Stack & Cloud Security Builder, and Applied NLP Researcher."
     />
     <meta name="author" content="Cibi K" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.cibik.dev/" />
     <meta name="theme-color" content="#F3F2FC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#090A14" media="(prefers-color-scheme: dark)" />
@@ -23,10 +24,11 @@
       rel="stylesheet"
     />
 
+    <meta property="og:site_name" content="Cibi K — Portfolio" />
     <meta property="og:title" content="Cibi K — Software Engineer &amp; Applied NLP Researcher" />
     <meta
       property="og:description"
-      content="Full-stack engineering, backend & cloud security, applied NLP research (ConG-MoE v2), and 2,847+ DSA problems solved."
+      content="Full-stack engineering, Python/FastAPI cloud security, Data Visualization at Excelerate, applied NLP research (ConG-MoE v2), and 2,847+ DSA problems solved."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://www.cibik.dev/images/cibi-profile.jpg" />
@@ -45,15 +47,20 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "name": "Cibi K Portfolio — cibik.dev",
-            "url": "https://www.cibik.dev/"
+            "name": "Cibi K — Portfolio",
+            "url": "https://www.cibik.dev"
           },
           {
             "@type": "Person",
             "name": "Cibi K",
-            "url": "https://www.cibik.dev/",
+            "url": "https://www.cibik.dev",
             "jobTitle": "Software Engineer & Applied NLP Researcher",
-            "alumniOf": "Karpagam College of Engineering",
+            "affiliation": [
+              { "@type": "Organization", "name": "Karpagam College of Engineering" },
+              { "@type": "Organization", "name": "Infosys Springboard" },
+              { "@type": "Organization", "name": "Excelerate" },
+              { "@type": "Organization", "name": "Google Developer Groups On Campus — KCE" }
+            ],
             "sameAs": [
               "https://github.com/cibi-k",
               "https://www.linkedin.com/in/cibi-k",

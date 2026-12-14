@@ -6,6 +6,9 @@ export const EntryPreloader: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [visible, setVisible] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
+    if (/bot|crawl|spider|googlebot|bingbot|slurp|duckduckbot/i.test(navigator.userAgent)) {
+      return false;
+    }
     try {
       return !window.sessionStorage.getItem('cibik_preloaded');
     } catch {
