@@ -22,7 +22,13 @@ export const ResearchPage: React.FC = () => {
 
       <section className="page-container py-14 sm:py-16 space-y-12">
         {/* Top Summary + Links */}
-        <div className="chamfer-card p-7 sm:p-9 space-y-6">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.38 }}
+          className="liquid-glass-card optical-sheen relative overflow-hidden p-7 sm:p-9 space-y-6"
+        >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-espresso px-3.5 py-1.5 font-mono text-xs font-semibold text-marigold">
               <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
@@ -56,7 +62,7 @@ export const ResearchPage: React.FC = () => {
             {RESEARCH.title}
           </h2>
           <p className="text-base text-ink-secondary leading-relaxed max-w-4xl">{RESEARCH.summary}</p>
-        </div>
+        </motion.div>
 
         {/* Animated Benchmark Comparison Bars */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -64,13 +70,13 @@ export const ResearchPage: React.FC = () => {
             {RESEARCH.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="chamfer-card border border-hairline bg-white p-6 sm:p-8 space-y-5"
+                className="liquid-glass-card optical-sheen relative overflow-hidden p-6 sm:p-8 space-y-5"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-xl font-extrabold text-espresso">
+                  <h3 className="font-display text-xl font-extrabold text-ink-primary">
                     {metric.label}
                   </h3>
-                  <span className="rounded-full bg-marigold/20 px-3 py-1 font-mono text-xs font-bold text-espresso">
+                  <span className="rounded-full bg-marigold/20 px-3 py-1 font-mono text-xs font-bold text-amber">
                     {metric.delta}
                   </span>
                 </div>
@@ -78,13 +84,13 @@ export const ResearchPage: React.FC = () => {
                 <div className="space-y-4">
                   {/* Baseline Bar */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between font-mono text-xs text-umber">
+                    <div className="flex justify-between font-mono text-xs text-ink-secondary">
                       <span>Baseline</span>
-                      <span className="font-semibold text-espresso tabular-nums">
+                      <span className="font-semibold text-ink-primary tabular-nums">
                         {metric.before}
                       </span>
                     </div>
-                    <div className="h-3.5 w-full rounded-full bg-cream overflow-hidden border border-hairline">
+                    <div className="h-3.5 w-full rounded-full bg-surface-inset overflow-hidden border border-hairline">
                       <motion.div
                         initial={{ width: shouldReduceMotion ? `${metric.beforeNum}%` : 0 }}
                         whileInView={{ width: `${metric.beforeNum}%` }}

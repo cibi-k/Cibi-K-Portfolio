@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
 import { BreadcrumbHeader } from '@/components/ui/BreadcrumbHeader';
 import { DarkCtaBanner } from '@/components/ui/DarkCtaBanner';
 import { BrandLogo } from '@/components/BrandLogo';
+import { LiquidGlassTabs } from '@/components/ui/OpticalGlassPrimitives';
 import { ExperienceCategory, MERGED_EXPERIENCE_TIMELINE } from '@/data/experience';
 
 const FILTER_TABS: ('All' | ExperienceCategory)[] = [
@@ -14,6 +15,7 @@ const FILTER_TABS: ('All' | ExperienceCategory)[] = [
 
 export const ExperiencePage: React.FC = () => {
   const [filter, setFilter] = useState<'All' | ExperienceCategory>('All');
+  const shouldReduceMotion = useReducedMotion();
 
   const filtered =
     filter === 'All'
@@ -32,50 +34,36 @@ export const ExperiencePage: React.FC = () => {
       />
 
       <section className="page-container py-14 sm:py-16">
-        {/* Filter Tabs */}
-        <div
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-hairline bg-surface-inset p-1.5 mb-10"
-          role="tablist"
-          aria-label="Filter experience timeline"
-        >
-          {FILTER_TABS.map((tab) => {
-            const active = filter === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(tab)}
-                className={`relative min-h-[38px] rounded-full px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                  active ? 'text-espresso' : 'text-ink-secondary hover:text-ink-primary'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="exp-filter-pill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-marigold shadow-sm"
-                  />
-                )}
-                <span className="relative z-10">{tab}</span>
-              </button>
-            );
-          })}
+        {/* Smoked Optical Glass Filter Tabs */}
+        <div className="mb-10">
+          <LiquidGlassTabs
+            layoutId="exp-filter-pill"
+            ariaLabel="Filter experience timeline"
+            value={filter}
+            onChange={setFilter}
+            options={FILTER_TABS.map((t) => ({ id: t, label: t }))}
+          />
         </div>
 
         {/* Chronological Timeline */}
-        <div className="relative space-y-8 border-l-2 border-hairline pl-6 sm:pl-10">
+        <div className="relative space-y-8 border-l-2 border-iris/35 pl-6 sm:pl-10">
           {filtered.map((exp, idx) => (
-            <article key={exp.id} className="relative">
+            <motion.article
+              key={exp.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              className="relative"
+            >
               <span
                 className={`absolute -left-[33px] sm:-left-[49px] top-6 h-4 w-4 rounded-full border-2 ${
-                  idx === 0 ? 'border-espresso bg-marigold' : 'border-iris bg-surface'
+                  idx === 0 ? 'border-espresso bg-marigold ring-4 ring-marigold/20' : 'border-iris bg-surface'
                 }`}
                 aria-hidden="true"
               />
 
-              <div className="chamfer-card p-6 sm:p-8 space-y-5 hover:border-iris/60">
+              <div className="liquid-glass-card optical-sheen relative overflow-hidden p-6 sm:p-8 space-y-5 hover:border-iris/60">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-hairline pb-5">
                   <div className="flex items-start gap-4">
                     <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 p-2 shadow-sm border border-hairline">
@@ -130,7 +118,7 @@ export const ExperiencePage: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </section>

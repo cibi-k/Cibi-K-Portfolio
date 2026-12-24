@@ -8,6 +8,7 @@ export const AmbientBackdrop: React.FC = () => {
   const orb1Y = useTransform(scrollY, [0, 2400], [0, -140]);
   const orb2Y = useTransform(scrollY, [0, 2400], [0, 160]);
   const orb3Y = useTransform(scrollY, [0, 2400], [0, -90]);
+  const gridShiftY = useTransform(scrollY, [0, 2400], [0, -48]);
 
   return (
     <div
@@ -15,7 +16,42 @@ export const AmbientBackdrop: React.FC = () => {
       aria-hidden="true"
     >
       {/* Persistent full-viewport architectural dot-matrix + subtle geometric grid */}
-      <div className="absolute inset-0 bg-ambient-grid opacity-100" />
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: gridShiftY }}
+        className="absolute -inset-y-16 inset-x-0 bg-ambient-grid opacity-100"
+      />
+
+      {/* Subtle Figma-style studio crosshairs & coordinate guides */}
+      <svg
+        viewBox="0 0 1440 900"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 h-full w-full opacity-40 dark:opacity-30"
+      >
+        <g stroke="var(--iris)" strokeOpacity="0.24" strokeWidth="1">
+          <path d="M96 120 H116 M106 110 V130" />
+          <path d="M1320 140 H1340 M1330 130 V150" />
+          <path d="M180 760 H200 M190 750 V770" />
+          <path d="M1240 740 H1260 M1250 730 V750" />
+          <path d="M710 90 H730 M720 80 V100" />
+        </g>
+        <circle
+          cx="1260"
+          cy="220"
+          r="150"
+          stroke="var(--amber)"
+          strokeOpacity="0.14"
+          strokeDasharray="4 8"
+        />
+        <circle
+          cx="180"
+          cy="680"
+          r="180"
+          stroke="var(--iris)"
+          strokeOpacity="0.12"
+          strokeDasharray="5 10"
+        />
+      </svg>
 
       {/* Slow-drifting Iris & Warm Amber Aurora Orbs with subtle scroll parallax */}
       <motion.div
