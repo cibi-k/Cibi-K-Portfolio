@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-27T02:57:56.853Z",
+  "lastSyncedAt": "2026-12-27T17:33:07.636Z",
   "codolio": {
     "profileUrl": "https://codolio.com/profile/cibi-k",
     "totalSolved": 2847,
@@ -14,8 +14,15 @@
   },
   "github": {
     "username": "cibi-k",
-    "publicReposCount": 12,
+    "publicReposCount": 13,
     "repos": [
+      {
+        "name": "krikbuzz-live",
+        "language": "TypeScript",
+        "stars": 0,
+        "url": "https://github.com/cibi-k/krikbuzz-live",
+        "homepage": null
+      },
       {
         "name": "Cibi-K-Portfolio",
         "language": "HTML",
@@ -92,13 +99,6 @@
         "stars": 0,
         "url": "https://github.com/cibi-k/register",
         "homepage": "https://docs.is-a.dev"
-      },
-      {
-        "name": "cibi-k",
-        "language": null,
-        "stars": 0,
-        "url": "https://github.com/cibi-k/cibi-k",
-        "homepage": null
       }
     ]
   }
