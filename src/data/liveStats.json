@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-29T05:02:00.764Z",
+  "lastSyncedAt": "2026-12-29T19:16:35.304Z",
   "codolio": {
     "profileUrl": "https://codolio.com/profile/cibi-k",
     "totalSolved": 2847,
@@ -16,6 +16,13 @@
     "username": "cibi-k",
     "publicReposCount": 13,
     "repos": [
+      {
+        "name": "TrustShare-Secure-File-Sharing-System",
+        "language": "Python",
+        "stars": 0,
+        "url": "https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System",
+        "homepage": "https://trustshare-cibik.vercel.app"
+      },
       {
         "name": "krikbuzz-live",
         "language": "TypeScript",
@@ -43,13 +50,6 @@
         "stars": 0,
         "url": "https://github.com/cibi-k/ConG-MoE",
         "homepage": "https://huggingface.co/spaces/pragadheesh06/ConG-MoE"
-      },
-      {
-        "name": "TrustShare-Secure-File-Sharing-System",
-        "language": "Python",
-        "stars": 0,
-        "url": "https://github.com/cibi-k/TrustShare-Secure-File-Sharing-System",
-        "homepage": null
       },
       {
         "name": "StockSense",
